@@ -465,10 +465,7 @@ function applySettingsToForm(st) {
  if (st.labels && st.labels.kol) {
   $('kolLabelText').textContent = st.labels.kol;
  }
- if (st.active && typeof st.active.summit === 'boolean') {
-  $('summitOption').hidden = !(st.active.summit && isSummitDateActive());
- }
-
+ 
  if (st.prices) {
   D.prices = { ...(D.prices || {}), ...st.prices };
  }
@@ -490,8 +487,17 @@ function applySettingsToForm(st) {
   $('admLblSummit').value = st.labels?.summit || 'Summit 500Km';
   $('admLblKol').value = st.labels?.kol || '500Km KOL';
   $('admActSummit').checked = st.active?.summit !== false;
+  const dt = getDatesConfig();
+ $('admMainStart').value = dt.mainStart;
+ $('admMainEnd').value = dt.mainEnd;
+ $('admSummitStart').value = dt.summitStart;
+ $('admSummitEnd').value = dt.summitEnd;
+ $('admKolStart').value = dt.kolStart;
+ $('admKolEnd').value = dt.kolEnd;
  }
+ applyRegistrationSchedule();
 }
+
 
 $('btnSaveAdmin').addEventListener('click', async () => {
  const pin = v('admPin');
