@@ -291,7 +291,22 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw42PSWCrCBj-oIHIR7v
 
 const ADULT_AGE = 17;
 const EVENT_DATE = new Date(2026, 11, 26); // 26 Desember 2026
-const OPTIONAL_JERSEY_PRICE = 250000; // Ubah sesuai harga jual jersey opsional
+const OPTIONAL_JERSEY_PRICE_NORMAL = 250000;
+const OPTIONAL_JERSEY_PRICE_PROMO = 199000;
+const OPT_JERSEY_PROMO_END = new Date(2026, 11, 19, 23, 59, 59); // Sebelum 20 Des 2026
+
+function getOptionalJerseyInfo() {
+  const now = new Date();
+  const isPromo = now <= OPT_JERSEY_PROMO_END;
+  const normal = Number(APP_SETTINGS?.optionalJerseyPrice || D.prices?.optionalJerseyNormal || OPTIONAL_JERSEY_PRICE_NORMAL);
+  const promo = Number(D.prices?.optionalJerseyPromo || OPTIONAL_JERSEY_PRICE_PROMO);
+  return {
+    isPromo,
+    price: isPromo ? promo : normal,
+    normal,
+    promo
+  };
+}
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_MIMES = ['image/jpeg', 'image/png', 'application/pdf'];
 const ALLOWED_EXTS = ['jpg', 'jpeg', 'png', 'pdf'];
@@ -416,7 +431,7 @@ $('btnSaveAdmin').addEventListener('click', async () => {
 // Tampilkan Summit langsung tanpa menunggu fetch jika masuk periode 1-24 Des 2026
 function isSummitDateActive() {
  const now = new Date();
- const start = new Date(2026, 11, 1, 0, 0, 0);
+ const start = new Date(2026, 11, 7, 0, 0, 0);
  const end = new Date(2026, 11, 24, 23, 59, 59);
  return now >= start && now <= end;
 }
