@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pemesanan Jersey Mangewumangatus 2026</title>
+  <style>
+    :root { --bg:#f5f7f6; --card:#fff; --text:#1d2420; --muted:#5c6862; --accent:#0b6b46; --line:#dce3df; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width: 760px; margin: 24px auto; padding: 0 16px 40px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; }
+    h1 { margin:0 0 6px; font-size:1.5rem; }
+    h2 { margin:0 0 14px; font-size:1.1rem; }
+    .muted { color:var(--muted); font-size:.92rem; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .wide { grid-column: 1 / -1; }
+    label { display:block; font-size:.88rem; font-weight:600; margin-bottom:6px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-size:.95rem; font-family:inherit; }
+    .notice { background:#eef7f2; color:#0b4f35; padding:12px 14px; border-radius:10px; font-size:.93rem; }
+    .notice.err { background:#fff0ed; color:#8b2b1d; }
+    .item-row { display:grid; grid-template-columns:1.2fr 1fr .8fr auto; gap:8px; align-items:end; margin-bottom:10px; }
+    button { background:var(--accent); color:#fff; border:0; padding:11px 16px; border-radius:8px; font-weight:600; cursor:pointer; font-size:.95rem; }
+    button.sec { background:#e7eeea; color:var(--text); }
+    button.del { background:#fdecec; color:#9d2424; padding:10px 12px; }
+    button:disabled { opacity:.6; cursor:not-allowed; }
+    .dest-list { border:1px solid var(--line); border-radius:8px; max-height:200px; overflow:auto; margin-top:6px; background:#fff; }
+    .dest-item { padding:10px 12px; cursor:pointer; border-bottom:1px solid #eef2f0; font-size:.9rem; }
+    .dest-item:hover { background:#eef7f2; }
+    .summary-row { display:flex; justify-content:space-between; margin:6px 0; font-size:.96rem; }
+    .summary-total { display:flex; justify-content:space-between; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); font-size:1.15rem; font-weight:700; color:var(--accent); }
+    @media (max-width:600px){ .grid, .item-row { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+    <h1>Pemesanan Jersey Mangewumangatus 2026</h1>
+    <div class="muted">Pengiriman dari Surabaya menggunakan tarif resmi ekspedisi.</div>
+    <div id="priceBanner" class="notice" style="margin-top:12px;">Memuat harga terbaru...</div>
+  </section>
+
+  <form id="orderForm" hidden>
+    <section class="card">
+      <h2>1. Pilihan Jersey</h2>
+      <div id="itemsWrap"></div>
+      <button type="button" class="sec" id="btnAddItem">+ Tambah Ukuran Lain</button>
+    </section>
+
+    <section class="card">
+      <h2>2. Data Pemesan &amp; Tujuan Pengiriman</h2>
+      <div class="grid">
+        <div><label>Nama Lengkap *</label><input id="name" required /></div>
+        <div><label>Nomor WhatsApp *</label><input id="whatsapp" placeholder="08xxxxxxxxxx" required /></div>
+        <div class="wide"><label>Email *</label><input id="email" type="email" required /></div>
+        <div class="wide">
+          <label>Cari Kota / Kabupaten / Kecamatan Tujuan *</label>
+          <div style="display:flex; gap:8px;">
+            <input id="destSearch" placeholder="Ketik min. 3 huruf, misal: Bandung, Sleman, Denpasar..." />
+            <button type="button" class="sec" id="btnSearchDest">Cari</button>
+          </div>
+          <div id="destResults" class="dest-list" hidden></div>
+          <div id="selectedDestText" class="muted" style="margin-top:6px;"></div>
+        </div>
+        <div class="wide"><label>Alamat Lengkap (Jalan, RT/RW, Patokan) *</label><textarea id="address" rows="2" required></textarea></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Pilih Ekspedisi (Dari Surabaya)</h2>
+      <div class="grid">
+        <div>
+          <label>Kurir *</label>
+          <select id="courier">
+            <option value="jne">JNE</option>
+            <option value="jnt">J&amp;T Express</option>
+            <option value="sicepat">SiCepat</option>
+            <option value="pos">POS Indonesia</option>
+            <option value="anteraja">AnterAja</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:end;">
+          <button type="button" id="btnCheckCost" style="width:100%;">Cek Ongkos Kirim</button>
+        </div>
+        <div class="wide">
+          <label>Layanan Pengiriman *</label>
+          <select id="serviceSelect" required>
+            <option value="">-- Pilih tujuan lalu klik Cek Ongkos Kirim --</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Ringkasan &amp; Pembayaran</h2>
+      <div class="notice" style="margin-bottom:14px;">
+        <div class="summary-row"><span>Total Jersey (<span id="sumQty">0</span> pcs)</span><span id="sumSubtotal">Rp0</span></div>
+        <div class="summary-row"><span>Estimasi Berat</span><span id="sumWeight">0 gram</span></div>
+        <div class="summary-row"><span>Ongkos Kirim</span><span id="sumOngkir">Rp0</span></div>
+        <div class="summary-total"><span>Total Transfer</span><span id="sumTotal">Rp0</span></div>
+        <div style="margin-top:10px; font-size:.9rem;">
+          Transfer ke <b id="bankInfo">BCA 8223837997 a.n. Gemilang Ekawira Argani</b>
+          <button type="button" class="sec" id="btnCopyAcc" style="padding:4px 10px; margin-left:6px; font-size:.82rem;">Salin Rekening</button>
+        </div>
+      </div>
+
+      <label>Unggah Bukti Transfer (JPG/PNG/PDF, maks. 5 MB) *</label>
+      <input id="transferFile" type="file" accept=".jpg,.jpeg,.png,.pdf" required />
+
+      <div style="margin-top:16px;">
+        <button type="submit" id="btnSubmit" style="width:100%;">Kirim Pesanan</button>
+      </div>
+      <div id="formStatus" class="notice" style="margin-top:12px;" hidden></div>
+    </section>
+  </form>
+</div>
+
+<script>
+const API_URL = 'GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT_BARU';
+
+const $ = id => document.getElementById(id);
+const fmtRp = n => 'Rp' + (Number(n) || 0).toLocaleString('id-ID');
+
+let UNIT_PRICE = 199000;
+let WEIGHT_PER_PCS = 350;
+let BANK_ACC = '8223837997';
+let SELECTED_DEST = null; // { id, label }
+let SELECTED_SHIPPING = { service: '', cost: 0 };
+
+function addItemRow() {
+  const row = document.createElement('div');
+  row.className = 'item-row';
+  row.innerHTML = `
+    <div>
+      <label>Jenis</label>
+      <select class="it-gender">
+        <option value="Pria">Pria</option>
+        <option value="Wanita">Wanita</option>
+      </select>
+    </div>
+    <div>
+      <label>Ukuran</label>
+      <select class="it-size">
+        <option>XXS</option><option>XS</option><option>S</option>
+        <option selected>M</option><option>L</option><option>XL</option>
+        <option>2XL</option><option>3XL</option>
+      </select>
+    </div>
+    <div>
+      <label>Jumlah</label>
+      <input type="number" class="it-qty" min="1" value="1" />
+    </div>
+    <button type="button" class="del" title="Hapus">✕</button>
+  `;
+  row.querySelector('.it-qty').addEventListener('input', () => {
+    resetShippingSelection();
+    updateSummary();
+  });
+  row.querySelector('.del').addEventListener('click', () => {
+    if (document.querySelectorAll('.item-row').length > 1) {
+      row.remove();
+      resetShippingSelection();
+      updateSummary();
+    }
+  });
+  $('itemsWrap').appendChild(row);
+  updateSummary();
+}
+
+function getItems() {
+  return [...document.querySelectorAll('.item-row')].map(r => ({
+    gender: r.querySelector('.it-gender').value,
+    size: r.querySelector('.it-size').value,
+    qty: Math.max(1, Number(r.querySelector('.it-qty').value) || 1)
+  }));
+}
+
+function getTotalQty() {
+  return getItems().reduce((s, it) => s + it.qty, 0);
+}
+
+function resetShippingSelection() {
+  SELECTED_SHIPPING = { service: '', cost: 0 };
+  $('serviceSelect').innerHTML = '<option value="">-- Klik Cek Ongkos Kirim untuk memperbarui tarif --</option>';
+}
+
+function updateSummary() {
+  const qty = getTotalQty();
+  const weight = qty * WEIGHT_PER_PCS;
+  const subtotal = qty * UNIT_PRICE;
+  const total = subtotal + SELECTED_SHIPPING.cost;
+
+  $('sumQty').textContent = qty;
+  $('sumWeight').textContent = weight.toLocaleString('id-ID') + ' gram';
+  $('sumSubtotal').textContent = fmtRp(subtotal);
+  $('sumOngkir').textContent = fmtRp(SELECTED_SHIPPING.cost);
+  $('sumTotal').textContent = fmtRp(total);
+}
+
+async function init() {
+  try {
+    const res = await fetch(API_URL + '?action=config');
+    const json = await res.json();
+    if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat konfigurasi.');
+
+    WEIGHT_PER_PCS = json.weightPerPcs || 350;
+    if (json.bank) {
+      BANK_ACC = json.bank.account;
+      $('bankInfo').textContent = `${json.bank.name} ${json.bank.account} a.n. ${json.bank.owner}`;
+    }
+
+    if (!json.pricing.open) {
+      $('priceBanner').className = 'notice err';
+      $('priceBanner').textContent = json.pricing.label + ' (Pemesanan buka 1–24 Desember 2026).';
+      return;
+    }
+
+    UNIT_PRICE = json.pricing.price;
+    $('priceBanner').innerHTML = `<b>${json.pricing.label}:</b> ${fmtRp(UNIT_PRICE)} / pcs`;
+    $('orderForm').hidden = false;
+    addItemRow();
+  } catch (err) {
+    $('priceBanner').className = 'notice err';
+    $('priceBanner').textContent = 'Gagal terhubung ke server: ' + err.message;
+  }
+}
+
+$('btnAddItem').addEventListener('click', addItemRow);
+
+$('btnSearchDest').addEventListener('click', async () => {
+  const q = $('destSearch').value.trim();
+  if (q.length < 3) return alert('Ketik minimal 3 huruf nama kota/kecamatan.');
+  $('destResults').hidden = false;
+  $('destResults').innerHTML = '<div class="dest-item">Mencari lokasi...</div>';
+
+  try {
+    const res = await fetch(API_URL + '?action=searchDestination&q=' + encodeURIComponent(q));
+    const json = await res.json();
+    const list = json.data || [];
+    if (!list.length) {
+      $('destResults').innerHTML = '<div class="dest-item">Lokasi tidak ditemukan. Coba nama kecamatan/kota lain.</div>';
+      return;
+    }
+    $('destResults').innerHTML = '';
+    list.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'dest-item';
+      div.textContent = item.label;
+      div.addEventListener('click', () => {
+        SELECTED_DEST = { id: item.id, label: item.label };
+        $('selectedDestText').innerHTML = 'Tujuan dipilih: <b>' + item.label + '</b>';
+        $('destResults').hidden = true;
+        resetShippingSelection();
+        updateSummary();
+      });
+      $('destResults').appendChild(div);
+    });
+  } catch (err) {
+    $('destResults').innerHTML = '<div class="dest-item">Error: ' + err.message + '</div>';
+  }
+});
+
+$('btnCheckCost').addEventListener('click', async () => {
+  if (!SELECTED_DEST) return alert('Cari dan pilih kota/kecamatan tujuan terlebih dahulu.');
+  const weight = getTotalQty() * WEIGHT_PER_PCS;
+  const courier = $('courier').value;
+  $('serviceSelect').innerHTML = '<option value="">Menghitung ongkir...</option>';
+
+  try {
+    const url = `${API_URL}?action=cost&destination=${encodeURIComponent(SELECTED_DEST.id)}&weight=${weight}&courier=${encodeURIComponent(courier)}`;
+    const res = await fetch(url);
+    const json = await res.json();
+    const list = json.data || [];
+
+    if (!list.length) {
+      $('serviceSelect').innerHTML = '<option value="">Layanan tidak tersedia untuk kurir ini, coba kurir lain.</option>';
+      return;
+    }
+
+    $('serviceSelect').innerHTML = '<option value="">-- Pilih Layanan --</option>';
+    list.forEach(svc => {
+      const opt = document.createElement('option');
+      const label = `${svc.name} - ${svc.service} (${svc.etd || '-'} hari) — ${fmtRp(svc.cost)}`;
+      opt.value = JSON.stringify({ service: `${svc.name} ${svc.service}`, cost: Number(svc.cost) || 0 });
+      opt.textContent = label;
+      $('serviceSelect').appendChild(opt);
+    });
+  } catch (err) {
+    $('serviceSelect').innerHTML = '<option value="">Gagal cek ongkir</option>';
+  }
+});
+
+$('serviceSelect').addEventListener('change', () => {
+  if (!$('serviceSelect').value) {
+    SELECTED_SHIPPING = { service: '', cost: 0 };
+  } else {
+    SELECTED_SHIPPING = JSON.parse($('serviceSelect').value);
+  }
+  updateSummary();
+});
+
+$('btnCopyAcc').addEventListener('click', () => {
+  navigator.clipboard.writeText(BANK_ACC);
+  $('btnCopyAcc').textContent = 'Disalin!';
+  setTimeout(() => $('btnCopyAcc').textContent = 'Salin Rekening', 1500);
+});
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1]);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+$('orderForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  if (!SELECTED_DEST) return alert('Silakan pilih lokasi tujuan terlebih dahulu.');
+  if (!SELECTED_SHIPPING.cost) return alert('Silakan cek dan pilih layanan ekspedisi.');
+
+  const file = $('transferFile').files[0];
+  if (!file) return alert('Unggah bukti transfer terlebih dahulu.');
+  if (file.size > 5 * 1024 * 1024) return alert('Ukuran file maksimal 5 MB.');
+
+  const btn = $('btnSubmit');
+  btn.disabled = true;
+  btn.textContent = 'Mengirim pesanan...';
+  $('formStatus').hidden = true;
+
+  try {
+    const base64 = await fileToBase64(file);
+    const payload = {
+      name: $('name').value.trim(),
+      whatsapp: $('whatsapp').value.trim(),
+      email: $('email').value.trim(),
+      destinationId: SELECTED_DEST.id,
+      destinationLabel: SELECTED_DEST.label,
+      address: $('address').value.trim(),
+      items: getItems(),
+      courierService: SELECTED_SHIPPING.service,
+      shippingCost: SELECTED_SHIPPING.cost,
+      transferFile: { name: file.name, mimeType: file.type, base64 }
+    };
+
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if (json.status !== 'success') throw new Error(json.message || 'Gagal mengirim pesanan.');
+
+    $('formStatus').className = 'notice';
+    $('formStatus').textContent = json.message;
+    $('formStatus').hidden = false;
+    $('orderForm').reset();
+    SELECTED_DEST = null;
+    $('selectedDestText').textContent = '';
+    resetShippingSelection();
+    updateSummary();
+  } catch (err) {
+    $('formStatus').className = 'notice err';
+    $('formStatus').textContent = 'Gagal: ' + err.message;
+    $('formStatus').hidden = false;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Kirim Pesanan';
+  }
+});
+
+init();
+</script>
+</body>
+</html>
