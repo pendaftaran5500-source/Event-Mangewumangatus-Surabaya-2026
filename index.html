@@ -334,14 +334,79 @@ function getOptionalJerseyInfo() {
 }
 
 // Summit & Jersey Opsional Summit buka 7-24 Desember 2026
-function isSummitDateActive() {
+const DEFAULT_DATES = {
+ mainStart: '2026-11-06',
+ mainEnd: '2026-12-06',
+ summitStart: '2026-12-07',
+ summitEnd: '2026-12-24',
+ kolStart: '2026-11-06',
+ kolEnd: '2026-12-24'
+};
+
+function getDatesConfig() {
+ return { ...DEFAULT_DATES, ...(APP_SETTINGS?.dates || {}) };
+}
+
+function isInDateRange(startStr, endStr) {
+ if (!startStr || !endStr) return true;
+ const [sy, sm, sd] = startStr.split('-').map(Number);
+ const [ey, em, ed] = endStr.split('-').map(Number);
  const now = new Date();
- const start = new Date(2026, 11, 7, 0, 0, 0);
- const end = new Date(2026, 11, 24, 23, 59, 59);
+ const start = new Date(sy, sm - 1, sd, 0, 0, 0);
+ const end = new Date(ey, em - 1, ed, 23, 59, 59);
  return now >= start && now <= end;
 }
 
-$('summitOption').hidden = !isSummitDateActive();
+function formatIndoDate(dateStr) {
+ if (!dateStr) return '';
+ const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+ const [y, m, d] = dateStr.split('-').map(Number);
+ return `${d} ${bulan[m - 1]} ${y}`;
+}
+
+function isSummitDateActive() {
+ const dt = getDatesConfig();
+ return isInDateRange(dt.summitStart, dt.summitEnd);
+}
+
+function applyRegistrationSchedule() {
+ const dt = getDatesConfig();
+ const mainOpen = isInDateRange(dt.mainStart, dt.mainEnd);
+ const summitEnabled = APP_SETTINGS?.active?.summit !== false;
+ const summitOpen = summitEnabled && isInDateRange(dt.summitStart, dt.summitEnd);
+ const kolOpen = IS_KOL_LINK && isInDateRange(dt.kolStart, dt.kolEnd);
+
+ // 1. Kategori Utama (500Km Solo, Pair, 50Km, 5Km)
+ document.querySelectorAll('.main-cat').forEach(lbl => {
+  lbl.hidden = !mainOpen;
+  const radio = lbl.querySelector('input[type=radio]');
+  if (radio && !mainOpen && radio.checked) radio.checked = false;
+ });
+
+ // 2. Summit 500Km (Berdiri sendiri)
+ $('summitOption').hidden = !summitOpen;
+ const summitRadio = document.querySelector('[name=event][value="summit"]');
+ if (summitRadio && !summitOpen && summitRadio.checked) summitRadio.checked = false;
+
+ // 3. 500Km KOL (Berdiri sendiri)
+ $('kolOption').hidden = !kolOpen;
+ const kolRadio = document.querySelector('[name=event][value="500km kol"]');
+ if (kolRadio && !kolOpen && kolRadio.checked) kolRadio.checked = false;
+
+ // Tampilkan pemberitahuan jika kategori yang dicari sedang tutup
+ const noticeEl = $('closedNotice');
+ if (IS_KOL_LINK && !kolOpen) {
+  noticeEl.textContent = `Pendaftaran khusus 500Km KOL sedang ditutup (Periode: ${formatIndoDate(dt.kolStart)} – ${formatIndoDate(dt.kolEnd)}).`;
+  noticeEl.hidden = false;
+ } else if (!mainOpen && !summitOpen && !kolOpen) {
+  noticeEl.textContent = 'Pendaftaran saat ini sedang ditutup.';
+  noticeEl.hidden = false;
+ } else {
+  noticeEl.hidden = true;
+ }
+}
+
+applyRegistrationSchedule();
 
 if (IS_ADMIN_LINK) {
  $('adminPanel').hidden = false;
