@@ -103,14 +103,15 @@
  <form id="f">
   <section class="card">
    <h2>1. Kategori event</h2>
-   <div class="options">
-    <label><input type="radio" name="event" value="500km solo" required>500Km Solo</label>
-    <label><input type="radio" name="event" value="500km pairing" required>500Km Pair</label>
-    <label><input type="radio" name="event" value="50km" required>50Km</label>
-    <label><input type="radio" name="event" value="5km parenting bike" required>5Km Parent &amp; Kids Ride</label>
+      <div class="options">
+    <label class="main-cat"><input type="radio" name="event" value="500km solo" required>500Km Solo</label>
+    <label class="main-cat"><input type="radio" name="event" value="500km pairing" required>500Km Pair</label>
+    <label class="main-cat"><input type="radio" name="event" value="50km" required>50Km</label>
+    <label class="main-cat"><input type="radio" name="event" value="5km parenting bike" required>5Km Parent &amp; Kids Ride</label>
     <label id="summitOption"><input type="radio" name="event" value="summit"><span id="summitLabelText">Summit 500Km</span></label>
     <label id="kolOption" hidden><input type="radio" name="event" value="500km kol"><span id="kolLabelText">500Km KOL</span> <span class="kol-badge">Undangan Khusus</span></label>
    </div>
+   <div id="closedNotice" class="notice" style="margin-top:10px;background:#fff0ed;color:#8b2b1d;" hidden></div>
    <div id="price" class="notice" style="margin-top:12px">Pilih kategori untuk melihat harga &amp; fasilitas.</div>
    <div id="facility" class="notice" style="margin-top:8px;" hidden></div>
   </section>
