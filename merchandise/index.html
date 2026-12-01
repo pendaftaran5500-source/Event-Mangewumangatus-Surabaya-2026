@@ -271,7 +271,13 @@ async function init() {
     }
 
     UNIT_PRICE = json.pricing.price;
-    $('priceBanner').innerHTML = `<b>${json.pricing.label}:</b> ${fmtRp(UNIT_PRICE)} / pcs`;
+        $('priceBanner').innerHTML = `
+      <b>${json.pricing.label}:</b> ${fmtRp(UNIT_PRICE)} / pcs
+      <div style="margin-top:6px; font-size:13px; line-height:1.5; font-weight:normal;">
+        • <b>Batch 1 (s.d. 7 Des 2026):</b> Jersey dibagikan saat event.<br>
+        • <b>Batch 2 (8 – 24 Des 2026):</b> Jersey dibagikan/dikirim mulai 20 Jan 2027.
+      </div>
+    `;
     $('orderForm').hidden = false;
     addItemRow();
     toggleDeliveryMethod();
