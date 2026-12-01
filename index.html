@@ -759,14 +759,14 @@ function jerseys() {
   // Ambil elemen pembungkus desain jersey agar bisa kita sembunyikan/munculkan secara dinamis
   const noticeJersey = document.querySelector('#jerseyCard .notice');
 
-  if (is500Included) {
+    if (is500Included) {
     $('jerseyTitle').textContent = 'Ukuran jersey (Sudah termasuk paket 500Km)';
     $('optJerseyToggleWrap').hidden = true;
     $('optJerseyCheck').checked = false;
-    
-    // SEMBUNYIKAN desain jersey & size chart untuk kategori 500Km Solo & Pairing
+
+    // Sembunyikan desain jersey saja, Size Chart tetap tampil
     if (noticeJersey) noticeJersey.hidden = true;
-    $('sizeChartBox').hidden = true;
+    $('sizeChartBox').hidden = false;
 
     const arr = [['primary', 'Peserta utama']];
     if (pair) arr.push(['pair', 'Pasangan']);
