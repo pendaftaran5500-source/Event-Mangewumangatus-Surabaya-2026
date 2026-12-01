@@ -743,40 +743,49 @@ function renderJerseyFields(arr) {
 }
 
 function jerseys() {
- const e = String(choice() || '').trim().toLowerCase();
- const pair = e.includes('500km') && e.includes('pair');
- const is500Included = (e.includes('500km') && e.includes('solo')) || pair;
- const optChecked = $('optJerseyCheck').checked;
+  const e = String(choice() || '').trim().toLowerCase();
+  const pair = e.includes('500km') && e.includes('pair');
+  const is500Included = (e.includes('500km') && e.includes('solo')) || pair;
+  const optChecked = $('optJerseyCheck').checked;
 
- if (!e) {
-  $('jerseyCard').hidden = true;
-  $('jerseys').innerHTML = '';
-  return;
- }
-
- $('jerseyCard').hidden = false;
-
- if (is500Included) {
-  $('jerseyTitle').textContent = 'Ukuran jersey (Sudah termasuk paket 500Km)';
-  $('optJerseyToggleWrap').hidden = true;
-  $('optJerseyCheck').checked = false;
-  $('sizeChartBox').hidden = false;
-
-  const arr = [['primary', 'Peserta utama']];
-  if (pair) arr.push(['pair', 'Pasangan']);
-  renderJerseyFields(arr);
- } else {
-  $('jerseyTitle').textContent = 'Pembelian Jersey (Opsional)';
-  $('optJerseyToggleWrap').hidden = false;
-
-  if (optChecked) {
-   $('sizeChartBox').hidden = false;
-   renderJerseyFields([['primary', 'Ukuran Jersey Opsional']]);
-  } else {
-   $('sizeChartBox').hidden = true;
-   $('jerseys').innerHTML = '';
+  if (!e) {
+    $('jerseyCard').hidden = true;
+    $('jerseys').innerHTML = '';
+    return;
   }
- }
+
+  $('jerseyCard').hidden = false;
+
+  // Ambil elemen pembungkus desain jersey agar bisa kita sembunyikan/munculkan secara dinamis
+  const noticeJersey = document.querySelector('#jerseyCard .notice');
+
+  if (is500Included) {
+    $('jerseyTitle').textContent = 'Ukuran jersey (Sudah termasuk paket 500Km)';
+    $('optJerseyToggleWrap').hidden = true;
+    $('optJerseyCheck').checked = false;
+    
+    // SEMBUNYIKAN desain jersey & size chart untuk kategori 500Km Solo & Pairing
+    if (noticeJersey) noticeJersey.hidden = true;
+    $('sizeChartBox').hidden = true;
+
+    const arr = [['primary', 'Peserta utama']];
+    if (pair) arr.push(['pair', 'Pasangan']);
+    renderJerseyFields(arr);
+  } else {
+    // TAMPILKAN KEMBALI desain jersey untuk kategori lain (yang bisa opsional beli)
+    if (noticeJersey) noticeJersey.hidden = false;
+    
+    $('jerseyTitle').textContent = 'Pembelian Jersey (Opsional)';
+    $('optJerseyToggleWrap').hidden = false;
+
+    if (optChecked) {
+      $('sizeChartBox').hidden = false;
+      renderJerseyFields([['primary', 'Ukuran Jersey Opsional']]);
+    } else {
+      $('sizeChartBox').hidden = true;
+      $('jerseys').innerHTML = '';
+    }
+  }
 }
 
 function copyAccountNumber() {
