@@ -368,7 +368,10 @@ $('orderForm').addEventListener('submit', async (ev) => {
       items: getItems(),
       courierService: SELECTED_SHIPPING.service,
       shippingCost: SELECTED_SHIPPING.cost,
-      transferFile: { name: file.name, mimeType: file.type, base64 }
+      transferFile: { name: file.name, mimeType: file.type, base64 },
+      email: $('email').value.trim(),
+      province: $('province').value,
+      destinationId: SELECTED_DEST.id,
     };
 
     const res = await fetch(API_URL, {
