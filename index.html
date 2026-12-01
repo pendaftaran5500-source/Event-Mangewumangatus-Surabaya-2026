@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <base target="_top">
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Mangewumangatus 2026 - Surabaya</title>
+ <style>
+ :root { --ink:#18231f; --muted:#64736c; --line:#dce5df; --green:#176b4d; --pale:#f2f7f3; }
+ * { box-sizing:border-box; }
+ body { margin:0; background:#f5f7f5; color:var(--ink); font:16px/1.5 Arial, sans-serif; }
+ .hero { background:#153e31; color:white; padding:28px 18px; }
+ .hero-inner { max-width:800px; margin:auto; text-align:center; }
+ .hero img { width:100%; max-height:250px; object-fit:cover; border-radius:8px; margin-bottom:10px; }
+ h1 { margin:8px 0; font-size:clamp(26px,5vw,38px); }
+ .subtitle { font-size:16px; opacity:.92; }
+ main { max-width:800px; margin:auto; padding:18px 12px 40px; }
+ .card { background:white; border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+ h2 { font-size:19px; margin:0 0 14px; }
+ .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+ .field { display:flex; flex-direction:column; gap:5px; }
+ .wide { grid-column:1/-1; }
+ label { font-size:14px; font-weight:bold; }
+ input, select, textarea { width:100%; min-height:44px; padding:10px; border:1px solid #cbd7cf; border-radius:9px; font:inherit; }
+ textarea { min-height:80px; }
+ .options { display:grid; gap:8px; }
+ .options label, .check { display:flex; gap:9px; align-items:center; border:1px solid var(--line); padding:10px; border-radius:9px; cursor:pointer; }
+ .options input, .check input { width:18px; min-height:18px; margin:0; }
+ .notice { background:var(--pale); padding:12px; border-radius:9px; font-size:13px; color:#315343; }
+ .price { font-size:21px; font-weight:bold; color:var(--green); }
+ button { background:var(--green); color:white; border:0; border-radius:9px; padding:13px 18px; font-weight:bold; cursor:pointer; }
+ button:disabled { opacity:.5; cursor:not-allowed; }
+ .copy-btn { padding:6px 10px; font-size:12px; margin-left:6px; }
+ #status { display:none; padding:13px; border-radius:9px; white-space:pre-wrap; margin-bottom:14px; }
+ #status.ok { display:block; background:#e8f7ed; color:#155d32; border:1px solid #b7e4c7; }
+ #status.err { display:block; background:#fff0ed; color:#8b2b1d; border:1px solid #f5c2c7; }
+ [hidden] { display:none!important; }
+ .minor-box { background:#fff8e6; border:1px solid #f0c36d; border-left:4px solid #d9822b; padding:14px; border-radius:10px; font-size:13px; color:#5c3c00; }
+ .minor-box b { color:#7a4b00; }
+ .kol-badge { display:inline-block; background:#176b4d; color:#fff; font-size:11px; padding:2px 7px; border-radius:99px; margin-left:6px; }
+ .dl-btn { display:inline-block; background:#d9822b; color:#fff; text-decoration:none; padding:9px 14px; border-radius:8px; font-weight:bold; font-size:13px; margin:8px 0; }
+ .lock-warn { color:#b42318; font-weight:bold; font-size:13px; margin-top:6px; display:block; }
+ .file-ok { color:#155d32; font-weight:bold; font-size:12px; margin-top:4px; display:block; }
+ @media(max-width:560px) { .grid { grid-template-columns:1fr; } .wide { grid-column:auto; } .card { padding:15px; } }
+ </style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="hero-inner">
+ <img src="header-banner.png" alt="Banner Mangewumangatus 2026">
+ <h1>Mangewumangatus 2026 - Surabaya</h1>
+ <div class="subtitle">Rodalink HR Muhammad</div>
+ </div>
+</header>
+
+<main>
+ <div id="status"></div>
+ 
+  <section class="card" id="adminPanel" hidden style="border:2px solid #176b4d;">
+   <h2>⚙️ Panel Admin — Pengaturan Form</h2>
+   <div id="adminStatus" class="notice" style="margin-bottom:12px;">Ubah pengaturan di bawah lalu klik Simpan. Tidak perlu deploy ulang Netlify.</div>
+   <div class="grid">
+     <div class="field wide"><label>PIN Admin *</label><input id="admPin" type="password" placeholder="Masukkan PIN Admin"></div>
+     <div class="field"><label>Nama Event</label><input id="admTitle"></div>
+     <div class="field"><label>Subjudul / Lokasi</label><input id="admSubtitle"></div>
+
+     <div class="field"><label>Nama Bank</label><input id="admBankName"></div>
+     <div class="field"><label>Atas Nama Rekening</label><input id="admBankOwner"></div>
+     <div class="field wide"><label>Nomor Rekening</label><input id="admBankAcc"></div>
+
+     <div class="field"><label>Harga 500Km Solo</label><input id="admPriceSolo" type="number"></div>
+     <div class="field"><label>Harga 500Km Pair</label><input id="admPricePair" type="number"></div>
+     <div class="field"><label>Harga 500Km KOL</label><input id="admPriceKol" type="number"></div>
+     <div class="field"><label>Harga 50Km</label><input id="admPrice50" type="number"></div>
+     <div class="field"><label>Harga 5Km</label><input id="admPrice5" type="number"></div>
+     <div class="field"><label>Harga Summit</label><input id="admPriceSummit" type="number"></div>
+     <div class="field wide"><label>Harga Jersey Opsional</label><input id="admPriceJersey" type="number"></div>
+
+     <div class="field"><label>Label Kategori Summit</label><input id="admLblSummit"></div>
+     <div class="field"><label>Label Kategori KOL</label><input id="admLblKol"></div>
+     <div class="field wide">
+       <label class="check"><input id="admActSummit" type="checkbox"> Aktifkan Kategori Summit</label>
+     </div>
+   </div>
+   <p style="margin-top:14px;">
+     <button type="button" id="btnSaveAdmin">Simpan Pengaturan</button>
+   </p>
+ </section>
+
+ <form id="f">
+ <section class="card">
+ <h2>1. Kategori event</h2>
+ <div class="options">
+ <label><input type="radio" name="event" value="500km solo" required>500Km Solo</label>
+ <label><input type="radio" name="event" value="500km pairing" required>500Km Pair</label>
+ <label><input type="radio" name="event" value="50km" required>50Km</label>
+ <label><input type="radio" name="event" value="5km parenting bike" required>5Km Parent &amp; Kids Ride</label>
+ <label id="summitOption"><input type="radio" name="event" value="summit">Summit 500Km</label>
+ <label id="kolOption" hidden><input type="radio" name="event" value="500km kol">500Km KOL <span class="kol-badge">Undangan Khusus</span></label>
+ </div>
+ <div id="price" class="notice" style="margin-top:12px">Pilih kategori untuk melihat harga &amp; fasilitas.</div>
+ <div id="facility" class="notice" style="margin-top:8px;" hidden></div>
+ </section>
+
+ <section class="card">
+ <h2>2. Data peserta utama</h2>
+ <div class="grid">
+ <div class="field"><label>Nama lengkap *</label><input id="pName" required></div>
+ <div class="field"><label>WhatsApp *</label><input id="pWa" required type="tel" placeholder="Contoh: 081234567890"></div>
+ <div class="field">
+ <label>Tanggal lahir *</label>
+ <input id="pDob" required type="date">
+ <small id="pAgeInfo" style="color:var(--muted);font-size:12px;"></small>
+ </div>
+
+ <div class="field wide minor-box" id="pMinorWrap" hidden>
+ <b>Syarat Mutlak Peserta di Bawah Usia Dewasa</b>
+ <p style="margin:6px 0;">Usia peserta terdeteksi di bawah batas usia dewasa saat pelaksanaan event. Peserta <b>wajib</b> mengunduh template surat keterangan/izin orang tua, mencetak dan menandatanganinya, lalu mengunggahnya di bawah ini. Form pendaftaran terkunci selama surat belum diunggah.</p>
+ <div>
+ <a id="dlTemplatePrimary" class="dl-btn" href="#" download="Surat_Izin_Orang_Tua_Mangewumangatus_2026.html">Unduh Template Surat Izin Orang Tua</a>
+ </div>
+ <label style="margin-top:6px;">Upload Surat Izin Orang Tua (JPG/PNG/PDF, maks 5 MB) *</label>
+ <input id="pMinorFile" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf">
+ <span id="pMinorFileInfo" class="file-ok"></span>
+ <span id="pMinorWarn" class="lock-warn"></span>
+ </div>
+
+ <div class="field"><label>Email *</label><input id="email" required type="email" placeholder="nama@email.com"></div>
+ <div class="field"><label>Konfirmasi Email *</label><input id="confirmEmail" required type="email" placeholder="Ketik ulang email Anda"></div>
+
+ <div class="field"><label>Negara</label><select id="pCountry"><option>Indonesia</option><option>Luar negeri</option></select></div>
+ <div class="field" id="pProvinceWrap"><label>Provinsi *</label><select id="pProvince" required><option value="">Memuat...</option></select></div>
+ <div class="field" id="pCityWrap"><label>Kabupaten/Kota *</label><select id="pCity" required disabled><option value="">Pilih provinsi dahulu</option></select></div>
+ <div class="field wide"><label>Alamat lengkap *</label><textarea id="pAddress" required></textarea></div>
+ <div class="field" id="pStateWrap" hidden><label>Provinsi/State *</label><input id="pState"></div>
+ <div class="field" id="pForeignCityWrap" hidden><label>Kota *</label><input id="pForeignCity"></div>
+ </div>
+ </section>
+
+ <section class="card" id="pair" hidden>
+ <h2>3. Data pasangan</h2>
+ <div class="grid">
+ <div class="field"><label>Nama pasangan *</label><input id="qName"></div>
+ <div class="field"><label>WhatsApp pasangan *</label><input id="qWa" type="tel"></div>
+ <div class="field">
+ <label>Tanggal lahir *</label>
+ <input id="qDob" type="date">
+ <small id="qAgeInfo" style="color:var(--muted);font-size:12px;"></small>
+ </div>
+
+ <div class="field wide minor-box" id="qMinorWrap" hidden>
+ <b>Syarat Mutlak Pasangan di Bawah Usia Dewasa</b>
+ <p style="margin:6px 0;">Usia pasangan terdeteksi di bawah batas usia dewasa saat pelaksanaan event. Wajib mengunggah surat keterangan/izin orang tua pasangan.</p>
+ <div>
+ <a id="dlTemplatePair" class="dl-btn" href="#" download="Surat_Izin_Orang_Tua_Pasangan_Mangewumangatus_2026.html">Unduh Template Surat Izin Orang Tua</a>
+ </div>
+ <label style="margin-top:6px;">Upload Surat Izin Orang Tua Pasangan (JPG/PNG/PDF, maks 5 MB) *</label>
+ <input id="qMinorFile" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf">
+ <span id="qMinorFileInfo" class="file-ok"></span>
+ <span id="qMinorWarn" class="lock-warn"></span>
+ </div>
+
+ <div class="field"><label>Negara pasangan</label><select id="qCountry"><option>Indonesia</option><option>Luar negeri</option></select></div>
+ <div class="field" id="qProvinceWrap"><label>Provinsi *</label><select id="qProvince"><option value="">Memuat...</option></select></div>
+ <div class="field" id="qCityWrap"><label>Kabupaten/Kota *</label><select id="qCity" disabled><option value="">Pilih provinsi dahulu</option></select></div>
+ <div class="field wide"><label>Alamat pasangan *</label><textarea id="qAddress"></textarea></div>
+ <div class="field" id="qStateWrap" hidden><label>Provinsi/State *</label><input id="qState"></div>
+ <div class="field" id="qForeignCityWrap" hidden><label>Kota *</label><input id="qForeignCity"></div>
+ </div>
+ </section>
+
+ <section class="card" id="child" hidden>
+ <h2>3. Data anak (5Km Parent &amp; Kids Ride)</h2>
+ <div class="grid">
+ <div class="field"><label>Nama anak *</label><input id="cName"></div>
+ <div class="field"><label>Tanggal lahir anak *</label><input id="cDob" type="date"></div>
+ <div class="wide notice">Kategori 5Km Parent &amp; Kids Ride dilaksanakan bersama orang tua/wali pendamping sehingga tidak memerlukan surat izin orang tua terpisah.</div>
+ </div>
+ </section>
+
+ <section class="card" id="techCard" hidden>
+ <h2>Data Teknis &amp; Survey</h2>
+ <div class="grid">
+ <div class="field"><label>Merek/Jenis Sepeda *</label><input id="bike" placeholder="Contoh: Polygon Strattos"></div>
+ <div class="field"><label>Cyclocomp *</label><input id="cyclocomp" placeholder="Contoh: Garmin Edge 530"></div>
+ <div class="field"><label>Sensor Cadence *</label><input id="cadence" placeholder="Contoh: Magene / Garmin"></div>
+ <div class="field"><label>HR Sensor *</label><input id="hrSensor" placeholder="Contoh: CooSpo / Garmin Dual"></div>
+ <div class="field"><label>Aplikasi Pembuat Rute *</label><input id="routeApp" placeholder="Contoh: RideWithGPS / Komoot"></div>
+ <div class="field"><label>Komunitas Sepeda</label><input id="community" placeholder="Nama komunitas / Klub"></div>
+ <div class="field wide"><label>Motivasi Mengikuti Mangewumangatus *</label><textarea id="motivation" placeholder="Ceritakan motivasi Anda..."></textarea></div>
+ </div>
+ </section>
+
+ <section class="card">
+ <h2>Kontak darurat</h2>
+ <div class="grid">
+ <div class="field"><label>Nama *</label><input id="eName" required></div>
+ <div class="field"><label>Hubungan *</label><select id="eRelation" required><option value="">Pilih</option><option>Pasangan</option><option>Orang tua</option><option>Anak</option><option>Saudara</option><option>Teman</option><option>Lainnya</option></select></div>
+ <div class="field wide"><label>WhatsApp *</label><input id="eWa" required type="tel"></div>
+ </div>
+ </section>
+
+ <section class="card">
+ <h2>Media sosial</h2>
+ <div class="grid">
+ <div class="field"><label>Strava</label><input id="strava"></div>
+ <div class="field"><label>Instagram</label><input id="instagram"></div>
+ </div>
+ </section>
+
+ <section class="card">
+ <h2>Informasi kesehatan</h2>
+ <div class="grid">
+ <div class="field"><label>Asuransi</label><input id="insurance" placeholder="Nama asuransi / Tidak ada"></div>
+ <div class="field"><label>Golongan darah *</label><select id="blood" required><option value="">Pilih</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Tidak tahu</option></select></div>
+ <div class="field wide"><label>Riwayat kesehatan/alergi *</label><textarea id="history" required placeholder="Jika tidak ada, tulis Tidak ada"></textarea></div>
+ </div>
+ </section>
+
+ <section class="card" id="jerseyCard" hidden>
+ <h2 id="jerseyTitle">Ukuran jersey</h2>
+
+ <div class="notice" style="margin-bottom:12px;">
+ <p style="text-align:center; margin:0 0 8px;"><b>Desain Jersey Official — MONOWAVE Long Sleeve Jersey</b></p>
+ <div style="text-align:center;">
+ <a href="desain-jersey.jpg" target="_blank" rel="noopener">
+ <img src="desain-jersey.jpg" alt="Desain MONOWAVE Long Sleeve Jersey" style="max-width:100%; max-height:360px; width:auto; height:auto; border-radius:8px; border:1px solid var(--line); background:white;">
+ </a>
+ </div>
+ <small style="display:block; text-align:center; margin-top:6px;">Ketuk gambar untuk memperbesar desain jersey.</small>
+ </div>
+
+ <div id="optJerseyToggleWrap" style="margin-bottom:12px;" hidden>
+ <label class="check">
+ <input id="optJerseyCheck" type="checkbox">
+ <span id="optJerseyLabel">Tambah Pembelian Jersey Official (+Rp250.000)</span>
+ </label>
+ </div>
+
+ <div id="jerseys" class="grid"></div>
+
+ <div id="sizeChartBox" class="notice" style="margin-top:10px;">
+ <p style="text-align:center; margin-bottom:8px;"><b>Panduan Ukuran Jersey (Size Chart)</b></p>
+ <div style="text-align:center;">
+ <a href="sizechart.jpg" target="_blank" rel="noopener">
+ <img src="sizechart.jpg" alt="Size Chart" style="max-width:100%; height:auto; border-radius:8px; border:1px solid var(--line); background:white;">
+ </a>
+ </div>
+ <small style="display:block; text-align:center; margin-top:8px;">Ketuk gambar untuk memperjelas detail ukuran.</small>
+ </div>
+ </section>
+
+ <section class="card">
+ <h2>Pembayaran</h2>
+ <div id="bank" class="notice">Pilih kategori untuk melihat nominal dan rekening.</div>
+ <div class="field" id="proofWrap" style="margin-top:12px">
+ <label>Bukti transfer JPG/PNG/PDF, maksimal 5 MB *</label>
+ <input id="proof" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" required>
+ <span id="proofInfo" class="file-ok"></span>
+ </div>
+ </section>
+
+ <section class="card">
+ <h2>Deklarasi persetujuan</h2>
+ <ol>
+ <li>Event bersifat self-supported/unsupported, dan saya bertanggung jawab penuh atas keselamatan diri sendiri.</li>
+ <li>Penyelenggara tidak bertanggung jawab atas insiden atau kecelakaan selama event.</li>
+ <li>Saya memastikan kondisi tubuh sehat dan layak menempuh jarak serta elevasi sesuai kategori.</li>
+ <li>Saya menyetujui data aktivitas (Strava/GPS) digunakan untuk verifikasi, dokumentasi, dan publikasi event.</li>
+ <li>Saya memahami karakteristik event dan menjunjung kejujuran data, disiplin rute dan waktu, serta sportivitas.</li>
+ </ol>
+ <label class="check"><input id="declaration" type="checkbox" required>Saya telah membaca, memahami, dan menyetujui seluruh deklarasi.</label>
+ </section>
+
+ <section class="card">
+ <div class="notice">
+ Status awal pembayaran: <b>Menunggu Verifikasi</b>. Pendaftaran belum dianggap lunas sebelum diperiksa panitia.<br><br>
+ <b>Penting:</b> Harap cek email Anda (folder <b>Inbox</b> &amp; <b>Spam/Junk</b>) secara berkala untuk menerima update status pendaftaran dan bukti pembayaran.
+ </div>
+ <p>
+ <button id="send" type="submit">Kirim Pendaftaran</button>
+ <span id="globalLockWarn" class="lock-warn"></span>
+ </p>
+ </section>
+ </form>
+</main>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsYiGneTtlEY8go98C8ULQ0zNJtZxDM01kGlPe0USMTfhVaZBUQK196JiydyWvlBlPbA/exec";
+
+const ADULT_AGE = 17;
+const EVENT_DATE = new Date(2026, 11, 26); // 26 Desember 2026
+const OPTIONAL_JERSEY_PRICE = 250000; // Ubah sesuai harga jual jersey opsional
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const ALLOWED_MIMES = ['image/jpeg', 'image/png', 'application/pdf'];
+const ALLOWED_EXTS = ['jpg', 'jpeg', 'png', 'pdf'];
+
+const $ = id => document.getElementById(id);
+let D = { provinces: [], prices: null, categories: [] };
+let isSubmitting = false;
+
+// Cek apakah halaman dibuka dengan mode khusus KOL (?mode=kol)
+const urlParams = new URLSearchParams(window.location.search);
+const IS_KOL_LINK = (urlParams.get('mode') || '').trim().toLowerCase() === 'kol';
+const IS_ADMIN_LINK = (urlParams.get('mode') || '').trim().toLowerCase() === 'admin';
+let APP_SETTINGS = null;
+
+function applySettingsToForm(st) {
+  if (!st) return;
+  APP_SETTINGS = st;
+
+  // Update judul & subjudul
+  if (st.eventTitle) {
+    document.title = st.eventTitle;
+    const h1 = document.querySelector('.hero h1');
+    if (h1) h1.textContent = st.eventTitle;
+  }
+  if (st.eventSubtitle) {
+    const sub = document.querySelector('.hero .subtitle');
+    if (sub) sub.textContent = st.eventSubtitle;
+  }
+
+  // Update label & status Summit
+  if (st.labels && st.labels.summit) {
+    const summitRadio = document.querySelector('[name=event][value="summit"]');
+    if (summitRadio && summitRadio.parentElement) {
+      summitRadio.parentElement.lastChild.textContent = st.labels.summit;
+    }
+  }
+  if (st.active && typeof st.active.summit === 'boolean') {
+    $('summitOption').hidden = !st.active.summit;
+  }
+
+  // Update harga dari settings ke objek D.prices
+  if (st.prices) {
+    D.prices = { ...(D.prices || {}), ...st.prices };
+  }
+  if (st.optionalJerseyPrice) {
+    $('optJerseyLabel').textContent = `Tambah Pembelian Jersey Official (+Rp${Number(st.optionalJerseyPrice).toLocaleString('id-ID')})`;
+  }
+
+  // Jika mode admin, isi form admin dengan nilai terbaru
+  if (IS_ADMIN_LINK) {
+    $('adminPanel').hidden = false;
+    $('admTitle').value = st.eventTitle || '';
+    $('admSubtitle').value = st.eventSubtitle || '';
+    $('admBankName').value = st.bankName || '';
+    $('admBankOwner').value = st.bankOwner || '';
+    $('admBankAcc').value = st.bankAccount || '';
+    $('admPriceSolo').value = st.prices?.solo || 750000;
+    $('admPricePair').value = st.prices?.pairing || 1300000;
+    $('admPriceKol').value = st.prices?.kol || 450000;
+    $('admPrice50').value = st.prices?.fifty || 275000;
+    $('admPrice5').value = st.prices?.five || 275000;
+    $('admPriceSummit').value = st.prices?.summit || 100000;
+    $('admPriceJersey').value = st.optionalJerseyPrice || 250000;
+    $('admLblSummit').value = st.labels?.summit || 'Summit 500Km';
+    $('admLblKol').value = st.labels?.kol || '500Km KOL';
+    $('admActSummit').checked = st.active?.summit !== false;
+  }
+}
+
+$('btnSaveAdmin').addEventListener('click', async () => {
+  const pin = v('admPin');
+  if (!pin) return ($('adminStatus').textContent = 'Masukkan PIN Admin terlebih dahulu.');
+
+  const btn = $('btnSaveAdmin');
+  btn.disabled = true;
+  btn.textContent = 'Menyimpan...';
+
+  try {
+    const newSettings = {
+      eventTitle: v('admTitle'),
+      eventSubtitle: v('admSubtitle'),
+      bankName: v('admBankName'),
+      bankOwner: v('admBankOwner'),
+      bankAccount: v('admBankAcc'),
+      optionalJerseyPrice: Number(v('admPriceJersey')) || 250000,
+      prices: {
+        solo: Number(v('admPriceSolo')) || 750000,
+        pairing: Number(v('admPricePair')) || 1300000,
+        kol: Number(v('admPriceKol')) || 450000,
+        fifty: Number(v('admPrice50')) || 275000,
+        five: Number(v('admPrice5')) || 275000,
+        summit: Number(v('admPriceSummit')) || 100000
+      },
+      labels: {
+        summit: v('admLblSummit') || 'Summit 500Km',
+        kol: v('admLblKol') || '500Km KOL'
+      },
+      active: {
+        summit: $('admActSummit').checked
+      }
+    };
+
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'saveSettings', pin, settings: newSettings })
+    });
+    const out = await res.json();
+    $('adminStatus').textContent = out.message || 'Selesai.';
+    if (out.status === 'success' && out.settings) {
+      applySettingsToForm(out.settings);
+      update();
+    }
+  } catch (err) {
+    $('adminStatus').textContent = 'Gagal menyimpan: ' + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Simpan Pengaturan';
+  }
+});
+
+
+// Tampilkan Summit langsung tanpa menunggu fetch jika masuk periode 1-24 Des 2026
+function isSummitDateActive() {
+ const now = new Date();
+ const start = new Date(2026, 11, 1, 0, 0, 0);
+ const end = new Date(2026, 11, 24, 23, 59, 59);
+ return now >= start && now <= end;
+}
+$('summitOption').hidden = !isSummitDateActive();
+
+if (IS_KOL_LINK) {
+ $('kolOption').hidden = false;
+ const kolRadio = document.querySelector('[name=event][value="500km kol"]');
+ if (kolRadio) kolRadio.checked = true;
+}
+
+$('optJerseyLabel').textContent = `Tambah Pembelian Jersey Official (+Rp${OPTIONAL_JERSEY_PRICE.toLocaleString('id-ID')})`;
+
+function msg(text, cls) {
+ const el = $('status');
+ el.textContent = text;
+ el.className = cls;
+ el.style.display = 'block';
+ el.scrollIntoView({ behavior: 'smooth' });
+}
+
+function v(id) {
+ const el = $(id);
+ return el ? el.value.trim() : '';
+}
+
+function fill(el, arr, placeholder) {
+ el.innerHTML = '<option value="">' + placeholder + '</option>';
+ (arr || []).forEach(x => {
+ const o = document.createElement('option');
+ o.value = x.name;
+ o.textContent = x.name;
+ el.appendChild(o);
+ });
+}
+
+function choice() {
+ return document.querySelector('[name=event]:checked')?.value || '';
+}
+
+function isValidUploadFile(fileInput) {
+ if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+ return { valid: false, reason: 'empty' };
+ }
+ const file = fileInput.files[0];
+ if (file.size > MAX_FILE_BYTES) {
+ return { valid: false, reason: 'size' };
+ }
+ const ext = (file.name.split('.').pop() || '').toLowerCase();
+ if (!ALLOWED_MIMES.includes(file.type) && !ALLOWED_EXTS.includes(ext)) {
+ return { valid: false, reason: 'type' };
+ }
+ return { valid: true, file };
+}
+
+function showSelectedFileInfo(inputId, infoId) {
+ const res = isValidUploadFile($(inputId));
+ const infoEl = $(infoId);
+ if (!infoEl) return;
+ if (res.valid) {
+ const kb = Math.max(1, Math.round(res.file.size / 1024));
+ infoEl.textContent = `File siap: ${res.file.name} (${kb} KB)`;
+ } else {
+ infoEl.textContent = '';
+ }
+}
+
+function buildConsentLetterDataUrl() {
+ const htmlContent = `<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Surat Pernyataan & Izin Orang Tua - Mangewumangatus 2026</title>
+<style>
+ body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 700px; margin: 30px auto; padding: 20px; color: #111; }
+ h2, h3 { text-align: center; margin: 4px 0; }
+ table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+ td { padding: 6px 4px; vertical-align: top; }
+ .line { border-bottom: 1px dotted #333; display: inline-block; width: 100%; }
+ .sign { margin-top: 40px; text-align: right; }
+ @media print { .no-print { display: none; } }
+</style></head><body>
+<div class="no-print" style="background:#f2f7f3;padding:10px;border-radius:6px;margin-bottom:16px;text-align:center;">
+ Silakan cetak halaman ini (Ctrl+P / Cmd+P), isi data dengan lengkap, tanda tangani, lalu foto/scan dan unggah ke formulir pendaftaran.
+</div>
+<h2>SURAT PERNYATAAN &amp; IZIN ORANG TUA / WALI</h2>
+<h3>EVENT SEPEDA MANGEWUMANGATUS SURABAYA 2026</h3>
+<hr>
+<p>Saya yang bertanda tangan di bawah ini:</p>
+<table>
+ <tr><td width="35%">Nama Orang Tua / Wali</td><td width="3%">:</td><td><span class="line">&nbsp;</span></td></tr>
+ <tr><td>NIK / No. KTP</td><td>:</td><td><span class="line">&nbsp;</span></td></tr>
+ <tr><td>Hubungan dengan Peserta</td><td>:</td><td>Ayah / Ibu / Wali Sah *(coret yang tidak perlu)</td></tr>
+ <tr><td>Nomor WhatsApp / HP</td><td>:</td><td><span class="line">&nbsp;</span></td></tr>
+ <tr><td>Alamat Lengkap</td><td>:</td><td><span class="line">&nbsp;</span></td></tr>
+</table>
+<p>Dengan ini memberikan <b>izin dan persetujuan penuh</b> kepada anak / peserta di bawah perwalian saya:</p>
+<table>
+ <tr><td width="35%">Nama Lengkap Peserta</td><td width="3%">:</td><td><span class="line">&nbsp;</span></td></tr>
+ <tr><td>NIK / No. KIA / Akta Lahir</td><td>:</td><td><span class="line">&nbsp;</span></td></tr>
+ <tr><td>Tanggal Lahir / Usia</td><td>:</td><td><span class="line">&nbsp;</span></td></tr>
+ <tr><td>Kategori Event</td><td>:</td><td>500Km Solo / 500Km Pair / 500Km KOL / 50Km / Summit 500Km *(lingkari)</td></tr>
+</table>
+<p>Untuk mengikuti kegiatan <b>Mangewumangatus 2026 - Surabaya</b>. Saya menyatakan bahwa:</p>
+<ol>
+ <li>Peserta berada dalam kondisi fisik dan mental yang sehat untuk mengikuti kategori yang dipilih.</li>
+ <li>Saya memahami bahwa event ini bersifat <i>self-supported / unsupported</i> (mandiri) dan saya bertanggung jawab penuh atas keselamatan, kesiapan perlengkapan, serta logistik peserta.</li>
+ <li>Saya membebaskan panitia penyelenggara dari segala tuntutan hukum atas insiden atau kecelakaan yang terjadi selama event berlangsung.</li>
+</ol>
+<p>Demikian surat pernyataan dan izin ini dibuat dengan sadar tanpa paksaan dari pihak mana pun.</p>
+<div class="sign">
+ <p>....................., .............................. 2026</p>
+ <p>Orang Tua / Wali,</p>
+ <br><br><br>
+ <p>( .................................................... )<br>Nama Jelas &amp; Tanda Tangan</p>
+</div>
+</body></html>`;
+ return 'data:text/html;charset=utf-8,' + encodeURIComponent(htmlContent);
+}
+
+function calcAgeAtEvent(dobStr) {
+ if (!dobStr) return null;
+ const parts = dobStr.split('-');
+ if (parts.length !== 3) return null;
+ const dob = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+ if (isNaN(dob.getTime())) return null;
+
+ let age = EVENT_DATE.getFullYear() - dob.getFullYear();
+ const m = EVENT_DATE.getMonth() - dob.getMonth();
+ if (m < 0 || (m === 0 && EVENT_DATE.getDate() < dob.getDate())) {
+ age--;
+ }
+ return age;
+}
+
+function checkMinorAndLock() {
+ const cat = String(choice() || '').trim().toLowerCase();
+ const isKidEvent = cat.includes('parent & kids') || cat.includes('parents & kids') || cat === '5km' || cat.includes('5km ');
+ const isPairActive = cat.includes('500km') && cat.includes('pair');
+
+ const pAge = calcAgeAtEvent(v('pDob'));
+ const pRequiresConsent = (!isKidEvent) && (pAge !== null && pAge < ADULT_AGE);
+
+ if (pAge === null) {
+ $('pAgeInfo').textContent = '';
+ } else if (isKidEvent) {
+ $('pAgeInfo').textContent = `Usia saat event: ${pAge} tahun (kategori 5Km didampingi orang tua)`;
+ } else if (pRequiresConsent) {
+ $('pAgeInfo').textContent = `Usia saat event: ${pAge} tahun (di bawah ${ADULT_AGE} tahun — wajib surat izin orang tua)`;
+ } else {
+ $('pAgeInfo').textContent = `Usia saat event: ${pAge} tahun (dewasa)`;
+ }
+
+ $('pMinorWrap').hidden = !pRequiresConsent;
+ $('pMinorFile').required = pRequiresConsent;
+ if (!pRequiresConsent) {
+ $('pMinorFile').value = '';
+ $('pMinorFileInfo').textContent = '';
+ $('pMinorWarn').textContent = '';
+ }
+
+ const qAge = isPairActive ? calcAgeAtEvent(v('qDob')) : null;
+ const qRequiresConsent = isPairActive && (qAge !== null && qAge < ADULT_AGE);
+
+ if (!isPairActive || qAge === null) {
+ $('qAgeInfo').textContent = '';
+ } else if (qRequiresConsent) {
+ $('qAgeInfo').textContent = `Usia saat event: ${qAge} tahun (di bawah ${ADULT_AGE} tahun — wajib surat izin orang tua)`;
+ } else {
+ $('qAgeInfo').textContent = `Usia saat event: ${qAge} tahun (dewasa)`;
+ }
+
+ $('qMinorWrap').hidden = !qRequiresConsent;
+ $('qMinorFile').required = qRequiresConsent;
+ if (!qRequiresConsent) {
+ $('qMinorFile').value = '';
+ $('qMinorFileInfo').textContent = '';
+ $('qMinorWarn').textContent = '';
+ }
+
+ const lockedReasons = [];
+
+ if (pRequiresConsent) {
+ const checkP = isValidUploadFile($('pMinorFile'));
+ if (!checkP.valid) {
+ if (checkP.reason === 'empty') {
+ $('pMinorWarn').textContent = 'Form terkunci: unggah surat izin orang tua untuk melanjutkan.';
+ lockedReasons.push('Peserta utama di bawah usia dewasa wajib mengunggah surat izin orang tua.');
+ } else if (checkP.reason === 'size') {
+ $('pMinorWarn').textContent = 'Ukuran file melebihi 5 MB.';
+ lockedReasons.push('Ukuran surat izin orang tua peserta utama maksimal 5 MB.');
+ } else {
+ $('pMinorWarn').textContent = 'Format file harus JPG, PNG, atau PDF.';
+ lockedReasons.push('Format surat izin orang tua peserta utama harus JPG, PNG, atau PDF.');
+ }
+ } else {
+ $('pMinorWarn').textContent = '';
+ }
+ }
+
+ if (qRequiresConsent) {
+ const checkQ = isValidUploadFile($('qMinorFile'));
+ if (!checkQ.valid) {
+ if (checkQ.reason === 'empty') {
+ $('qMinorWarn').textContent = 'Form terkunci: unggah surat izin orang tua pasangan untuk melanjutkan.';
+ lockedReasons.push('Pasangan di bawah usia dewasa wajib mengunggah surat izin orang tua.');
+ } else if (checkQ.reason === 'size') {
+ $('qMinorWarn').textContent = 'Ukuran file melebihi 5 MB.';
+ lockedReasons.push('Ukuran surat izin orang tua pasangan maksimal 5 MB.');
+ } else {
+ $('qMinorWarn').textContent = 'Format file harus JPG, PNG, atau PDF.';
+ lockedReasons.push('Format surat izin orang tua pasangan harus JPG, PNG, atau PDF.');
+ }
+ } else {
+ $('qMinorWarn').textContent = '';
+ }
+ }
+
+ const sendBtn = $('send');
+ if (lockedReasons.length > 0) {
+ sendBtn.disabled = true;
+ $('globalLockWarn').textContent = 'Form pendaftaran terkunci: ' + lockedReasons.join(' ');
+ } else if (!isSubmitting) {
+ sendBtn.disabled = false;
+ $('globalLockWarn').textContent = '';
+ }
+
+ return { pRequiresConsent, qRequiresConsent, lockedReasons };
+}
+
+async function cities(prefix) {
+ const name = v(prefix + 'Province');
+ const p = D.provinces.find(x => x.name === name);
+ const el = $(prefix + 'City');
+ el.disabled = true;
+ el.innerHTML = '<option value="">Memuat...</option>';
+ if (!p) {
+ el.innerHTML = '<option value="">Pilih provinsi dahulu</option>';
+ return;
+ }
+ try {
+ const res = await fetch(`${SCRIPT_URL}?action=getCities&id=${encodeURIComponent(p.id)}`);
+ const a = await res.json();
+ fill(el, a, 'Pilih kabupaten/kota');
+ el.disabled = false;
+ } catch (e) {
+ msg('Gagal memuat daftar kota', 'err');
+ }
+}
+
+function country(prefix) {
+ const isForeign = $(prefix + 'Country').value === 'Luar negeri';
+ [prefix + 'ProvinceWrap', prefix + 'CityWrap'].forEach(id => $(id).hidden = isForeign);
+ [prefix + 'StateWrap', prefix + 'ForeignCityWrap'].forEach(id => $(id).hidden = !isForeign);
+ const active = $(prefix + 'Country').offsetParent !== null;
+ if (active) {
+ $(prefix + 'Province').required = !isForeign;
+ $(prefix + 'City').required = !isForeign;
+ $(prefix + 'State').required = isForeign;
+ $(prefix + 'ForeignCity').required = isForeign;
+ } else {
+ $(prefix + 'Province').required = false;
+ $(prefix + 'City').required = false;
+ $(prefix + 'State').required = false;
+ $(prefix + 'ForeignCity').required = false;
+ }
+}
+
+function part(prefix) {
+ const isForeign = $(prefix + 'Country').value === 'Luar negeri';
+ return {
+ name: v(prefix + 'Name'),
+ whatsapp: v(prefix + 'Wa'),
+ dob: v(prefix + 'Dob'),
+ address: v(prefix + 'Address'),
+ country: isForeign ? 'Luar negeri' : 'Indonesia',
+ province: isForeign ? v(prefix + 'State') : v(prefix + 'Province'),
+ city: isForeign ? v(prefix + 'ForeignCity') : v(prefix + 'City')
+ };
+}
+
+function renderJerseyFields(arr) {
+ const container = $('jerseys');
+ const prevGPrimary = $('g_primary')?.value || '';
+ const prevSPrimary = $('s_primary')?.value || '';
+ const prevGPair = $('g_pair')?.value || '';
+ const prevSPair = $('s_pair')?.value || '';
+
+ container.innerHTML = '';
+
+ arr.forEach(([k, labelText]) => {
+ const d = document.createElement('div');
+ d.className = 'field';
+ d.innerHTML = '<label>' + labelText + ' *</label>' +
+ '<select id="g_' + k + '" required><option value="">Jenis jersey</option><option>Pria</option><option>Wanita</option></select>' +
+ '<select id="s_' + k + '" required><option value="">Pilih ukuran</option></select>';
+
+ const g = d.querySelector('#g_' + k);
+ const s = d.querySelector('#s_' + k);
+ const populateSizes = () => {
+ const sizes = g.value === 'Wanita'
+ ? ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']
+ : ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];
+ s.innerHTML = '<option value="">Pilih ukuran</option>' + sizes.map(x => '<option>' + x + '</option>').join('');
+ };
+ g.addEventListener('change', populateSizes);
+
+ const savedG = k === 'primary' ? prevGPrimary : prevGPair;
+ const savedS = k === 'primary' ? prevSPrimary : prevSPair;
+ if (savedG) {
+ g.value = savedG;
+ populateSizes();
+ if (savedS) s.value = savedS;
+ }
+
+ container.appendChild(d);
+ });
+}
+
+function jerseys() {
+ const e = String(choice() || '').trim().toLowerCase();
+ const pair = e.includes('500km') && e.includes('pair');
+ const is500Included = (e.includes('500km') && e.includes('solo')) || pair;
+ const optChecked = $('optJerseyCheck').checked;
+
+ if (!e) {
+ $('jerseyCard').hidden = true;
+ $('jerseys').innerHTML = '';
+ return;
+ }
+
+ $('jerseyCard').hidden = false;
+
+ if (is500Included) {
+ $('jerseyTitle').textContent = 'Ukuran jersey (Sudah termasuk paket 500Km)';
+ $('optJerseyToggleWrap').hidden = true;
+ $('optJerseyCheck').checked = false;
+ $('sizeChartBox').hidden = false;
+
+ const arr = [['primary', 'Peserta utama']];
+ if (pair) arr.push(['pair', 'Pasangan']);
+ renderJerseyFields(arr);
+ } else {
+ $('jerseyTitle').textContent = 'Pembelian Jersey (Opsional)';
+ $('optJerseyToggleWrap').hidden = false;
+
+ if (optChecked) {
+ $('sizeChartBox').hidden = false;
+ renderJerseyFields([['primary', 'Ukuran Jersey Opsional']]);
+ } else {
+ $('sizeChartBox').hidden = true;
+ $('jerseys').innerHTML = '';
+ }
+ }
+}
+
+function copyAccountNumber() {
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+ navigator.clipboard.writeText('8223837997').catch(() => {});
+ }
+}
+
+function update() {
+ const e = String(choice() || '').trim().toLowerCase();
+ const pair = e.includes('500km') && e.includes('pair');
+ const isKol = e.includes('kol');
+ const is500Regular = (e.includes('500km') && e.includes('solo')) || pair;
+ const is50km = e.includes('55km') || e.includes('50km');
+ const kid = e.includes('parent & kids') || e.includes('parents & kids') || e === '5km' || e.includes('5km ');
+ const isSummit = e.includes('summit');
+ const needsTech = is500Regular || isKol || isSummit;
+
+ $('pair').hidden = !pair;
+ $('child').hidden = !kid;
+ $('techCard').hidden = !needsTech;
+
+ ['qName', 'qWa', 'qDob', 'qAddress'].forEach(id => $(id).required = pair);
+ if (pair) {
+ country('q');
+ } else {
+ ['qProvince', 'qCity', 'qState', 'qForeignCity'].forEach(id => $(id).required = false);
+ ['qName', 'qWa', 'qDob', 'qAddress', 'qState', 'qForeignCity'].forEach(id => $(id).value = '');
+ }
+
+ ['cName', 'cDob'].forEach(id => $(id).required = kid);
+ if (!kid) {
+ ['cName', 'cDob'].forEach(id => $(id).value = '');
+ }
+
+ ['bike', 'cyclocomp', 'cadence', 'hrSensor', 'routeApp', 'motivation'].forEach(id => $(id).required = needsTech);
+
+ checkMinorAndLock();
+ jerseys();
+
+ const p = D.prices || {};
+ const isEarlyBird = Boolean(p.earlyBird);
+ let basePrice = 0;
+ let priceLabelText = 'Harga Normal';
+
+ if (e.includes('500km') && e.includes('solo')) {
+ basePrice = isEarlyBird ? (p.soloEb || 650000) : (p.solo || 750000);
+ priceLabelText = isEarlyBird ? 'Harga Early Bird' : 'Harga Normal';
+ } else if (pair) {
+ basePrice = isEarlyBird ? (p.pairingEb || 1150000) : (p.pairing || 1300000);
+ priceLabelText = isEarlyBird ? 'Harga Early Bird' : 'Harga Normal';
+  } else if (isKol) {
+   basePrice = p.kol || 450000;
+   priceLabelText = 'Harga Khusus KOL 500Km';
+ } else if (is50km) {
+ basePrice = p.fifty || 275000;
+ priceLabelText = 'Harga Tetap';
+ } else if (kid) {
+ basePrice = p.five || 275000;
+ priceLabelText = 'Harga Tetap';
+ } else if (isSummit) {
+ basePrice = p.summit || 100000;
+ priceLabelText = 'Kategori Summit';
+ }
+
+ const buyOptJersey = (!is500Regular) && $('optJerseyCheck').checked;
+ const addJerseyCost = buyOptJersey ? OPTIONAL_JERSEY_PRICE : 0;
+ const totalPrice = basePrice + addJerseyCost;
+ const fmtTotal = 'Rp' + Number(totalPrice).toLocaleString('id-ID');
+ const jerseyNote = buyOptJersey ? ` <small>(termasuk Jersey Opsional Rp${OPTIONAL_JERSEY_PRICE.toLocaleString('id-ID')})</small>` : '';
+
+  if (isSummit) {
+   $('price').innerHTML = '<b>Summit 500Km</b><div class="price">' + fmtTotal + '</div>' + (jerseyNote ? jerseyNote + '<br>' : '') + '<small>Periode Pendaftaran: 1–24 Desember 2026.</small>';
+  } else if (isKol) {
+   $('price').innerHTML = '<b>' + priceLabelText + '</b><div class="price">' + fmtTotal + '</div>' + jerseyNote;
+ } else if (e) {
+ const subText = is500Regular ? '<small>Early Bird 500 km: 6–20 November 2026.</small>' : '';
+ $('price').innerHTML = '<b>' + priceLabelText + '</b><div class="price">' + fmtTotal + (pair ? ' / pasangan' : '') + '</div>' + jerseyNote + (subText ? '<br>' + subText : '');
+ } else {
+ $('price').textContent = 'Pilih kategori untuk melihat harga & fasilitas.';
+ }
+
+ let facList = '';
+ if (is500Regular) {
+ facList = 'GPS Tracker, Race map, Jersey, Cycling Cap, Race Pack, Medali';
+ } else if (isKol) {
+ facList = 'GPS Tracker, Race map, Cycling Cap, Race Pack, Medali (tanpa Jersey)';
+ } else if (is50km) {
+ facList = 'Cycling Cap, Race Pack, Medali';
+ } else if (kid) {
+ facList = 'Race Pack, 2 Medali';
+ } else if (isSummit) {
+ facList = 'Cycling Cap, Badge / Patch, Free Ongkir (Cycling cap & badge)';
+ }
+
+ const facEl = $('facility');
+ if (facList) {
+ facEl.innerHTML = '<b>Fasilitas yang didapat:</b><br>' + facList;
+ facEl.hidden = false;
+ } else {
+ facEl.hidden = true;
+ }
+
+ if (!e) {
+ $('bank').textContent = 'Pilih kategori untuk melihat nominal dan rekening.';
+ $('proofWrap').hidden = false;
+ $('proof').required = true;
+ } else if (totalPrice === 0) {
+ $('bank').innerHTML = '<b>Pendaftaran Undangan KOL (Rp0)</b><br><small>Tidak memerlukan transfer maupun bukti pembayaran. Jika ingin membeli jersey official, silakan centang opsi di bagian Pembelian Jersey.</small>';
+ $('proofWrap').hidden = true;
+ $('proof').required = false;
+ $('proof').value = '';
+ $('proofInfo').textContent = '';
+ } else {
+ $('bank').innerHTML = '<b>Transfer ' + fmtTotal + ' ke BCA</b><p>Gemilang Ekawira Argani<br><span id="acc">8223837997</span> <button type="button" class="copy-btn" onclick="copyAccountNumber()">Salin rekening</button></p><small>Unggah bukti transfer. Status awal: Menunggu Verifikasi.</small>';
+ $('proofWrap').hidden = false;
+ $('proof').required = true;
+ }
+}
+
+document.querySelectorAll('[name=event]').forEach(x => x.addEventListener('change', update));
+$('optJerseyCheck').addEventListener('change', update);
+['p', 'q'].forEach(k => {
+ $(k + 'Province').addEventListener('change', () => cities(k));
+ $(k + 'Country').addEventListener('change', () => country(k));
+});
+$('pDob').addEventListener('change', checkMinorAndLock);
+$('qDob').addEventListener('change', checkMinorAndLock);
+$('pMinorFile').addEventListener('change', () => {
+ showSelectedFileInfo('pMinorFile', 'pMinorFileInfo');
+ checkMinorAndLock();
+});
+$('qMinorFile').addEventListener('change', () => {
+ showSelectedFileInfo('qMinorFile', 'qMinorFileInfo');
+ checkMinorAndLock();
+});
+$('proof').addEventListener('change', () => showSelectedFileInfo('proof', 'proofInfo'));
+
+const consentDataUrl = buildConsentLetterDataUrl();
+$('dlTemplatePrimary').href = consentDataUrl;
+$('dlTemplatePair').href = consentDataUrl;
+
+// Jalankan update awal langsung agar tampilan Summit/KOL langsung siap
+update();
+
+async function initData() {
+ try {
+ const res = await fetch(`${SCRIPT_URL}?action=getFormData`);
+ const d = await res.json();
+ D = d;
+
+ if (d.categories && d.categories.length > 0) {
+ const summitCat = d.categories.find(c => c.id === 'summit');
+ if (summitCat) {
+ $('summitOption').hidden = !summitCat.active;
+ }
+ }
+
+ fill($('pProvince'), d.provinces, 'Pilih provinsi');
+ fill($('qProvince'), d.provinces, 'Pilih provinsi');
+ country('p');
+ country('q');
+ applySettingsToForm(d.settings); // <-- Taruh di sini
+ update();
+ } catch (e) {
+ msg('Gagal memuat data awal formulir. Periksa koneksi atau URL Web App.', 'err');
+ }
+}
+initData();
+
+function file64(f) {
+ return new Promise((ok, no) => {
+ const r = new FileReader();
+ r.onload = () => ok({
+ name: f.name,
+ mimeType: f.type || 'application/octet-stream',
+ base64: String(r.result).split(',')[1]
+ });
+ r.onerror = () => no(Error('File gagal dibaca'));
+ r.readAsDataURL(f);
+ });
+}
+
+$('f').addEventListener('submit', async ev => {
+ ev.preventDefault();
+ if (isSubmitting) return;
+
+ const minorState = checkMinorAndLock();
+ if (minorState.lockedReasons.length > 0) {
+ return msg(minorState.lockedReasons.join(' '), 'err');
+ }
+
+ const emailVal = v('email').toLowerCase();
+ const confirmEmailVal = v('confirmEmail').toLowerCase();
+ if (emailVal !== confirmEmailVal) {
+ return msg('Alamat email tidak sama! Mohon periksa kembali penulisan email Anda.', 'err');
+ }
+
+ const rawEvent = String(choice() || '').trim();
+ const e = rawEvent.toLowerCase();
+ const pair = e.includes('500km') && e.includes('pair');
+ const isKol = e.includes('kol');
+ const is500Regular = (e.includes('500km') && e.includes('solo')) || pair;
+ const kid = e.includes('parent & kids') || e.includes('parents & kids') || e === '5km' || e.includes('5km ');
+ const isSummit = e.includes('summit');
+ const buyOptJersey = (!is500Regular) && $('optJerseyCheck').checked;
+ const requiresProof = true;
+
+ let proofFileObj = null;
+ if (requiresProof) {
+ const proofCheck = isValidUploadFile($('proof'));
+ if (!proofCheck.valid) {
+ if (proofCheck.reason === 'empty') return msg('Bukti transfer wajib diunggah.', 'err');
+ if (proofCheck.reason === 'size') return msg('Ukuran bukti transfer maksimal 5 MB.', 'err');
+ return msg('Format bukti transfer harus JPG, PNG, atau PDF.', 'err');
+ }
+ proofFileObj = proofCheck.file;
+ }
+
+ const jp = {};
+ if (is500Regular) {
+ jp.primary = v('g_primary');
+ jp.s_primary = v('s_primary');
+ if (pair) {
+ jp.pair = v('g_pair');
+ jp.s_pair = v('s_pair');
+ }
+ } else if (buyOptJersey) {
+ jp.primary = v('g_primary');
+ jp.s_primary = v('s_primary');
+ jp.isOptionalPurchase = true;
+ jp.optionalPrice = OPTIONAL_JERSEY_PRICE;
+ }
+
+ const btn = $('send');
+ isSubmitting = true;
+ btn.disabled = true;
+ btn.textContent = 'Mengirim...';
+
+ try {
+ const payload = {
+ event: rawEvent,
+ email: v('email'),
+ participant: part('p'),
+ pair: pair ? part('q') : {},
+ child: kid ? { name: v('cName'), dob: v('cDob') } : {},
+ summitData: (is500Regular || isKol || isSummit) ? {
+ bike: v('bike'),
+ cyclocomp: v('cyclocomp'),
+ cadence: v('cadence'),
+ hrSensor: v('hrSensor'),
+ routeApp: v('routeApp'),
+ community: v('community'),
+ motivation: v('motivation')
+ } : {},
+ parentConsent: false,
+ isMinorPrimary: minorState.pRequiresConsent,
+ parentConsentFile: minorState.pRequiresConsent ? await file64($('pMinorFile').files[0]) : null,
+ isMinorPair: minorState.qRequiresConsent,
+ pairParentConsentFile: minorState.qRequiresConsent ? await file64($('qMinorFile').files[0]) : null,
+ emergency: { name: v('eName'), relationship: v('eRelation'), whatsapp: v('eWa') },
+ social: { strava: v('strava'), instagram: v('instagram') },
+ health: { insurance: v('insurance'), bloodType: v('blood'), history: v('history') },
+ jersey: jp,
+ optionalJersey: buyOptJersey,
+ optionalJerseyPrice: buyOptJersey ? OPTIONAL_JERSEY_PRICE : 0,
+ declarationAccepted: $('declaration').checked,
+ transferFile: proofFileObj ? await file64(proofFileObj) : null
+ };
+
+ const res = await fetch(SCRIPT_URL, {
+ method: 'POST',
+ body: JSON.stringify(payload)
+ });
+
+ const out = await res.json();
+ const isOk = Boolean(out && (out.ok || out.success || out.status === 'ok' || out.status === 'success'));
+ if (isOk) {
+ const idText = out.registrationId ? ` (ID: ${out.registrationId})` : '';
+ msg((out.message || 'Pendaftaran berhasil dikirim!') + idText, 'ok');
+ $('f').reset();
+ $('proofInfo').textContent = '';
+ $('pMinorFileInfo').textContent = '';
+ $('qMinorFileInfo').textContent = '';
+ if (IS_KOL_LINK) {
+ const kolRadio = document.querySelector('[name=event][value="500km kol"]');
+ if (kolRadio) kolRadio.checked = true;
+ }
+ update();
+ } else {
+ msg((out && out.message) || 'Gagal mengirim pendaftaran. Silakan coba lagi.', 'err');
+ }
+ } catch (err) {
+ msg('Terjadi kesalahan saat mengirim data: ' + (err && err.message ? err.message : err), 'err');
+ } finally {
+ isSubmitting = false;
+ btn.disabled = false;
+ btn.textContent = 'Kirim Pendaftaran';
+ checkMinorAndLock();
+ }
+});
+</script>
+</body>
+</html>
