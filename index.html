@@ -509,6 +509,14 @@ $('btnSaveAdmin').addEventListener('click', async () => {
 
  try {
   const newSettings = {
+   dates: {
+  mainStart: v('admMainStart') || DEFAULT_DATES.mainStart,
+  mainEnd: v('admMainEnd') || DEFAULT_DATES.mainEnd,
+  summitStart: v('admSummitStart') || DEFAULT_DATES.summitStart,
+  summitEnd: v('admSummitEnd') || DEFAULT_DATES.summitEnd,
+  kolStart: v('admKolStart') || DEFAULT_DATES.kolStart,
+  kolEnd: v('admKolEnd') || DEFAULT_DATES.kolEnd
+},
    eventTitle: v('admTitle'),
    eventSubtitle: v('admSubtitle'),
    bankName: v('admBankName'),
