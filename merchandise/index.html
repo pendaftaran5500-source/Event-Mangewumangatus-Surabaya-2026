@@ -65,7 +65,14 @@
         <div><label>Nomor WhatsApp *</label><input id="whatsapp" placeholder="08xxxxxxxxxx" required /></div>
         <div class="wide"><label>Email *</label><input id="email" type="email" required /></div>
         <div class="wide">
-        <div class="wide">
+        <label>Metode Pengambilan Jersey *</label>
+        <select id="deliveryMethod" required>
+        <option value="pickup">Ambil saat Event (Rp0 — Tanpa Ongkir)</option>
+        <option value="shipping">Kirim via Ekspedisi (Dari Surabaya)</option>
+        </select>
+        </div>
+        <div id="shippingAddressWrap" class="wide grid" hidden>
+          <div class="wide">
           <label>Provinsi *</label>
           <select id="province" required>
             <option value="">-- Pilih Provinsi --</option>
@@ -82,6 +89,7 @@
             <option>Papua Selatan</option><option>Papua Tengah</option><option>Papua Pegunungan</option><option>Papua Barat Daya</option>
           </select>
         </div>
+          <div class="wide">
           <label>Cari Kota / Kabupaten / Kecamatan Tujuan *</label>
           <div style="display:flex; gap:8px;">
             <input id="destSearch" placeholder="Ketik min. 3 huruf, misal: Bandung, Sleman, Denpasar..." />
@@ -90,11 +98,12 @@
           <div id="destResults" class="dest-list" hidden></div>
           <div id="selectedDestText" class="muted" style="margin-top:6px;"></div>
         </div>
-        <div class="wide"><label>Alamat Lengkap (Jalan, RT/RW, Patokan) *</label><textarea id="address" rows="2" required></textarea></div>
+      <div class="wide"><label>Alamat Lengkap (Jalan, RT/RW, Patokan) *</label><textarea id="address" rows="2" required></textarea></div>
+      </div>
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="shippingCourierCard" hidden>
       <h2>3. Pilih Ekspedisi (Dari Surabaya)</h2>
       <div class="grid">
         <div>
@@ -211,6 +220,24 @@ function resetShippingSelection() {
   SELECTED_SHIPPING = { service: '', cost: 0 };
   $('serviceSelect').innerHTML = '<option value="">-- Klik Cek Ongkos Kirim untuk memperbarui tarif --</option>';
 }
+  function toggleDeliveryMethod() {
+  const isPickup = $('deliveryMethod').value === 'pickup';
+  $('shippingAddressWrap').hidden = isPickup;
+  $('shippingCourierCard').hidden = isPickup;
+
+  $('province').required = !isPickup;
+  $('address').required = !isPickup;
+  $('serviceSelect').required = !isPickup;
+
+  if (isPickup) {
+    SELECTED_SHIPPING = { service: 'Ambil saat Event (Rp0)', cost: 0 };
+  } else {
+    resetShippingSelection();
+  }
+  updateSummary();
+}
+
+$('deliveryMethod').addEventListener('change', toggleDeliveryMethod);
 
 function updateSummary() {
   const qty = getTotalQty();
@@ -247,6 +274,7 @@ async function init() {
     $('priceBanner').innerHTML = `<b>${json.pricing.label}:</b> ${fmtRp(UNIT_PRICE)} / pcs`;
     $('orderForm').hidden = false;
     addItemRow();
+    toggleDeliveryMethod();
   } catch (err) {
     $('priceBanner').className = 'notice err';
     $('priceBanner').textContent = 'Gagal terhubung ke server: ' + err.message;
@@ -254,7 +282,6 @@ async function init() {
 }
 
 $('btnAddItem').addEventListener('click', addItemRow);
-
 $('btnSearchDest').addEventListener('click', async () => {
   const q = $('destSearch').value.trim();
   if (q.length < 3) return alert('Ketik minimal 3 huruf nama kota/kecamatan.');
