@@ -371,8 +371,9 @@ function fileToBase64(file) {
 
 $('orderForm').addEventListener('submit', async (ev) => {
   ev.preventDefault();
-  if (!SELECTED_DEST) return alert('Silakan pilih lokasi tujuan terlebih dahulu.');
-  if (!SELECTED_SHIPPING.cost) return alert('Silakan cek dan pilih layanan ekspedisi.');
+  const isPickup = $('deliveryMethod').value === 'pickup';
+  if (!isPickup && !SELECTED_DEST) return alert('Silakan pilih lokasi tujuan terlebih dahulu.');
+  if (!isPickup && !SELECTED_SHIPPING.cost) return alert('Silakan cek dan pilih layanan ekspedisi.');
 
   const file = $('transferFile').files[0];
   if (!file) return alert('Unggah bukti transfer terlebih dahulu.');
@@ -389,14 +390,15 @@ $('orderForm').addEventListener('submit', async (ev) => {
       name: $('name').value.trim(),
       whatsapp: $('whatsapp').value.trim(),
       email: $('email').value.trim(),
-      destinationId: SELECTED_DEST.id,
-      destinationLabel: SELECTED_DEST.label,
-      address: $('address').value.trim(),
       items: getItems(),
       courierService: SELECTED_SHIPPING.service,
       shippingCost: SELECTED_SHIPPING.cost,
       transferFile: { name: file.name, mimeType: file.type, base64 },
-      province: $('province').value,
+      deliveryMethod: $('deliveryMethod').value,
+      province: isPickup ? '-' : $('province').value,
+      destinationId: isPickup ? '' : SELECTED_DEST.id,
+      destinationLabel: isPickup ? 'Ambil saat Event' : SELECTED_DEST.label,
+      address: isPickup ? 'Diambil langsung saat event' : $('address').value.trim(),
     };
 
     const res = await fetch(API_URL, {
@@ -413,6 +415,7 @@ $('orderForm').addEventListener('submit', async (ev) => {
     $('orderForm').reset();
     SELECTED_DEST = null;
     $('selectedDestText').textContent = '';
+    toggleDeliveryMethod();
     resetShippingSelection();
     updateSummary();
   } catch (err) {
