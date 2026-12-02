@@ -19,7 +19,7 @@
     input, select, textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-size:.95rem; font-family:inherit; }
     .notice { background:#eef7f2; color:#0b4f35; padding:12px 14px; border-radius:10px; font-size:.93rem; }
     .notice.err { background:#fff0ed; color:#8b2b1d; }
-    .item-row { display:grid; grid-template-columns:1.2fr 1fr .8fr auto; gap:8px; align-items:end; margin-bottom:10px; }
+    .item-row { display:grid; grid-template-columns:1fr .8fr auto; gap:8px; align-items:end; margin-bottom:10px; }
     button { background:var(--accent); color:#fff; border:0; padding:11px 16px; border-radius:8px; font-weight:600; cursor:pointer; font-size:.95rem; }
     button.sec { background:#e7eeea; color:var(--text); }
     button.del { background:#fdecec; color:#9d2424; padding:10px 12px; }
@@ -174,13 +174,6 @@ function addItemRow() {
   row.className = 'item-row';
   row.innerHTML = `
     <div>
-      <label>Jenis</label>
-      <select class="it-gender">
-        <option value="Pria">Pria</option>
-        <option value="Wanita">Wanita</option>
-      </select>
-    </div>
-    <div>
       <label>Ukuran</label>
       <select class="it-size">
         <option>XXS</option><option>XS</option><option>S</option>
@@ -216,11 +209,12 @@ function addItemRow() {
 
 function getItems() {
   return [...document.querySelectorAll('.item-row')].map(r => ({
-    gender: r.querySelector('.it-gender').value,
+    gender: '',
     size: r.querySelector('.it-size').value,
     qty: Math.max(1, Number(r.querySelector('.it-qty').value) || 1)
   }));
 }
+
 
 function getTotalQty() {
   return getItems().reduce((s, it) => s + it.qty, 0);
