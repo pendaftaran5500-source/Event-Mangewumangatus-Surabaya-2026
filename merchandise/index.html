@@ -436,8 +436,6 @@ $('orderForm').addEventListener('submit', async (ev) => {
     SELECTED_DEST = null;
     $('selectedDestText').textContent = '';
     toggleDeliveryMethod();
-    resetShippingSelection();
-    updateSummary();
   } catch (err) {
     $('formStatus').className = 'notice err';
     $('formStatus').textContent = 'Gagal: ' + err.message;
