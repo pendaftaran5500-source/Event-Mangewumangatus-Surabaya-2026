@@ -157,7 +157,12 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzO4jhqc_h5MsLHtmGFzJyh
 
 const $ = id => document.getElementById(id);
 const fmtRp = n => 'Rp' + (Number(n) || 0).toLocaleString('id-ID');
-
+const EXTRA_SIZE = {
+  '2XL': 5000,
+  '3XL': 10000,
+  '4XL': 15000,
+  '5XL': 20000
+};
 let UNIT_PRICE = 199000;
 let WEIGHT_PER_PCS = 350;
 let BANK_ACC = '8223837997';
@@ -180,7 +185,10 @@ function addItemRow() {
       <select class="it-size">
         <option>XXS</option><option>XS</option><option>S</option>
         <option selected>M</option><option>L</option><option>XL</option>
-        <option>2XL</option><option>3XL</option>
+        <option value="2XL">2XL (+Rp5.000)</option>
+        <option value="3XL">3XL (+Rp10.000)</option>
+        <option value="4XL">4XL (+Rp15.000)</option>
+        <option value="5XL">5XL (+Rp20.000)</option>
       </select>
     </div>
     <div>
@@ -189,11 +197,13 @@ function addItemRow() {
     </div>
     <button type="button" class="del" title="Hapus">✕</button>
   `;
-  row.querySelector('.it-qty').addEventListener('input', () => {
+    row.querySelector('.it-qty').addEventListener('input', () => {
     resetShippingSelection();
     updateSummary();
   });
+  row.querySelector('.it-size').addEventListener('change', updateSummary);
   row.querySelector('.del').addEventListener('click', () => {
+
     if (document.querySelectorAll('.item-row').length > 1) {
       row.remove();
       resetShippingSelection();
@@ -240,9 +250,14 @@ function resetShippingSelection() {
 $('deliveryMethod').addEventListener('change', toggleDeliveryMethod);
 
 function updateSummary() {
-  const qty = getTotalQty();
+  function updateSummary() {
+  const items = getItems();
+  const qty = items.reduce((s, it) => s + it.qty, 0);
   const weight = qty * WEIGHT_PER_PCS;
-  const subtotal = qty * UNIT_PRICE;
+  const subtotal = items.reduce((s, it) => {
+    const extra = EXTRA_SIZE[it.size] || 0;
+    return s + (it.qty * (UNIT_PRICE + extra));
+  }, 0);
   const total = subtotal + SELECTED_SHIPPING.cost;
 
   $('sumQty').textContent = qty;
