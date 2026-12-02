@@ -250,7 +250,6 @@ function resetShippingSelection() {
 $('deliveryMethod').addEventListener('change', toggleDeliveryMethod);
 
 function updateSummary() {
-  function updateSummary() {
   const items = getItems();
   const qty = items.reduce((s, it) => s + it.qty, 0);
   const weight = qty * WEIGHT_PER_PCS;
