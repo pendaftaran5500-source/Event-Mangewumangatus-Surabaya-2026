@@ -120,10 +120,10 @@
    <h2>2. Data peserta utama</h2>
    <div class="grid">
     <div class="field"><label>Nama lengkap *</label><input id="pName" required></div>
-    <div class="field"><label>WhatsApp *</label><input id="pWa" required type="tel" placeholder="Contoh: 081234567890"></div>
+    <div class="field"><label>WhatsApp *</label><input id="pWa" required type="tel" inputmode="numeric" autocomplete="tel" placeholder="Contoh: 081234567890" pattern="^\+?[0-9]{9,15}$"></div>
     <div class="field">
      <label>Tanggal lahir *</label>
-     <input id="pDob" required type="date">
+     <input id="pDob" required type="date" min="1935-01-01" max="2020-12-31">
      <small id="pAgeInfo" style="color:var(--muted);font-size:12px;"></small>
     </div>
 
@@ -155,10 +155,10 @@
    <h2>3. Data pasangan</h2>
    <div class="grid">
     <div class="field"><label>Nama pasangan *</label><input id="qName"></div>
-    <div class="field"><label>WhatsApp pasangan *</label><input id="qWa" type="tel"></div>
+    <div class="field"><label>WhatsApp pasangan *</label><input id="qWa" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Contoh: 081234567890" pattern="^\+?[0-9]{9,15}$"></div>
     <div class="field">
      <label>Tanggal lahir *</label>
-     <input id="qDob" type="date">
+     <input id="qDob" type="date" min="1935-01-01" max="2020-12-31">
      <small id="qAgeInfo" style="color:var(--muted);font-size:12px;"></small>
     </div>
 
@@ -187,7 +187,7 @@
    <h2>3. Data anak (5Km Parent &amp; Kids Ride)</h2>
    <div class="grid">
     <div class="field"><label>Nama anak *</label><input id="cName"></div>
-    <div class="field"><label>Tanggal lahir anak *</label><input id="cDob" type="date"></div>
+    <div class="field"><label>Tanggal lahir anak *</label><input id="cDob" type="date" min="2005-01-01" max="2023-12-31"></div>
     <div class="wide notice">Kategori 5Km Parent &amp; Kids Ride dilaksanakan bersama orang tua/wali pendamping sehingga tidak memerlukan surat izin orang tua terpisah.</div>
    </div>
   </section>
@@ -210,7 +210,7 @@
    <div class="grid">
     <div class="field"><label>Nama *</label><input id="eName" required></div>
     <div class="field"><label>Hubungan *</label><select id="eRelation" required><option value="">Pilih</option><option>Pasangan</option><option>Orang tua</option><option>Anak</option><option>Saudara</option><option>Teman</option><option>Lainnya</option></select></div>
-    <div class="field wide"><label>WhatsApp *</label><input id="eWa" required type="tel"></div>
+    <div class="field wide"><label>WhatsApp *</label><input id="eWa" required type="tel" inputmode="numeric" autocomplete="tel" placeholder="Contoh: 081234567890" pattern="^\+?[0-9]{9,15}$"></div>
    </div>
   </section>
 
@@ -1066,6 +1066,32 @@ function file64(f) {
  });
 }
 
+// Bersihkan otomatis jika kolom WA terisi huruf/email (termasuk autofill browser)
+['pWa', 'qWa', 'eWa'].forEach(id => {
+ const el = $(id);
+ if (!el) return;
+ const cleanPhone = () => {
+  let val = el.value.replace(/[^0-9+]/g, '');
+  if (val.indexOf('+') > 0) val = val.replace(/\+/g, '');
+  el.value = val;
+ };
+ el.addEventListener('input', cleanPhone);
+ el.addEventListener('change', cleanPhone);
+});
+
+function isValidPhone(val) {
+ const clean = String(val || '').replace(/[^0-9+]/g, '');
+ return /^\+?[0-9]{9,15}$/.test(clean);
+}
+
+function isValidBirthDate(dobStr, minAge, maxAge) {
+ const age = calcAgeAtEvent(dobStr);
+ if (age === null) return false;
+ const year = Number(String(dobStr).split('-')[0]);
+ if (year >= 2025) return false;
+ return age >= minAge && age <= maxAge;
+}
+
 $('f').addEventListener('submit', async ev => {
  ev.preventDefault();
  if (isSubmitting) return;
@@ -1081,6 +1107,16 @@ $('f').addEventListener('submit', async ev => {
   return msg('Alamat email tidak sama! Mohon periksa kembali penulisan email Anda.', 'err');
  }
 
+ if (!isValidPhone(v('pWa'))) {
+  return msg('Nomor WhatsApp peserta utama tidak valid. Masukkan hanya angka (9–15 digit, tanpa huruf/email).', 'err');
+ }
+ if (!isValidPhone(v('eWa'))) {
+  return msg('Nomor WhatsApp kontak darurat tidak valid. Masukkan hanya angka (9–15 digit).', 'err');
+ }
+ if (!isValidBirthDate(v('pDob'), 6, 90)) {
+  return msg('Tanggal lahir peserta utama tidak valid. Pastikan tahun lahir bukan 2026.', 'err');
+ }
+
  const rawEvent = String(choice() || '').trim();
  const e = rawEvent.toLowerCase();
  const pair = e.includes('500km') && e.includes('pair');
@@ -1091,7 +1127,19 @@ $('f').addEventListener('submit', async ev => {
  const buyOptJersey = (!is500Regular) && $('optJerseyCheck').checked;
  const optJerseyCostNow = getOptionalJerseyInfo().price;
 
- const proofCheck = isValidUploadFile($('proof'));
+ if (pair) {
+  if (!isValidPhone(v('qWa'))) {
+   return msg('Nomor WhatsApp pasangan tidak valid. Masukkan hanya angka (9–15 digit).', 'err');
+  }
+  if (!isValidBirthDate(v('qDob'), 6, 90)) {
+   return msg('Tanggal lahir pasangan tidak valid. Pastikan tahun lahir bukan 2026.', 'err');
+  }
+ }
+ if (kid && !isValidBirthDate(v('cDob'), 2, 20)) {
+  return msg('Tanggal lahir anak tidak valid. Mohon periksa kembali tahun lahir anak.', 'err');
+ }
+
+  const proofCheck = isValidUploadFile($('proof'));
  if (!proofCheck.valid) {
   if (proofCheck.reason === 'empty') return msg('Bukti transfer wajib diunggah.', 'err');
   if (proofCheck.reason === 'size') return msg('Ukuran bukti transfer maksimal 5 MB.', 'err');
