@@ -38,6 +38,9 @@
  .minor-box { background:#fff8e6; border:1px solid #f0c36d; border-left:4px solid #d9822b; padding:14px; border-radius:10px; font-size:13px; color:#5c3c00; }
  .minor-box b { color:#7a4b00; }
  .kol-badge { display:inline-block; background:#176b4d; color:#fff; font-size:11px; padding:2px 7px; border-radius:99px; margin-left:6px; }
+ .full-badge { display:inline-block; background:#b42318; color:#fff; font-size:11px; padding:2px 7px; border-radius:99px; margin-left:6px; }
+ .options label.is-full { opacity:.55; cursor:not-allowed; background:#f8f9fa; }
+ .order-btn { display:inline-block; background:var(--green); color:#fff; text-decoration:none; padding:11px 18px; border-radius:9px; font-weight:bold; font-size:14px; }
  .dl-btn { display:inline-block; background:#d9822b; color:#fff; text-decoration:none; padding:9px 14px; border-radius:8px; font-weight:bold; font-size:13px; margin:8px 0; }
  .lock-warn { color:#b42318; font-weight:bold; font-size:13px; margin-top:6px; display:block; }
  .file-ok { color:#155d32; font-weight:bold; font-size:12px; margin-top:4px; display:block; }
@@ -75,7 +78,14 @@
    <div class="field"><label>Harga 50Km</label><input id="admPrice50" type="number"></div>
    <div class="field"><label>Harga 5Km</label><input id="admPrice5" type="number"></div>
    <div class="field"><label>Harga Summit</label><input id="admPriceSummit" type="number"></div>
-   <div class="field wide"><label>Harga Jersey Opsional (Normal)</label><input id="admPriceJersey" type="number"></div>
+   <div class="field wide"><label>Link Form Pesanan Jersey Official</label><input id="admJerseyOrderUrl" type="url" placeholder="https://..."></div>
+   <div class="field wide"><hr style="border:0;border-top:1px solid var(--line);margin:6px 0;"><b>Kuota Pendaftaran per Kategori (Isi 0 = Tanpa Batas)</b></div>
+   <div class="field"><label>Kuota 500Km Solo</label><input id="admQuotaSolo" type="number" min="0" placeholder="0"></div>
+   <div class="field"><label>Kuota 500Km Pair (Pasang)</label><input id="admQuotaPair" type="number" min="0" placeholder="0"></div>
+   <div class="field"><label>Kuota 50Km</label><input id="admQuota50" type="number" min="0" placeholder="0"></div>
+   <div class="field"><label>Kuota 5Km Parent &amp; Kids</label><input id="admQuota5" type="number" min="0" placeholder="0"></div>
+   <div class="field"><label>Kuota Summit 500Km</label><input id="admQuotaSummit" type="number" min="0" placeholder="0"></div>
+   <div class="field"><label>Kuota 500Km KOL</label><input id="admQuotaKol" type="number" min="0" placeholder="0"></div>
 
    <div class="field"><label>Label Kategori Summit</label><input id="admLblSummit"></div>
    <div class="field"><label>Label Kategori KOL</label><input id="admLblKol"></div>
@@ -104,12 +114,12 @@
   <section class="card">
    <h2>1. Kategori event</h2>
       <div class="options">
-    <label class="main-cat"><input type="radio" name="event" value="500km solo" required>500Km Solo</label>
-    <label class="main-cat"><input type="radio" name="event" value="500km pairing" required>500Km Pair</label>
-    <label class="main-cat"><input type="radio" name="event" value="50km" required>50Km</label>
-    <label class="main-cat"><input type="radio" name="event" value="5km parenting bike" required>5Km Parent &amp; Kids Ride</label>
-    <label id="summitOption"><input type="radio" name="event" value="summit"><span id="summitLabelText">Summit 500Km</span></label>
-    <label id="kolOption" hidden><input type="radio" name="event" value="500km kol"><span id="kolLabelText">500Km KOL</span> <span class="kol-badge">Undangan Khusus</span></label>
+    <label class="main-cat" data-cat="solo"><input type="radio" name="event" value="500km solo" required>500Km Solo <span class="quota-badge"></span></label>
+    <label class="main-cat" data-cat="pairing"><input type="radio" name="event" value="500km pairing" required>500Km Pair <span class="quota-badge"></span></label>
+    <label class="main-cat" data-cat="fifty"><input type="radio" name="event" value="50km" required>50Km <span class="quota-badge"></span></label>
+    <label class="main-cat" data-cat="five"><input type="radio" name="event" value="5km parenting bike" required>5Km Parent &amp; Kids Ride <span class="quota-badge"></span></label>
+    <label id="summitOption" data-cat="summit"><input type="radio" name="event" value="summit"><span id="summitLabelText">Summit 500Km</span> <span class="quota-badge"></span></label>
+    <label id="kolOption" data-cat="kol" hidden><input type="radio" name="event" value="500km kol"><span id="kolLabelText">500Km KOL</span> <span class="kol-badge">Undangan Khusus</span> <span class="quota-badge"></span></label>
    </div>
    <div id="closedNotice" class="notice" style="margin-top:10px;background:#fff0ed;color:#8b2b1d;" hidden></div>
    <div id="price" class="notice" style="margin-top:12px">Pilih kategori untuk melihat harga &amp; fasilitas.</div>
@@ -244,11 +254,9 @@
     <small style="display:block; text-align:center; margin-top:6px;">Ketuk gambar untuk memperbesar desain jersey.</small>
    </div>
 
-   <div id="optJerseyToggleWrap" style="margin-bottom:12px;" hidden>
-    <label class="check">
-     <input id="optJerseyCheck" type="checkbox">
-     <span id="optJerseyLabel">Tambah Pembelian Jersey Official</span>
-    </label>
+   <div id="optJerseyLinkWrap" style="margin-bottom:12px; text-align:center;" hidden>
+    <p style="margin:0 0 10px; font-size:14px;">Ingin memesan Jersey Official Mangewumangatus 2026? Silakan pesan melalui halaman khusus pesanan jersey:</p>
+    <a id="jerseyOrderLink" class="order-btn" href="#" target="_blank" rel="noopener">Pesan Jersey Official di Sini</a>
    </div>
 
    <div id="jerseys" class="grid"></div>
@@ -300,7 +308,7 @@
 </main>
 
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwg6-M58yEr_8UkpKTB9mqIFM-8QJJGnaGn5GnGxxzJWRaV1NzlM1XSpmZLjCfV-jwVHQ/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxL7k91zRTkf0KRCZ-pRjDhGMTrCtk7yGmy3klbTMeMjY0CgfzhyS0cJgMq0PxVnt4Ycg/exec";
 
 const ADULT_AGE = 17;
 const EVENT_DATE = new Date(2026, 11, 26); // 26 Desember 2026
@@ -393,6 +401,31 @@ function applyRegistrationSchedule() {
  const kolRadio = document.querySelector('[name=event][value="500km kol"]');
  if (kolRadio && !kolOpen && kolRadio.checked) kolRadio.checked = false;
 
+ // 4. Terapkan Kuota per Kategori (jika kuota > 0 dan terisi >= kuota, tutup kategori tsb saja)
+ const quotas = APP_SETTINGS?.quotas || {};
+ const counts = D.counts || {};
+ const catLabels = document.querySelectorAll('.options label[data-cat]');
+ let anyOpenVisible = false;
+
+ catLabels.forEach(lbl => {
+  const key = lbl.getAttribute('data-cat');
+  const radio = lbl.querySelector('input[type=radio]');
+  const badge = lbl.querySelector('.quota-badge');
+  const maxQ = Number(quotas[key] || 0);
+  const usedQ = Number(counts[key] || 0);
+  const isFull = maxQ > 0 && usedQ >= maxQ;
+
+  if (radio) {
+   radio.disabled = isFull;
+   if (isFull && radio.checked) radio.checked = false;
+  }
+  lbl.classList.toggle('is-full', isFull);
+  if (badge) {
+   badge.innerHTML = isFull ? '<span class="full-badge">Kuota Penuh</span>' : '';
+  }
+  if (!lbl.hidden && !isFull) anyOpenVisible = true;
+ });
+
  // Tampilkan pemberitahuan jika kategori yang dicari sedang tutup
  const noticeEl = $('closedNotice');
  if (IS_KOL_LINK && !kolOpen) {
@@ -400,6 +433,9 @@ function applyRegistrationSchedule() {
   noticeEl.hidden = false;
  } else if (!mainOpen && !summitOpen && !kolOpen) {
   noticeEl.textContent = 'Pendaftaran saat ini sedang ditutup.';
+  noticeEl.hidden = false;
+ } else if (!anyOpenVisible && (mainOpen || summitOpen || kolOpen)) {
+  noticeEl.textContent = 'Kuota seluruh kategori yang aktif saat ini sudah penuh.';
   noticeEl.hidden = false;
  } else {
   noticeEl.hidden = true;
@@ -482,8 +518,14 @@ function applySettingsToForm(st) {
   $('admPriceKol').value = st.prices?.kol || 450000;
   $('admPrice50').value = st.prices?.fifty || 275000;
   $('admPrice5').value = st.prices?.five || 275000;
-  $('admPriceSummit').value = st.prices?.summit || 100000;
-  $('admPriceJersey').value = st.optionalJerseyPrice || OPTIONAL_JERSEY_PRICE_NORMAL;
+  $('admPriceSummit').value = st.prices?.summit ?? 0;
+  $('admJerseyOrderUrl').value = st.jerseyOrderUrl || '';
+  $('admQuotaSolo').value = st.quotas?.solo || 0;
+  $('admQuotaPair').value = st.quotas?.pairing || 0;
+  $('admQuota50').value = st.quotas?.fifty || 0;
+  $('admQuota5').value = st.quotas?.five || 0;
+  $('admQuotaSummit').value = st.quotas?.summit || 0;
+  $('admQuotaKol').value = st.quotas?.kol || 0;
   $('admLblSummit').value = st.labels?.summit || 'Summit 500Km';
   $('admLblKol').value = st.labels?.kol || '500Km KOL';
   $('admActSummit').checked = st.active?.summit !== false;
@@ -522,14 +564,22 @@ $('btnSaveAdmin').addEventListener('click', async () => {
    bankName: v('admBankName'),
    bankOwner: v('admBankOwner'),
    bankAccount: v('admBankAcc'),
-   optionalJerseyPrice: Number(v('admPriceJersey')) || OPTIONAL_JERSEY_PRICE_NORMAL,
+   jerseyOrderUrl: v('admJerseyOrderUrl'),
+   quotas: {
+    solo: Math.max(0, Number(v('admQuotaSolo')) || 0),
+    pairing: Math.max(0, Number(v('admQuotaPair')) || 0),
+    fifty: Math.max(0, Number(v('admQuota50')) || 0),
+    five: Math.max(0, Number(v('admQuota5')) || 0),
+    summit: Math.max(0, Number(v('admQuotaSummit')) || 0),
+    kol: Math.max(0, Number(v('admQuotaKol')) || 0)
+   },
    prices: {
     solo: Number(v('admPriceSolo')) || 750000,
     pairing: Number(v('admPricePair')) || 1300000,
     kol: Number(v('admPriceKol')) || 450000,
     fifty: Number(v('admPrice50')) || 275000,
     five: Number(v('admPrice5')) || 275000,
-    summit: Number(v('admPriceSummit')) || 100000
+    summit: 0
    },
    labels: {
     summit: v('admLblSummit') || 'Summit 500Km',
@@ -870,7 +920,6 @@ function jerseys() {
   const e = String(choice() || '').trim().toLowerCase();
   const pair = e.includes('500km') && e.includes('pair');
   const is500Included = (e.includes('500km') && e.includes('solo')) || pair;
-  const optChecked = $('optJerseyCheck').checked;
 
   if (!e) {
     $('jerseyCard').hidden = true;
@@ -879,16 +928,11 @@ function jerseys() {
   }
 
   $('jerseyCard').hidden = false;
-
-  // Ambil elemen pembungkus desain jersey agar bisa kita sembunyikan/munculkan secara dinamis
   const noticeJersey = document.querySelector('#jerseyCard .notice');
 
   if (is500Included) {
     $('jerseyTitle').textContent = 'Ukuran jersey (Sudah termasuk paket 500Km)';
-    $('optJerseyToggleWrap').hidden = true;
-    $('optJerseyCheck').checked = false;
-
-    // Sembunyikan desain jersey saja, Size Chart tetap tampil
+    $('optJerseyLinkWrap').hidden = true;
     if (noticeJersey) noticeJersey.hidden = true;
     $('sizeChartBox').hidden = false;
 
@@ -896,18 +940,19 @@ function jerseys() {
     if (pair) arr.push(['pair', 'Pasangan']);
     renderJerseyFields(arr);
   } else {
-    // TAMPILKAN KEMBALI desain jersey untuk kategori lain (yang bisa opsional beli)
     if (noticeJersey) noticeJersey.hidden = false;
-    
-    $('jerseyTitle').textContent = 'Pembelian Jersey (Opsional)';
-    $('optJerseyToggleWrap').hidden = false;
+    $('jerseyTitle').textContent = 'Pemesanan Jersey Official (Opsional)';
+    $('sizeChartBox').hidden = true;
+    $('jerseys').innerHTML = '';
 
-    if (optChecked) {
-      $('sizeChartBox').hidden = false;
-      renderOptionalJerseyField();
+    const linkUrl = (APP_SETTINGS?.jerseyOrderUrl || '').trim();
+    const linkEl = $('jerseyOrderLink');
+    if (linkUrl) {
+      linkEl.href = linkUrl;
+      $('optJerseyLinkWrap').hidden = false;
     } else {
-      $('sizeChartBox').hidden = true;
-      $('jerseys').innerHTML = '';
+      linkEl.href = '#';
+      $('optJerseyLinkWrap').hidden = false;
     }
   }
 }
@@ -972,33 +1017,23 @@ function update() {
   basePrice = p.five || 275000;
   priceLabelText = 'Harga Tetap';
  } else if (isSummit) {
-  basePrice = p.summit || 100000;
+  basePrice = 0;
   priceLabelText = APP_SETTINGS?.labels?.summit || 'Summit 500Km';
  }
 
- const optInfo = getOptionalJerseyInfo();
- $('optJerseyLabel').textContent = optInfo.isPromo
-  ? `Tambah Pembelian Jersey Official (+Rp${optInfo.price.toLocaleString('id-ID')} — Promo sebelum 20 Des, Normal Rp${optInfo.normal.toLocaleString('id-ID')})`
-  : `Tambah Pembelian Jersey Official (+Rp${optInfo.price.toLocaleString('id-ID')})`;
-
- const buyOptJersey = (!is500Regular) && $('optJerseyCheck').checked;
- const optSizeSelected = buyOptJersey ? v('s_primary') : '';
- const optExtraCost = buyOptJersey ? getOptionalSizeExtra(optSizeSelected) : 0;
- const addJerseyCost = buyOptJersey ? (optInfo.price + optExtraCost) : 0;
- const totalPrice = basePrice + addJerseyCost;
- const fmtTotal = 'Rp' + Number(totalPrice).toLocaleString('id-ID');
- const extraNote = optExtraCost > 0 ? ` + Ukuran ${optSizeSelected} Rp${optExtraCost.toLocaleString('id-ID')}` : '';
- const jerseyNote = buyOptJersey
-  ? `<small>(termasuk Jersey Opsional Rp${addJerseyCost.toLocaleString('id-ID')}${optInfo.isPromo ? ' — Promo' : ''}${extraNote})</small>`
-  : '';
+ const totalPrice = basePrice;
+ const isFreeEvent = Boolean(e) && totalPrice === 0;
+ const fmtTotal = isFreeEvent ? 'GRATIS (Rp0)' : ('Rp' + Number(totalPrice).toLocaleString('id-ID'));
 
  if (isSummit) {
-  $('price').innerHTML = '<b>' + priceLabelText + '</b><div class="price">' + fmtTotal + '</div>' + (jerseyNote ? jerseyNote + '<br>' : '') + '<small>Periode Pendaftaran &amp; Jersey Opsional: 7–24 Desember 2026.</small>';
+  $('price').innerHTML = '<b>' + priceLabelText + '</b><div class="price">GRATIS (Rp0)</div>' +
+   '<p style="margin:6px 0 4px;">Pendaftaran dan keikutsertaan dalam event ini sepenuhnya gratis. Peserta yang ingin mendapatkan kesempatan undian (raffle) tambahan dapat melakukan pembelian merchandise resmi secara sukarela sebagai bentuk dukungan terhadap keberlangsungan event.</p>' +
+   '<small>Periode Pendaftaran: 7–24 Desember 2026.</small>';
  } else if (isKol) {
-  $('price').innerHTML = '<b>' + priceLabelText + '</b><div class="price">' + fmtTotal + '</div>' + jerseyNote;
+  $('price').innerHTML = '<b>' + priceLabelText + '</b><div class="price">' + fmtTotal + '</div>';
  } else if (e) {
   const subText = is500Regular ? '<small>Early Bird 500 km: 6–20 November 2026.</small>' : '';
-  $('price').innerHTML = '<b>' + priceLabelText + '</b><div class="price">' + fmtTotal + (pair ? ' / pasangan' : '') + '</div>' + (jerseyNote ? jerseyNote + (subText ? '<br>' : '') : '') + subText;
+  $('price').innerHTML = '<b>' + priceLabelText + '</b><div class="price">' + fmtTotal + (pair ? ' / pasangan' : '') + '</div>' + subText;
  } else {
   $('price').textContent = 'Pilih kategori untuk melihat harga & fasilitas.';
  }
@@ -1032,6 +1067,12 @@ function update() {
   $('bank').textContent = 'Pilih kategori untuk melihat nominal dan rekening.';
   $('proofWrap').hidden = false;
   $('proof').required = true;
+ } else if (isFreeEvent) {
+  $('bank').innerHTML = '<b>Pendaftaran Gratis (Rp0)</b><p style="margin:6px 0 0;">Tidak perlu melakukan transfer atau mengunggah bukti pembayaran untuk kategori ini.</p>';
+  $('proofWrap').hidden = true;
+  $('proof').required = false;
+  $('proof').value = '';
+  $('proofInfo').textContent = '';
  } else {
   $('bank').innerHTML = '<b>Transfer ' + fmtTotal + ' ke ' + bankName + '</b><p>' + bankOwner + '<br><span id="acc">' + bankAcc + '</span> <button type="button" class="copy-btn" onclick="copyAccountNumber()">Salin rekening</button></p><small>Unggah bukti transfer. Status awal: Menunggu Verifikasi.</small>';
   $('proofWrap').hidden = false;
@@ -1040,7 +1081,7 @@ function update() {
 }
 
 document.querySelectorAll('[name=event]').forEach(x => x.addEventListener('change', update));
-$('optJerseyCheck').addEventListener('change', update);
+
 ['p', 'q'].forEach(k => {
  $(k + 'Province').addEventListener('change', () => cities(k));
  $(k + 'Country').addEventListener('change', () => country(k));
@@ -1159,9 +1200,9 @@ $('f').addEventListener('submit', async ev => {
  const is500Regular = (e.includes('500km') && e.includes('solo')) || pair;
  const kid = e.includes('parent & kids') || e.includes('parents & kids') || e === '5km' || e.includes('5km ');
  const isSummit = e.includes('summit');
- const buyOptJersey = (!is500Regular) && $('optJerseyCheck').checked;
- const optSizeVal = buyOptJersey ? v('s_primary') : '';
- const optJerseyCostNow = getOptionalJerseyInfo().price + (buyOptJersey ? getOptionalSizeExtra(optSizeVal) : 0);
+ const isFreeEvent = isSummit;
+ const buyOptJersey = false;
+ const optJerseyCostNow = 0;
 
  if (pair) {
   if (!isValidPhone(v('qWa'))) {
@@ -1175,11 +1216,14 @@ $('f').addEventListener('submit', async ev => {
   return msg('Tanggal lahir anak tidak valid. Mohon periksa kembali tahun lahir anak.', 'err');
  }
 
-  const proofCheck = isValidUploadFile($('proof'));
- if (!proofCheck.valid) {
-  if (proofCheck.reason === 'empty') return msg('Bukti transfer wajib diunggah.', 'err');
-  if (proofCheck.reason === 'size') return msg('Ukuran bukti transfer maksimal 5 MB.', 'err');
-  return msg('Format bukti transfer harus JPG, PNG, atau PDF.', 'err');
+ let proofCheck = { valid: true, file: null };
+ if (!isFreeEvent) {
+  proofCheck = isValidUploadFile($('proof'));
+  if (!proofCheck.valid) {
+   if (proofCheck.reason === 'empty') return msg('Bukti transfer wajib diunggah.', 'err');
+   if (proofCheck.reason === 'size') return msg('Ukuran bukti transfer maksimal 5 MB.', 'err');
+   return msg('Format bukti transfer harus JPG, PNG, atau PDF.', 'err');
+  }
  }
 
  const jp = {};
@@ -1230,7 +1274,7 @@ $('f').addEventListener('submit', async ev => {
    optionalJersey: buyOptJersey,
    optionalJerseyPrice: buyOptJersey ? optJerseyCostNow : 0,
    declarationAccepted: $('declaration').checked,
-   transferFile: await file64(proofCheck.file)
+   transferFile: (!isFreeEvent && proofCheck.file) ? await file64(proofCheck.file) : null
   };
 
   const res = await fetch(SCRIPT_URL, {
