@@ -221,7 +221,7 @@
 </div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbx00hw7u37vCOSZkyAER0lqAg2EI2rvU1xBYgWDYFBaOMLfvJzlfJzJC1OlllA1fwMOhw/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwvNLkJyM-bZrqt5ZI0P3p9gKH7YC3rDuK1qhQvR1hiQarbddvpFfpRUO7CnN5s-h2iQw/exec';
 
 const $ = id => document.getElementById(id);
 const fmtRp = n => 'Rp' + (Number(n) || 0).toLocaleString('id-ID');
@@ -235,7 +235,7 @@ const SUMMIT_CAP_PRICE = 100000;
 const SUMMIT_FULL_PRICE = 350000;
 const SUMMIT_CAP_WEIGHT = 150;
 const SUMMIT_FULL_WEIGHT = 450;
-const EBIB_REQUIRED_DATE = new Date('2026-12-26T00:00:00+07:00');
+const EBIB_REQUIRED_DATE = new Date('2026-12-07T00:00:00+07:00');
 
 const params = new URLSearchParams(window.location.search);
 const IS_SUMMIT_MODE = (params.get('mode') || '').trim().toLowerCase() === 'summit';
@@ -272,11 +272,11 @@ function applyModeLayout() {
     $('ebibCard').hidden = false;
     $('ebibInput').required = EBIB_REQUIRED_NOW;
     if (EBIB_REQUIRED_NOW) {
-      $('ebibNotice').innerHTML = 'Mulai tanggal <b>26 Desember 2026</b>, setiap peserta yang ingin membeli Jersey atau Merchandise Summit <b>wajib</b> memasukkan Nomor E-Bib resmi dari panitia sebagai verifikasi.';
+      $('ebibNotice').innerHTML = 'setiap peserta yang ingin membeli Jersey atau Merchandise Summit <b>wajib</b> memasukkan Nomor E-Bib resmi dari panitia sebagai verifikasi.';
       $('ebibLabel').textContent = 'Nomor E-Bib dari Panitia (Wajib) *';
     } else {
       $('ebibNotice').innerHTML = 'Jika Anda sudah memiliki Nomor E-Bib dari pendaftaran Summit (format <b>50xxx</b> / <b>55xxx</b>), silakan masukkan di bawah ini. Mulai <b>26 Desember 2026</b>, verifikasi Nomor E-Bib bersifat <b>wajib</b>.';
-      $('ebibLabel').textContent = 'Nomor E-Bib Peserta (Opsional sebelum 26 Des 2026)';
+      $('ebibLabel').textContent = 'Nomor E-Bib Peserta';
     }
     if (PRESET_EBIB) {
       $('ebibInput').value = PRESET_EBIB;
