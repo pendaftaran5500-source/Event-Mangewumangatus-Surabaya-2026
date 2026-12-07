@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pemesanan Merchandise &amp; Jersey Mangewumangatus 2026</title>
+  <title>Pemesanan Merchandise Mangewumangatus 2026</title>
   <style>
     :root { --bg:#f5f7f6; --card:#fff; --text:#1d2420; --muted:#5c6862; --accent:#0b6b46; --line:#dce3df; }
     * { box-sizing: border-box; }
@@ -19,8 +19,9 @@
     input, select, textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-size:.95rem; font-family:inherit; }
     .notice { background:#eef7f2; color:#0b4f35; padding:12px 14px; border-radius:10px; font-size:.93rem; }
     .notice.err { background:#fff0ed; color:#8b2b1d; }
+    .notice.warn { background:#fff8e6; color:#7a4b00; border:1px solid #f0c36d; }
     .item-row { display:grid; grid-template-columns:1fr .8fr auto; gap:8px; align-items:end; margin-bottom:10px; }
-    .summit-box { border:1px solid var(--line); border-radius:12px; padding:14px; background:#fafcfb; margin-top:14px; }
+    .summit-box { border:1px solid var(--line); border-radius:12px; padding:14px; background:#fafcfb; }
     .summit-row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
     .summit-divider { border:0; border-top:1px dashed var(--line); margin:14px 0; }
     button { background:var(--accent); color:#fff; border:0; padding:11px 16px; border-radius:8px; font-weight:600; cursor:pointer; font-size:.95rem; }
@@ -32,62 +33,95 @@
     .dest-item:hover { background:#eef7f2; }
     .summary-row { display:flex; justify-content:space-between; margin:6px 0; font-size:.96rem; }
     .summary-total { display:flex; justify-content:space-between; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); font-size:1.15rem; font-weight:700; color:var(--accent); }
+    .ebib-ok { color:#155d32; font-weight:600; font-size:.86rem; margin-top:6px; }
+    .ebib-err { color:#9d2424; font-weight:600; font-size:.86rem; margin-top:6px; }
+    [hidden] { display:none !important; }
     @media (max-width:600px){ .grid, .item-row { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
 <div class="wrap">
   <section class="card">
-    <h1>Pemesanan Merchandise &amp; Jersey Mangewumangatus 2026</h1>
-    <div class="muted">Pengiriman dari Surabaya menggunakan tarif resmi ekspedisi (harga belum termasuk ongkir).</div>
-    <div id="priceBanner" class="notice" style="margin-top:12px;">Memuat harga terbaru...</div>
+    <h1 id="pageTitle">Pemesanan Jersey Official Mangewumangatus 2026</h1>
+    <div class="muted">Pengiriman dari Surabaya menggunakan tarif resmi ekspedisi J&amp;T Express (harga belum termasuk ongkir).</div>
+    <div id="priceBanner" class="notice" style="margin-top:12px;">Memuat informasi pemesanan...</div>
   </section>
 
   <form id="orderForm" hidden>
+    <!-- VERIFIKASI E-BIB (WAJIB MULAI 26 DESEMBER 2026) -->
+    <section class="card" id="ebibCard" hidden>
+      <h2>Verifikasi Nomor E-Bib Peserta</h2>
+      <div id="ebibNotice" class="notice warn" style="margin-bottom:12px;">
+        Mulai tanggal <b>26 Desember 2026</b>, setiap peserta yang ingin membeli Jersey atau Merchandise Summit <b>wajib</b> memasukkan Nomor E-Bib resmi dari panitia sebagai verifikasi.
+      </div>
+      <label id="ebibLabel">Nomor E-Bib dari Panitia *</label>
+      <div style="display:flex; gap:8px;">
+        <input id="ebibInput" placeholder="Contoh: 50001 / 55001" autocomplete="off" />
+        <button type="button" class="sec" id="btnVerifyEbib">Verifikasi</button>
+      </div>
+      <div id="ebibStatus"></div>
+    </section>
+
     <section class="card">
-      <h2>1. Pilihan Merchandise</h2>
-      <div class="grid" style="margin-bottom:14px;">
-        <div style="border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;">
-          <div class="muted" style="font-weight:600;margin-bottom:6px;">Desain Jersey Official</div>
-          <img src="../desain-jersey.png" alt="Desain Jersey" style="width:100%;border-radius:8px;display:block;" />
+      <h2 id="section1Title">1. Pilihan Jersey Official</h2>
+
+      <!-- MODE UMUM: HANYA JERSEY OFFICIAL -->
+      <div id="jerseySection">
+        <div class="grid" style="margin-bottom:14px;">
+          <div style="border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;">
+            <div class="muted" style="font-weight:600;margin-bottom:6px;">Desain Jersey Official</div>
+            <img src="../desain-jersey.png" alt="Desain Jersey" style="width:100%;border-radius:8px;display:block;" />
+          </div>
+          <div style="border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;">
+            <div class="muted" style="font-weight:600;margin-bottom:6px;">Size Chart Jersey</div>
+            <img src="../sizechart.jpg" alt="Size Chart" style="width:100%;border-radius:8px;display:block;" />
+          </div>
         </div>
-        <div style="border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;">
-          <div class="muted" style="font-weight:600;margin-bottom:6px;">Size Chart Jersey</div>
-          <img src="../sizechart.jpg" alt="Size Chart" style="width:100%;border-radius:8px;display:block;" />
-        </div>
+
+        <label style="margin-bottom:8px;">Pilih Ukuran &amp; Jumlah Jersey Official</label>
+        <div id="itemsWrap"></div>
+        <button type="button" class="sec" id="btnAddItem">+ Tambah Ukuran Jersey</button>
       </div>
 
-      <label style="margin-bottom:8px;">Official Jersey (Isi 0 jika hanya memesan Merchandise Summit 5500)</label>
-      <div id="itemsWrap"></div>
-      <button type="button" class="sec" id="btnAddItem">+ Tambah Ukuran Jersey</button>
-
-      <div class="summit-box">
-        <div style="font-weight:700; font-size:1.02rem; margin-bottom:4px; color:var(--accent);">
-          Merchandise Summit 5500 2026 (Belum Termasuk Ongkir)
-        </div>
-        <div class="muted" style="margin-bottom:10px; font-size:.88rem;">
-          <b>Keterangan:</b> Order merchandise Summit sampai dengan <b>7 Januari 2027</b> (hanya melayani pengiriman via ekspedisi J&amp;T Express).
-        </div>
-
-        <div class="summit-row">
-          <div>
-            <div style="font-weight:700;">Paket A: Cycling Cap + Finisher Patch</div>
-            <div class="muted" style="margin-top:2px;">Harga: <b>Rp100.000 / paket</b></div>
-          </div>
-          <div style="width:120px;">
-            <label for="summitCapQty" style="margin-bottom:4px;">Jumlah</label>
-            <input id="summitCapQty" type="number" min="0" value="0" />
+      <!-- MODE SUMMIT: HANYA 2 PAKET MERCHANDISE SUMMIT -->
+      <div id="summitSection" hidden>
+        <div class="grid" style="margin-bottom:14px;">
+          <div class="wide" style="border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;">
+            <div class="muted" style="font-weight:600;margin-bottom:6px;">Panduan Ukuran Kaos / Jersey (Size Chart)</div>
+            <img src="../sizechart.jpg" alt="Size Chart" style="max-width:420px;width:100%;border-radius:8px;display:block;margin:0 auto;" />
           </div>
         </div>
 
-        <hr class="summit-divider" />
+        <div class="summit-box">
+          <div style="font-weight:700; font-size:1.02rem; margin-bottom:4px; color:var(--accent);">
+            Merchandise Summit 5500 2026 (Belum Termasuk Ongkir)
+          </div>
+          <div class="muted" style="margin-bottom:12px; font-size:.88rem;">
+            Pemesanan paling akhir sampai dengan <b>7 Januari 2027</b>. Hanya melayani pengiriman via ekspedisi J&amp;T Express.
+          </div>
 
-        <div style="margin-bottom:8px;">
-          <div style="font-weight:700;">Paket B: Cycling Cap + Finisher Patch + Kaos/Jersey</div>
-          <div class="muted" style="margin-top:2px;">Harga: <b>Rp250.000 / paket</b> (Pilih ukuran Kaos/Jersey, isi 0 jika tidak memesan)</div>
+          <div class="summit-row">
+            <div>
+              <div style="font-weight:700;">Paket A: Cycling Cap + Finisher Patch</div>
+              <div class="muted" style="margin-top:2px;">Harga: <b>Rp100.000 / paket</b></div>
+            </div>
+            <div style="width:120px;">
+              <label for="summitCapQty" style="margin-bottom:4px;">Jumlah</label>
+              <input id="summitCapQty" type="number" min="0" value="0" />
+            </div>
+          </div>
+
+          <hr class="summit-divider" />
+
+          <div style="margin-bottom:8px;">
+            <div style="font-weight:700;">Paket B: Cycling Cap + Finisher Patch + Kaos/Jersey</div>
+            <div class="muted" style="margin-top:2px;">
+              Harga: <b>Rp350.000 / paket</b> • Extra size: 2XL (+Rp5.000), 3XL (+Rp10.000), 4XL (+Rp15.000), 5XL (+Rp20.000).
+            </div>
+          </div>
+          <div id="summitFullWrap"></div>
+          <button type="button" class="sec" id="btnAddSummitFull">+ Tambah Ukuran Paket B</button>
         </div>
-        <div id="summitFullWrap"></div>
-        <button type="button" class="sec" id="btnAddSummitFull">+ Tambah Ukuran Paket B</button>
       </div>
     </section>
 
@@ -101,10 +135,10 @@
           <label>Metode Pengambilan *</label>
           <select id="deliveryMethod" required>
             <option id="optPickup" value="pickup">Ambil saat Event (Rp0 — Tanpa Ongkir)</option>
-            <option value="shipping">Kirim via Ekspedisi (Dari Surabaya)</option>
+            <option value="shipping">Kirim via Ekspedisi J&amp;T Express (Dari Surabaya)</option>
           </select>
           <div id="summitShipNote" class="muted" style="margin-top:6px; font-size:.85rem;" hidden>
-            Pesanan Merchandise Summit 5500 (jadi 7 Januari 2027) hanya tersedia melalui pengiriman ekspedisi J&amp;T Express.
+            Pesanan Merchandise Summit 5500 hanya tersedia melalui pengiriman ekspedisi J&amp;T Express.
           </div>
         </div>
         <div id="shippingAddressWrap" class="wide grid" hidden>
@@ -187,7 +221,7 @@
 </div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbwqyUGkC5ThpF6WvezwwIDNh2xofutAAKiMMVL7Nq-FlZsUJW7i6QwWPLNknJkqV6Irfg/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbx00hw7u37vCOSZkyAER0lqAg2EI2rvU1xBYgWDYFBaOMLfvJzlfJzJC1OlllA1fwMOhw/exec';
 
 const $ = id => document.getElementById(id);
 const fmtRp = n => 'Rp' + (Number(n) || 0).toLocaleString('id-ID');
@@ -198,15 +232,60 @@ const EXTRA_SIZE = {
   '5XL': 20000
 };
 const SUMMIT_CAP_PRICE = 100000;
-const SUMMIT_FULL_PRICE = 250000;
+const SUMMIT_FULL_PRICE = 350000;
 const SUMMIT_CAP_WEIGHT = 150;
 const SUMMIT_FULL_WEIGHT = 450;
+const EBIB_REQUIRED_DATE = new Date('2026-12-26T00:00:00+07:00');
 
-let UNIT_PRICE = 199000;
+const params = new URLSearchParams(window.location.search);
+const IS_SUMMIT_MODE = (params.get('mode') || '').trim().toLowerCase() === 'summit';
+const PRESET_EBIB = (params.get('ebib') || '').trim();
+
+let UNIT_PRICE = 250000;
 let WEIGHT_PER_PCS = 350;
 let BANK_ACC = '8223837997';
+let EBIB_REQUIRED_NOW = new Date() >= EBIB_REQUIRED_DATE;
+let VERIFIED_EBIB = '';
 let SELECTED_DEST = null; // { id, label }
 let SELECTED_SHIPPING = { service: '', cost: 0 };
+
+function applyModeLayout() {
+  if (IS_SUMMIT_MODE) {
+    document.title = 'Pemesanan Merchandise Summit 5500 — Mangewumangatus 2026';
+    $('pageTitle').textContent = 'Pemesanan Merchandise Summit 5500 — 2026';
+    $('section1Title').textContent = '1. Pilihan Paket Merchandise Summit 5500';
+    $('jerseySection').hidden = true;
+    $('summitSection').hidden = false;
+    $('sumJerseyRow').hidden = true;
+  } else {
+    document.title = 'Pemesanan Jersey Official Mangewumangatus 2026';
+    $('pageTitle').textContent = 'Pemesanan Jersey Official Mangewumangatus 2026';
+    $('section1Title').textContent = '1. Pilihan Jersey Official';
+    $('jerseySection').hidden = false;
+    $('summitSection').hidden = true;
+    $('sumSummitCapRow').hidden = true;
+    $('sumSummitFullRow').hidden = true;
+  }
+
+  // Tampilkan kotak E-Bib: wajib mulai 26 Des 2026, atau opsional di mode Summit sebelum 26 Des
+  if (EBIB_REQUIRED_NOW || IS_SUMMIT_MODE) {
+    $('ebibCard').hidden = false;
+    $('ebibInput').required = EBIB_REQUIRED_NOW;
+    if (EBIB_REQUIRED_NOW) {
+      $('ebibNotice').innerHTML = 'Mulai tanggal <b>26 Desember 2026</b>, setiap peserta yang ingin membeli Jersey atau Merchandise Summit <b>wajib</b> memasukkan Nomor E-Bib resmi dari panitia sebagai verifikasi.';
+      $('ebibLabel').textContent = 'Nomor E-Bib dari Panitia (Wajib) *';
+    } else {
+      $('ebibNotice').innerHTML = 'Jika Anda sudah memiliki Nomor E-Bib dari pendaftaran Summit (format <b>50xxx</b> / <b>55xxx</b>), silakan masukkan di bawah ini. Mulai <b>26 Desember 2026</b>, verifikasi Nomor E-Bib bersifat <b>wajib</b>.';
+      $('ebibLabel').textContent = 'Nomor E-Bib Peserta (Opsional sebelum 26 Des 2026)';
+    }
+    if (PRESET_EBIB) {
+      $('ebibInput').value = PRESET_EBIB;
+    }
+  } else {
+    $('ebibCard').hidden = true;
+    $('ebibInput').required = false;
+  }
+}
 
 function addItemRow(initialQty = 1) {
   const row = document.createElement('div');
@@ -225,7 +304,7 @@ function addItemRow(initialQty = 1) {
     </div>
     <div>
       <label>Jumlah</label>
-      <input type="number" class="it-qty" min="0" value="${initialQty}" />
+      <input type="number" class="it-qty" min="1" value="${initialQty}" />
     </div>
     <button type="button" class="del" title="Hapus">✕</button>
   `;
@@ -237,11 +316,9 @@ function addItemRow(initialQty = 1) {
   row.querySelector('.del').addEventListener('click', () => {
     if (document.querySelectorAll('.jersey-row').length > 1) {
       row.remove();
-    } else {
-      row.querySelector('.it-qty').value = 0;
+      resetShippingSelection();
+      updateSummary();
     }
-    resetShippingSelection();
-    updateSummary();
   });
   $('itemsWrap').appendChild(row);
   updateSummary();
@@ -256,7 +333,10 @@ function addSummitFullRow(initialQty = 0) {
       <select class="sf-size">
         <option>XXS</option><option>XS</option><option>S</option>
         <option selected>M</option><option>L</option><option>XL</option>
-        <option>2XL</option><option>3XL</option><option>4XL</option><option>5XL</option>
+        <option value="2XL">2XL (+Rp5.000)</option>
+        <option value="3XL">3XL (+Rp10.000)</option>
+        <option value="4XL">4XL (+Rp15.000)</option>
+        <option value="5XL">5XL (+Rp20.000)</option>
       </select>
     </div>
     <div>
@@ -286,6 +366,7 @@ function addSummitFullRow(initialQty = 0) {
 }
 
 function getJerseyItems() {
+  if (IS_SUMMIT_MODE) return [];
   return [...document.querySelectorAll('.jersey-row')]
     .map(r => ({
       type: 'jersey',
@@ -297,10 +378,12 @@ function getJerseyItems() {
 }
 
 function getSummitCapQty() {
+  if (!IS_SUMMIT_MODE) return 0;
   return Math.max(0, Number($('summitCapQty').value) || 0);
 }
 
 function getSummitFullItems() {
+  if (!IS_SUMMIT_MODE) return [];
   return [...document.querySelectorAll('.summit-full-row')]
     .map(r => ({
       type: 'summit_full',
@@ -312,7 +395,8 @@ function getSummitFullItems() {
 }
 
 function getItems() {
-  const items = getJerseyItems();
+  if (!IS_SUMMIT_MODE) return getJerseyItems();
+  const items = [];
   const capQty = getSummitCapQty();
   if (capQty > 0) {
     items.push({
@@ -338,24 +422,18 @@ function resetShippingSelection() {
   $('serviceSelect').innerHTML = '<option value="">-- Klik Cek Ongkos Kirim untuk memperbarui tarif --</option>';
 }
 
-function hasSummitOrder() {
-  return getSummitCapQty() > 0 || getSummitFullItems().length > 0;
-}
-
 function syncSummitDeliveryRule() {
-  const hasSummit = hasSummitOrder();
   const optPickup = $('optPickup');
   const sel = $('deliveryMethod');
   if (optPickup) {
-    optPickup.hidden = hasSummit;
-    optPickup.disabled = hasSummit;
+    optPickup.hidden = IS_SUMMIT_MODE;
+    optPickup.disabled = IS_SUMMIT_MODE;
   }
   if ($('summitShipNote')) {
-    $('summitShipNote').hidden = !hasSummit;
+    $('summitShipNote').hidden = !IS_SUMMIT_MODE;
   }
-  if (hasSummit && sel.value === 'pickup') {
+  if (IS_SUMMIT_MODE && sel.value === 'pickup') {
     sel.value = 'shipping';
-    toggleDeliveryMethod();
   }
 }
 
@@ -397,32 +475,71 @@ function updateSummary() {
     return s + (it.qty * (UNIT_PRICE + extra));
   }, 0);
   const capSubtotal = capQty * SUMMIT_CAP_PRICE;
-  const fullSubtotal = fullQty * SUMMIT_FULL_PRICE;
+  const fullSubtotal = fullItems.reduce((s, it) => {
+    const extra = EXTRA_SIZE[it.size] || 0;
+    return s + (it.qty * (SUMMIT_FULL_PRICE + extra));
+  }, 0);
   const total = jSubtotal + capSubtotal + fullSubtotal + SELECTED_SHIPPING.cost;
 
   $('sumQty').textContent = jQty;
   $('sumSubtotal').textContent = fmtRp(jSubtotal);
-  $('sumJerseyRow').hidden = jQty === 0 && (capQty > 0 || fullQty > 0);
+  $('sumJerseyRow').hidden = IS_SUMMIT_MODE;
 
   $('sumSummitCapQty').textContent = capQty;
   $('sumSummitCapSub').textContent = fmtRp(capSubtotal);
-  $('sumSummitCapRow').hidden = capQty === 0;
+  $('sumSummitCapRow').hidden = !IS_SUMMIT_MODE || capQty === 0;
 
   $('sumSummitFullQty').textContent = fullQty;
   $('sumSummitFullSub').textContent = fmtRp(fullSubtotal);
-  $('sumSummitFullRow').hidden = fullQty === 0;
+  $('sumSummitFullRow').hidden = !IS_SUMMIT_MODE || fullQty === 0;
 
   $('sumWeight').textContent = weight.toLocaleString('id-ID') + ' gram';
   $('sumOngkir').textContent = fmtRp(SELECTED_SHIPPING.cost);
   $('sumTotal').textContent = fmtRp(total);
 }
 
-// Auto-filter WA agar tidak terisi huruf/email
+// Auto-filter WA
 $('whatsapp').addEventListener('input', function () {
   let val = this.value.replace(/[^0-9+]/g, '');
   if (val.indexOf('+') > 0) val = val.replace(/\+/g, '');
   this.value = val;
 });
+
+// Reset status verifikasi jika user mengubah teks E-Bib
+$('ebibInput').addEventListener('input', () => {
+  VERIFIED_EBIB = '';
+  $('ebibStatus').innerHTML = '';
+});
+
+async function verifyEbibNow() {
+  const code = $('ebibInput').value.trim().toUpperCase();
+  if (!code) {
+    $('ebibStatus').innerHTML = '<div class="ebib-err">Masukkan Nomor E-Bib terlebih dahulu.</div>';
+    return false;
+  }
+  $('ebibStatus').innerHTML = '<div class="muted" style="margin-top:6px;">Memverifikasi Nomor E-Bib...</div>';
+  try {
+    const modeParam = IS_SUMMIT_MODE ? 'summit' : 'umum';
+    const res = await fetch(`${API_URL}?action=verifyEbib&ebib=${encodeURIComponent(code)}&mode=${modeParam}`);
+    const json = await res.json();
+    if (json.status === 'success' && json.valid) {
+      VERIFIED_EBIB = code;
+      const namaInfo = json.name ? ` — a.n. <b>${json.name}</b>` : '';
+      $('ebibStatus').innerHTML = `<div class="ebib-ok">✔ E-Bib terverifikasi (${code}${namaInfo})</div>`;
+      if (json.name && !$('name').value.trim()) $('name').value = json.name;
+      return true;
+    } else {
+      VERIFIED_EBIB = '';
+      $('ebibStatus').innerHTML = `<div class="ebib-err">✖ ${json.message || 'Nomor E-Bib tidak valid atau tidak terdaftar.'}</div>`;
+      return false;
+    }
+  } catch (err) {
+    $('ebibStatus').innerHTML = `<div class="ebib-err">Gagal verifikasi E-Bib: ${err.message}</div>`;
+    return false;
+  }
+}
+
+$('btnVerifyEbib').addEventListener('click', verifyEbibNow);
 
 async function init() {
   try {
@@ -431,32 +548,50 @@ async function init() {
     if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat konfigurasi.');
 
     WEIGHT_PER_PCS = json.weightPerPcs || 350;
+    if (typeof json.ebibRequired === 'boolean') {
+      EBIB_REQUIRED_NOW = json.ebibRequired;
+    }
     if (json.bank) {
       BANK_ACC = json.bank.account;
       $('bankInfo').textContent = `${json.bank.name} ${json.bank.account} a.n. ${json.bank.owner}`;
     }
 
+    applyModeLayout();
+
     if (!json.pricing.open) {
       $('priceBanner').className = 'notice err';
-      $('priceBanner').textContent = json.pricing.label + ' (Pemesanan buka 1–24 Desember 2026).';
+      $('priceBanner').textContent = json.pricing.label || 'Periode pemesanan merchandise sudah ditutup (maksimal 7 Januari 2027).';
       return;
     }
 
     UNIT_PRICE = json.pricing.price;
-    $('priceBanner').innerHTML = `
-      <b>${json.pricing.label} (Official Jersey):</b> ${fmtRp(UNIT_PRICE)} / pcs<br>
-      <b>Summit 5500 2026 — Cap + Finisher Patch:</b> ${fmtRp(SUMMIT_CAP_PRICE)} / paket<br>
-      <b>Summit 5500 2026 — Cap + Finisher Patch + Kaos/Jersey:</b> ${fmtRp(SUMMIT_FULL_PRICE)} / paket<br>
-      <div style="margin-top:6px; font-size:13px; line-height:1.5; font-weight:normal;">
-        • Semua harga <b>belum termasuk ongkos kirim</b> (atau Rp0 jika ambil saat event).<br>
-        • <b>Batch 1 (s.d. 7 Des 2026):</b> Dibagikan saat event.<br>
-        • <b>Batch 2 (8 – 24 Des 2026):</b> Dibagikan/dikirim mulai 20 Jan 2027.<br>
-        • <b>Merchandise Summit 5500 2026:</b> Order merchandise sampai dengan <b>7 Januari 2027</b> (pengiriman via ekspedisi).
-      </div>
-    `;
+    if (IS_SUMMIT_MODE) {
+      $('priceBanner').innerHTML = `
+        <b>Paket A — Cycling Cap + Finisher Patch:</b> ${fmtRp(SUMMIT_CAP_PRICE)} / paket<br>
+        <b>Paket B — Cycling Cap + Finisher Patch + Kaos/Jersey:</b> ${fmtRp(SUMMIT_FULL_PRICE)} / paket <i>(extra size 2XL–5XL berlaku)</i>
+        <div style="margin-top:6px; font-size:13px; line-height:1.5; font-weight:normal;">
+          • Pemesanan Merchandise Jersey dan Summit <b>paling akhir sampai dengan 7 Januari 2027</b>.<br>
+          • Harga belum termasuk ongkos kirim (ekspedisi J&amp;T Express).<br>
+          • Mulai <b>26 Desember 2026</b>, wajib memasukkan Nomor E-Bib resmi dari panitia untuk verifikasi.
+        </div>
+      `;
+    } else {
+      $('priceBanner').innerHTML = `
+        <b>Official Jersey Mangewumangatus 2026:</b> ${fmtRp(UNIT_PRICE)} / pcs <i>(extra size 2XL–5XL berlaku)</i>
+        <div style="margin-top:6px; font-size:13px; line-height:1.5; font-weight:normal;">
+          • Pemesanan Merchandise Jersey dan Summit <b>paling akhir sampai dengan 7 Januari 2027</b>.<br>
+          • Harga belum termasuk ongkos kirim (atau Rp0 jika ambil saat event).<br>
+          • Mulai <b>26 Desember 2026</b>, wajib memasukkan Nomor E-Bib resmi dari panitia untuk verifikasi.
+        </div>
+      `;
+    }
+
     $('orderForm').hidden = false;
-    addItemRow(0);
-    addSummitFullRow(0);
+    if (IS_SUMMIT_MODE) {
+      addSummitFullRow(0);
+    } else {
+      addItemRow(1);
+    }
     toggleDeliveryMethod();
   } catch (err) {
     $('priceBanner').className = 'notice err';
@@ -560,11 +695,24 @@ $('orderForm').addEventListener('submit', async (ev) => {
   const allItems = getItems();
   if (allItems.length === 0) return alert('Pilih minimal 1 item pesanan terlebih dahulu.');
 
+  const ebibVal = $('ebibInput').value.trim().toUpperCase();
+  if (EBIB_REQUIRED_NOW) {
+    if (!ebibVal) {
+      $('ebibInput').focus();
+      return alert('Mulai 26 Desember 2026, Nomor E-Bib dari panitia wajib diisi untuk verifikasi.');
+    }
+    if (VERIFIED_EBIB !== ebibVal) {
+      const ok = await verifyEbibNow();
+      if (!ok) return alert('Verifikasi Nomor E-Bib gagal. Pastikan nomor E-Bib Anda terdaftar dari panitia.');
+    }
+  }
+
   const waClean = $('whatsapp').value.trim().replace(/[^0-9+]/g, '');
   if (!/^\+?[0-9]{9,15}$/.test(waClean)) {
     return alert('Nomor WhatsApp tidak valid. Masukkan hanya angka (9–15 digit).');
   }
 
+  syncSummitDeliveryRule();
   const isPickup = $('deliveryMethod').value === 'pickup';
   if (!isPickup && !SELECTED_DEST) return alert('Silakan pilih lokasi tujuan terlebih dahulu.');
   if (!isPickup && !SELECTED_SHIPPING.cost) return alert('Silakan cek dan pilih layanan ekspedisi.');
@@ -581,6 +729,8 @@ $('orderForm').addEventListener('submit', async (ev) => {
   try {
     const base64 = await fileToBase64(file);
     const payload = {
+      mode: IS_SUMMIT_MODE ? 'summit' : 'umum',
+      ebib: ebibVal,
       name: $('name').value.trim(),
       whatsapp: waClean,
       email: $('email').value.trim(),
@@ -607,6 +757,8 @@ $('orderForm').addEventListener('submit', async (ev) => {
     $('formStatus').textContent = json.message;
     $('formStatus').hidden = false;
     $('orderForm').reset();
+    VERIFIED_EBIB = '';
+    $('ebibStatus').innerHTML = '';
     SELECTED_DEST = null;
     $('selectedDestText').textContent = '';
     syncSummitDeliveryRule();
