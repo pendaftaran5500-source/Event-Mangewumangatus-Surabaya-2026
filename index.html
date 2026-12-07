@@ -113,7 +113,8 @@
  <form id="f">
   <section class="card">
    <h2>1. Kategori event</h2>
-      <div class="options">
+   <div id="catLoading" class="notice">Memuat kategori event...</div>
+   <div class="options" id="catOptions" hidden>
     <label class="main-cat" data-cat="solo"><input type="radio" name="event" value="500km solo" required>500Km Solo <span class="quota-badge"></span></label>
     <label class="main-cat" data-cat="pairing"><input type="radio" name="event" value="500km pairing" required>500Km Pair <span class="quota-badge"></span></label>
     <label class="main-cat" data-cat="fifty"><input type="radio" name="event" value="50km" required>50Km <span class="quota-badge"></span></label>
@@ -308,7 +309,7 @@
 </main>
 
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzp8kG7jdhRv2rXSrM0cNiNO5NH3RTwohG1d0R-0YmnDxbt3FRa7e53ELy5MiA6CwFCaA/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxL7k91zRTkf0KRCZ-pRjDhGMTrCtk7yGmy3klbTMeMjY0CgfzhyS0cJgMq0PxVnt4Ycg/exec";
 
 const ADULT_AGE = 17;
 const EVENT_DATE = new Date(2026, 11, 26); // 26 Desember 2026
@@ -1122,8 +1123,13 @@ async function initData() {
   country('p');
   country('q');
   applySettingsToForm(d.settings);
+  $('catLoading').hidden = true;
+  $('catOptions').hidden = false;
   update();
  } catch (e) {
+  $('catLoading').hidden = true;
+  $('catOptions').hidden = false;
+  applyRegistrationSchedule();
   msg('Gagal memuat data awal formulir. Periksa koneksi atau URL Web App.', 'err');
  }
 }
