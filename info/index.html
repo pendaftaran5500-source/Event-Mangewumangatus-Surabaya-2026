@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Info &amp; Buletin — Mangewumangatus Surabaya 2026</title>
+  <meta name="description" content="Pusat informasi resmi, link pendaftaran, jadwal Technical Meeting, waktu start, dan merchandise Mangewumangatus Surabaya 2026." />
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --ink: #18231f;
+      --muted: #5c6b64;
+      --line: #dce5df;
+      --dark: #153e31;
+      --green: #176b4d;
+      --pale: #eef6f1;
+      --gold: #f7d154;
+      --gold-bg: #fff9e6;
+      --gold-ink: #7a5200;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+    [hidden] { display: none !important; }
+
+    /* ADMIN PANEL */
+    .admin-card {
+      background: #fff;
+      border: 2px solid var(--green);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(23, 107, 77, 0.12);
+    }
+    .admin-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: var(--dark);
+    }
+    .adm-status {
+      background: var(--pale);
+      color: var(--dark);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    .adm-status.err { background: #fff0ed; color: #8b2b1d; }
+    .adm-sec {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      margin-top: 14px;
+    }
+    .adm-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .adm-sec-head b { font-size: 0.92rem; color: var(--dark); }
+    .adm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .adm-wide { grid-column: 1 / -1; }
+    .adm-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .adm-field input, .adm-field textarea, .adm-field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd7cf;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.86rem;
+    }
+    .adm-field textarea { min-height: 60px; resize: vertical; }
+    .adm-item {
+      background: #f8faf9;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .adm-btn {
+      background: var(--green);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .adm-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .adm-btn.sec { background: #e6efea; color: var(--dark); padding: 6px 10px; font-size: 0.78rem; }
+    .adm-btn.del { background: #fdecec; color: #9d2424; padding: 4px 8px; font-size: 0.75rem; }
+    .adm-check { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; margin-top: 4px; }
+    .adm-check input { width: auto; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(155deg, #153e31 0%, #1d5743 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px 18px 22px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(21, 62, 49, 0.18);
+      margin-bottom: 16px;
+    }
+    .hero-banner {
+      width: 100%;
+      max-height: 170px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: block;
+      background: rgba(255,255,255,0.08);
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(247, 209, 84, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(247, 209, 84, 0.45);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero h1 { margin: 0 0 4px; font-size: 1.45rem; line-height: 1.25; }
+    .hero-sub { font-size: 0.92rem; opacity: 0.9; margin-bottom: 16px; }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .cd-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 8px 4px;
+    }
+    .cd-num { font-size: 1.35rem; font-weight: 800; color: var(--gold); line-height: 1.1; }
+    .cd-lbl { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+
+    /* CARDS */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pale);
+      color: var(--green);
+    }
+    .badge.gold {
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      border: 1px solid #f0d075;
+    }
+
+    /* QUICK LINKS */
+    .link-stack { display: grid; gap: 10px; }
+    .btn-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      background: var(--pale);
+      border: 1.5px solid #cfe0d6;
+      color: var(--ink);
+      padding: 12px 14px;
+      border-radius: 12px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .btn-link:hover { background: #e3f1e9; border-color: var(--green); transform: translateY(-1px); }
+    .btn-link.primary { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn-link.primary:hover { background: #135940; }
+    .btn-link.primary .link-desc { color: rgba(255, 255, 255, 0.88); }
+    .link-ico {
+      font-size: 1.35rem;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .btn-link:not(.primary) .link-ico { background: #fff; border: 1px solid var(--line); }
+    .link-text { flex: 1; min-width: 0; }
+    .link-title { font-weight: 700; font-size: 0.96rem; line-height: 1.25; }
+    .link-desc { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .link-arrow { font-size: 1.1rem; opacity: 0.7; font-weight: 700; }
+
+    /* BULLETINS */
+    .bulletin-list { display: grid; gap: 10px; }
+    .bulletin-item {
+      border-left: 4px solid var(--green);
+      background: #f9fbfa;
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+    }
+    .bulletin-item.highlight { border-left-color: #d99b00; background: var(--gold-bg); }
+    .bulletin-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .bulletin-title { font-weight: 700; font-size: 0.92rem; }
+    .bulletin-date { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .bulletin-body { font-size: 0.86rem; color: #32403a; margin: 0; white-space: pre-line; }
+
+    /* TIMELINE */
+    .timeline { display: grid; gap: 12px; }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .tl-item:last-child { padding-bottom: 0; border-bottom: 0; }
+    .tl-time { background: var(--pale); color: var(--dark); border-radius: 10px; padding: 7px 8px; text-align: center; align-self: start; }
+    .tl-time b { display: block; font-size: 0.82rem; line-height: 1.2; }
+    .tl-time span { display: block; font-size: 0.74rem; color: var(--green); font-weight: 700; margin-top: 2px; }
+    .tl-content h3 { margin: 0 0 3px; font-size: 0.93rem; color: var(--ink); }
+    .tl-content p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+    .tl-link { display: inline-block; margin-top: 5px; font-size: 0.8rem; font-weight: 700; color: var(--green); text-decoration: none; }
+    .tl-link:hover { text-decoration: underline; }
+
+    /* START TABLE */
+    .start-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .start-table th, .start-table td { padding: 9px 8px; border-bottom: 1px solid #edf2ef; text-align: left; }
+    .start-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); background: #f8faf9; }
+    .start-table tr:last-child td { border-bottom: 0; }
+    .pill-time { display: inline-block; background: var(--dark); color: var(--gold); font-weight: 700; font-size: 0.8rem; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+
+    /* LOCATION & CONTACT */
+    .loc-box { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .map-btn { display: inline-block; background: var(--dark); color: #fff; text-decoration: none; font-size: 0.84rem; font-weight: 700; padding: 9px 14px; border-radius: 10px; }
+    .wa-grid { display: grid; gap: 8px; }
+    .wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: #eefaf2;
+      border: 1px solid #bce8cb;
+      color: #124b28;
+      padding: 10px 13px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+    }
+    .wa-btn:hover { background: #dff5e7; }
+    .wa-btn b { display: block; font-size: 0.9rem; }
+    .wa-btn span { font-size: 0.78rem; color: #3d6b4e; }
+    .wa-pill { background: #25d366; color: #fff; font-weight: 700; font-size: 0.76rem; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+
+    footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 18px; }
+    @media (max-width: 480px) { .adm-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PANEL ADMIN (?mode=admin) -->
+  <section class="admin-card" id="adminPanel" hidden>
+    <h2>⚙️ Panel Admin — Edit Buletin Info</h2>
+    <div id="adminStatus" class="adm-status">Ubah informasi di bawah lalu klik <b>Simpan Buletin</b>. Perubahan langsung tampil tanpa perlu edit GitHub.</div>
+
+    <div class="adm-grid">
+      <div class="adm-field adm-wide"><label>PIN Admin *</label><input id="admPin" type="password" placeholder="Masukkan PIN Admin (sama dengan Pendaftaran)"></div>
+      <div class="adm-field"><label>Judul Event</label><input id="admTitle"></div>
+      <div class="adm-field"><label>Subjudul / Tanggal &amp; Lokasi</label><input id="admSubtitle"></div>
+      <div class="adm-field"><label>Target Countdown (ISO WIB)</label><input id="admStartISO" placeholder="2026-12-26T05:00:00+07:00"></div>
+      <div class="adm-field"><label>Label Update</label><input id="admLastUpdated" placeholder="Update 8 Des 2026"></div>
+    </div>
+
+    <div class="adm-sec">
+      <div class="adm-sec-head">
+        <b>🔗 Tautan Resmi</b>
+        <button type="button" class="adm-btn sec" id="btnAddLink">+ Tambah Link</button>
+      </div>
+      <div id="admLinksList"></div>
+    </div>
+
+    <div class="adm-sec">
+      <div class="adm-sec-head">
+        <b>📢 Pengumuman &amp; Buletin</b>
+        <button type="button" class="adm-btn sec" id="btnAddBulletin">+ Tambah Pengumuman</button>
+      </div>
+      <div id="admBulletinsList"></div>
+    </div>
+
+    <div class="adm-sec">
+      <div class="adm-sec-head">
+        <b>📅 Jadwal Kegiatan &amp; Technical Meeting</b>
+        <button type="button" class="adm-btn sec" id="btnAddTimeline">+ Tambah Jadwal</button>
+      </div>
+      <div id="admTimelineList"></div>
+    </div>
+
+    <div class="adm-sec">
+      <div class="adm-sec-head">
+        <b>🏁 Waktu Start &amp; COT</b>
+        <button type="button" class="adm-btn sec" id="btnAddStart">+ Tambah Kategori</button>
+      </div>
+      <div id="admStartList"></div>
+    </div>
+
+    <div class="adm-sec">
+      <div class="adm-sec-head"><b>📍 Lokasi Start &amp; Finish</b></div>
+      <div class="adm-grid">
+        <div class="adm-field"><label>Nama Lokasi</label><input id="admLocName"></div>
+        <div class="adm-field"><label>Alamat Singkat</label><input id="admLocAddr"></div>
+        <div class="adm-field adm-wide"><label>Link Google Maps</label><input id="admLocUrl" type="url"></div>
+      </div>
+    </div>
+
+    <div class="adm-sec">
+      <div class="adm-sec-head">
+        <b>💬 Kontak WhatsApp Panitia</b>
+        <button type="button" class="adm-btn sec" id="btnAddContact">+ Tambah Kontak</button>
+      </div>
+      <div id="admContactsList"></div>
+    </div>
+
+    <div style="margin-top:16px; display:flex; gap:8px;">
+      <button type="button" class="adm-btn" id="btnSaveBuletin" style="flex:1;">Simpan Buletin</button>
+    </div>
+  </section>
+
+  <!-- HERO + COUNTDOWN -->
+  <header class="hero">
+    <img id="heroImg" class="hero-banner" src="header-banner.png" alt="Mangewumangatus 2026 Surabaya" onerror="this.style.display='none'" />
+    <div class="hero-tag">Buletin Informasi Resmi</div>
+    <h1 id="evTitle">Mangewumangatus 2026 — Surabaya</h1>
+    <div class="hero-sub" id="evSubtitle">26 Desember 2026 • Rodalink HR Muhammad</div>
+
+    <div class="countdown" id="countdownWrap">
+      <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Hari</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Jam</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Menit</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Detik</div></div>
+    </div>
+  </header>
+
+  <!-- LINK PENTING -->
+  <section class="card">
+    <h2 class="card-title"><span>🔗 Tautan Resmi</span><span class="badge">Akses Cepat</span></h2>
+    <div class="link-stack" id="linksContainer"></div>
+  </section>
+
+  <!-- BULETIN / PENGUMUMAN -->
+  <section class="card">
+    <h2 class="card-title"><span>📢 Pengumuman &amp; Buletin</span><span class="badge gold" id="lastUpdatedBadge">Update Terbaru</span></h2>
+    <div class="bulletin-list" id="bulletinContainer"></div>
+  </section>
+
+  <!-- JADWAL TECHNICAL MEETING & RPC -->
+  <section class="card">
+    <h2 class="card-title"><span>📅 Jadwal Kegiatan &amp; Technical Meeting</span></h2>
+    <div class="timeline" id="timelineContainer"></div>
+  </section>
+
+  <!-- WAKTU START & COT -->
+  <section class="card">
+    <h2 class="card-title"><span>🏁 Waktu Start &amp; Cut-Off Time (COT)</span></h2>
+    <table class="start-table">
+      <thead><tr><th>Kategori</th><th>Start</th><th>COT / Ket.</th></tr></thead>
+      <tbody id="startTableBody"></tbody>
+    </table>
+  </section>
+
+  <!-- LOKASI -->
+  <section class="card">
+    <h2 class="card-title"><span>📍 Lokasi Start &amp; Finish</span></h2>
+    <div class="loc-box">
+      <div>
+        <b id="locName" style="font-size:0.95rem;">Rodalink HR Muhammad</b>
+        <div id="locAddr" style="font-size:0.83rem; color:var(--muted);">Jl. HR. Muhammad, Surabaya, Jawa Timur</div>
+      </div>
+      <a id="locMapUrl" class="map-btn" href="https://maps.google.com/?q=Rodalink+HR+Muhammad+Surabaya" target="_blank" rel="noopener">Buka Google Maps</a>
+    </div>
+  </section>
+
+  <!-- KONTAK PANITIA -->
+  <section class="card">
+    <h2 class="card-title"><span>💬 Butuh Bantuan Panitia?</span></h2>
+    <div class="wa-grid" id="waContainer"></div>
+  </section>
+
+  <footer>
+    &copy; 2026 Panitia Mangewumangatus Surabaya • Self-Supported Cycling Event
+  </footer>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxL7k91zRTkf0KRCZ-pRjDhGMTrCtk7yGmy3klbTMeMjY0CgfzhyS0cJgMq0PxVnt4Ycg/exec";
+
+const DEFAULT_BULETIN_DATA = {
+  eventTitle: 'Mangewumangatus 2026 — Surabaya',
+  eventSubtitle: '26 Desember 2026 • Rodalink HR Muhammad',
+  eventStartISO: '2026-12-26T05:00:00+07:00',
+  lastUpdated: 'Update 8 Des 2026',
+  links: [
+    {
+      icon: '📝',
+      title: 'Pendaftaran Event (Summit 500Km)',
+      desc: 'Sub-kategori 500 EG & 5000 EG • Gratis (Rp0) • Buka 7–24 Des 2026',
+      url: 'https://pendaftaran5500-source.github.io/Event-Mangewumangatus-Surabaya-2026/',
+      primary: true
+    },
+    {
+      icon: '🧢',
+      title: 'Merchandise Summit 5500 (Wajib E-Bib)',
+      desc: 'Cap + Finisher Patch (100k) / Paket + Kaos-Jersey (350k) • s.d. 7 Jan 2027',
+      url: 'https://pendaftaran5500-source.github.io/Event-Mangewumangatus-Surabaya-2026/merchandise/?mode=summit',
+      primary: false
+    },
+    {
+      icon: '👕',
+      title: 'Pemesanan Official Jersey',
+      desc: 'MONOWAVE Long Sleeve Jersey • Batas akhir 7 Januari 2027',
+      url: 'https://pendaftaran5500-source.github.io/Event-Mangewumangatus-Surabaya-2026/merchandise/',
+      primary: false
+    }
+  ],
+  bulletins: [
+    {
+      title: 'Pendaftaran Summit 500Km Dibuka (Gratis)',
+      date: '7–24 Des 2026',
+      highlight: true,
+      body: 'Tersedia dua sub-kategori: 500Km 500 EG (E-Bib 50xxxx) dan 500Km 5000 EG (E-Bib 55xxxx). Setelah mendaftar, langsung simpan Kartu E-Bib Anda untuk verifikasi.'
+    },
+    {
+      title: 'Batas Akhir Order Merchandise & Jersey',
+      date: 's.d. 7 Jan 2027',
+      highlight: false,
+      body: 'Pemesanan Official Jersey dan Merchandise Summit dibuka paling akhir 7 Januari 2027. Pengiriman dari Surabaya menggunakan ekspedisi J&T Express.'
+    }
+  ],
+  timeline: [
+    {
+      date: 'TBA / Des 2026',
+      time: '19.00 WIB',
+      title: 'Technical Meeting (Online / Zoom)',
+      desc: 'Pembahasan rute GPX, titik checkpoint, aturan keselamatan, dan tanya jawab bersama Race Director.',
+      linkLabel: '',
+      linkUrl: ''
+    },
+    {
+      date: '25 Des 2026',
+      time: '10.00–18.00',
+      title: 'Pengambilan Race Pack (RPC)',
+      desc: 'Bertempat di Rodalink HR Muhammad, Surabaya. Bawa email verifikasi / ID Pendaftaran dan identitas diri.',
+      linkLabel: '',
+      linkUrl: ''
+    },
+    {
+      date: '26 Des 2026',
+      time: '04.30 WIB',
+      title: 'Registrasi Ulang & Loading Area Start',
+      desc: 'Peserta hadir minimal 30 menit sebelum waktu flag-off kategori masing-masing.',
+      linkLabel: '',
+      linkUrl: ''
+    }
+  ],
+  startSchedule: [
+    { category: '500Km (Solo, Pair, KOL)', start: '05.00 WIB', cot: 'COT 40 Jam (TBA)' },
+    { category: 'Summit 500Km (500 EG / 5000 EG)', start: '05.00 WIB', cot: 'Sesuai regulasi Summit' },
+    { category: '50Km', start: '06.00 WIB', cot: 'COT 4 Jam (TBA)' },
+    { category: '5Km Parent & Kids Ride', start: '06.30 WIB', cot: 'Fun Ride' }
+  ],
+  location: {
+    name: 'Rodalink HR Muhammad',
+    address: 'Jl. HR. Muhammad, Surabaya, Jawa Timur',
+    mapsUrl: 'https://maps.google.com/?q=Rodalink+HR+Muhammad+Surabaya'
+  },
+  contacts: [
+    {
+      title: 'Admin Pendaftaran & E-Bib',
+      desc: 'Kendala form, verifikasi pembayaran, & E-Bib',
+      phone: '6281111111111',
+      text: 'Halo Admin Pendaftaran Mangewumangatus 2026, saya ingin bertanya terkait pendaftaran.'
+    },
+    {
+      title: 'Tim Teknis Event & Rute',
+      desc: 'Rute GPX, Technical Meeting, GPS & regulasi',
+      phone: '6282222222222',
+      text: 'Halo Tim Teknis Mangewumangatus 2026, saya ingin bertanya terkait teknis event.'
+    },
+    {
+      title: 'Admin Merchandise & Jersey',
+      desc: 'Ukuran jersey, paket Summit & pengiriman J&T',
+      phone: '6283333333333',
+      text: 'Halo Admin Merchandise Mangewumangatus 2026, saya ingin bertanya terkait pesanan merchandise.'
+    }
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const IS_ADMIN = (new URLSearchParams(window.location.search).get('mode') || '').trim().toLowerCase() === 'admin';
+
+let CURRENT_DATA = JSON.parse(JSON.stringify(DEFAULT_BULETIN_DATA));
+
+function renderBuletin(d) {
+  CURRENT_DATA = d;
+  $('evTitle').textContent = d.eventTitle || '';
+  $('evSubtitle').textContent = d.eventSubtitle || '';
+  $('lastUpdatedBadge').textContent = d.lastUpdated || 'Update Terbaru';
+
+  const linksEl = $('linksContainer');
+  linksEl.innerHTML = '';
+  (d.links || []).forEach(item => {
+    const a = document.createElement('a');
+    a.className = 'btn-link' + (item.primary ? ' primary' : '');
+    a.href = item.url || '#';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.innerHTML = `
+      <div class="link-ico">${esc(item.icon || '🔗')}</div>
+      <div class="link-text">
+        <div class="link-title">${esc(item.title)}</div>
+        <div class="link-desc">${esc(item.desc)}</div>
+      </div>
+      <div class="link-arrow">›</div>
+    `;
+    linksEl.appendChild(a);
+  });
+
+  const bulEl = $('bulletinContainer');
+  bulEl.innerHTML = '';
+  (d.bulletins || []).forEach(b => {
+    const div = document.createElement('div');
+    div.className = 'bulletin-item' + (b.highlight ? ' highlight' : '');
+    div.innerHTML = `
+      <div class="bulletin-head">
+        <span class="bulletin-title">${esc(b.title)}</span>
+        <span class="bulletin-date">${esc(b.date)}</span>
+      </div>
+      <p class="bulletin-body">${esc(b.body)}</p>
+    `;
+    bulEl.appendChild(div);
+  });
+
+  const tlEl = $('timelineContainer');
+  tlEl.innerHTML = '';
+  (d.timeline || []).forEach(t => {
+    const div = document.createElement('div');
+    div.className = 'tl-item';
+    div.innerHTML = `
+      <div class="tl-time"><b>${esc(t.date)}</b><span>${esc(t.time)}</span></div>
+      <div class="tl-content">
+        <h3>${esc(t.title)}</h3>
+        <p>${esc(t.desc)}</p>
+        ${t.linkUrl ? `<a class="tl-link" href="${esc(t.linkUrl)}" target="_blank" rel="noopener">${esc(t.linkLabel || 'Lihat Detail ›')}</a>` : ''}
+      </div>
+    `;
+    tlEl.appendChild(div);
+  });
+
+  const stEl = $('startTableBody');
+  stEl.innerHTML = '';
+  (d.startSchedule || []).forEach(s => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><b>${esc(s.category)}</b></td>
+      <td><span class="pill-time">${esc(s.start)}</span></td>
+      <td>${esc(s.cot)}</td>
+    `;
+    stEl.appendChild(tr);
+  });
+
+  const loc = d.location || {};
+  $('locName').textContent = loc.name || '';
+  $('locAddr').textContent = loc.address || '';
+  $('locMapUrl').href = loc.mapsUrl || '#';
+
+  const waEl = $('waContainer');
+  waEl.innerHTML = '';
+  (d.contacts || []).forEach(c => {
+    const cleanPhone = String(c.phone || '').replace(/[^0-9]/g, '');
+    const a = document.createElement('a');
+    a.className = 'wa-btn';
+    a.href = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(c.text || '')}`;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.innerHTML = `
+      <div><b>${esc(c.title)}</b><span>${esc(c.desc)}</span></div>
+      <span class="wa-pill">Chat WA</span>
+    `;
+    waEl.appendChild(a);
+  });
+}
+
+// =====================================================================
+// PANEL ADMIN BUILDER
+// =====================================================================
+function addAdmLinkRow(item = {}) {
+  const div = document.createElement('div');
+  div.className = 'adm-item adm-link-row';
+  div.innerHTML = `
+    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+      <b style="font-size:0.8rem;">Tautan</b>
+      <button type="button" class="adm-btn del">Hapus</button>
+    </div>
+    <div class="adm-grid">
+      <div class="adm-field"><label>Ikon (Emoji)</label><input class="f-icon" value="${esc(item.icon || '🔗')}"></div>
+      <div class="adm-field"><label>Judul Tombol</label><input class="f-title" value="${esc(item.title || '')}"></div>
+      <div class="adm-field adm-wide"><label>Deskripsi Singkat</label><input class="f-desc" value="${esc(item.desc || '')}"></div>
+      <div class="adm-field adm-wide"><label>URL Tujuan</label><input class="f-url" type="url" value="${esc(item.url || '')}"></div>
+      <label class="adm-check adm-wide"><input type="checkbox" class="f-primary" ${item.primary ? 'checked' : ''}> Jadikan Tombol Utama (Hijau)</label>
+    </div>`;
+  div.querySelector('.del').addEventListener('click', () => div.remove());
+  $('admLinksList').appendChild(div);
+}
+
+function addAdmBulletinRow(item = {}) {
+  const div = document.createElement('div');
+  div.className = 'adm-item adm-bul-row';
+  div.innerHTML = `
+    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+      <b style="font-size:0.8rem;">Pengumuman</b>
+      <button type="button" class="adm-btn del">Hapus</button>
+    </div>
+    <div class="adm-grid">
+      <div class="adm-field"><label>Judul</label><input class="f-title" value="${esc(item.title || '')}"></div>
+      <div class="adm-field"><label>Tanggal / Label</label><input class="f-date" value="${esc(item.date || '')}"></div>
+      <div class="adm-field adm-wide"><label>Isi Pengumuman</label><textarea class="f-body">${esc(item.body || '')}</textarea></div>
+      <label class="adm-check adm-wide"><input type="checkbox" class="f-hl" ${item.highlight ? 'checked' : ''}> Sorot Kuning (Highlight)</label>
+    </div>`;
+  div.querySelector('.del').addEventListener('click', () => div.remove());
+  $('admBulletinsList').appendChild(div);
+}
+
+function addAdmTimelineRow(item = {}) {
+  const div = document.createElement('div');
+  div.className = 'adm-item adm-tl-row';
+  div.innerHTML = `
+    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+      <b style="font-size:0.8rem;">Agenda / Jadwal</b>
+      <button type="button" class="adm-btn del">Hapus</button>
+    </div>
+    <div class="adm-grid">
+      <div class="adm-field"><label>Tanggal</label><input class="f-date" value="${esc(item.date || '')}"></div>
+      <div class="adm-field"><label>Jam (WIB)</label><input class="f-time" value="${esc(item.time || '')}"></div>
+      <div class="adm-field adm-wide"><label>Nama Kegiatan</label><input class="f-title" value="${esc(item.title || '')}"></div>
+      <div class="adm-field adm-wide"><label>Keterangan</label><textarea class="f-desc">${esc(item.desc || '')}</textarea></div>
+      <div class="adm-field"><label>Teks Link (Opsional)</label><input class="f-linkLabel" value="${esc(item.linkLabel || '')}" placeholder="Mis: Gabung Zoom"></div>
+      <div class="adm-field"><label>URL Link (Opsional)</label><input class="f-linkUrl" type="url" value="${esc(item.linkUrl || '')}" placeholder="https://..."></div>
+    </div>`;
+  div.querySelector('.del').addEventListener('click', () => div.remove());
+  $('admTimelineList').appendChild(div);
+}
+
+function addAdmStartRow(item = {}) {
+  const div = document.createElement('div');
+  div.className = 'adm-item adm-start-row';
+  div.innerHTML = `
+    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+      <b style="font-size:0.8rem;">Kategori Start</b>
+      <button type="button" class="adm-btn del">Hapus</button>
+    </div>
+    <div class="adm-grid">
+      <div class="adm-field adm-wide"><label>Kategori</label><input class="f-cat" value="${esc(item.category || '')}"></div>
+      <div class="adm-field"><label>Waktu Start</label><input class="f-start" value="${esc(item.start || '')}"></div>
+      <div class="adm-field"><label>COT / Keterangan</label><input class="f-cot" value="${esc(item.cot || '')}"></div>
+    </div>`;
+  div.querySelector('.del').addEventListener('click', () => div.remove());
+  $('admStartList').appendChild(div);
+}
+
+function addAdmContactRow(item = {}) {
+  const div = document.createElement('div');
+  div.className = 'adm-item adm-wa-row';
+  div.innerHTML = `
+    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+      <b style="font-size:0.8rem;">Kontak WA</b>
+      <button type="button" class="adm-btn del">Hapus</button>
+    </div>
+    <div class="adm-grid">
+      <div class="adm-field"><label>Nama PIC / Bagian</label><input class="f-title" value="${esc(item.title || '')}"></div>
+      <div class="adm-field"><label>No. WA (format 628xxx)</label><input class="f-phone" value="${esc(item.phone || '')}"></div>
+      <div class="adm-field adm-wide"><label>Keterangan Singkat</label><input class="f-desc" value="${esc(item.desc || '')}"></div>
+      <div class="adm-field adm-wide"><label>Pesan Otomatis WA</label><input class="f-text" value="${esc(item.text || '')}"></div>
+    </div>`;
+  div.querySelector('.del').addEventListener('click', () => div.remove());
+  $('admContactsList').appendChild(div);
+}
+
+function populateAdminForm(d) {
+  $('admTitle').value = d.eventTitle || '';
+  $('admSubtitle').value = d.eventSubtitle || '';
+  $('admStartISO').value = d.eventStartISO || '2026-12-26T05:00:00+07:00';
+  $('admLastUpdated').value = d.lastUpdated || '';
+
+  $('admLinksList').innerHTML = '';
+  (d.links || []).forEach(addAdmLinkRow);
+
+  $('admBulletinsList').innerHTML = '';
+  (d.bulletins || []).forEach(addAdmBulletinRow);
+
+  $('admTimelineList').innerHTML = '';
+  (d.timeline || []).forEach(addAdmTimelineRow);
+
+  $('admStartList').innerHTML = '';
+  (d.startSchedule || []).forEach(addAdmStartRow);
+
+  $('admLocName').value = d.location?.name || '';
+  $('admLocAddr').value = d.location?.address || '';
+  $('admLocUrl').value = d.location?.mapsUrl || '';
+
+  $('admContactsList').innerHTML = '';
+  (d.contacts || []).forEach(addAdmContactRow);
+}
+
+function collectAdminForm() {
+  return {
+    eventTitle: $('admTitle').value.trim(),
+    eventSubtitle: $('admSubtitle').value.trim(),
+    eventStartISO: $('admStartISO').value.trim() || '2026-12-26T05:00:00+07:00',
+    lastUpdated: $('admLastUpdated').value.trim(),
+    links: [...document.querySelectorAll('.adm-link-row')].map(r => ({
+      icon: r.querySelector('.f-icon').value.trim() || '🔗',
+      title: r.querySelector('.f-title').value.trim(),
+      desc: r.querySelector('.f-desc').value.trim(),
+      url: r.querySelector('.f-url').value.trim(),
+      primary: r.querySelector('.f-primary').checked
+    })).filter(x => x.title),
+    bulletins: [...document.querySelectorAll('.adm-bul-row')].map(r => ({
+      title: r.querySelector('.f-title').value.trim(),
+      date: r.querySelector('.f-date').value.trim(),
+      body: r.querySelector('.f-body').value.trim(),
+      highlight: r.querySelector('.f-hl').checked
+    })).filter(x => x.title || x.body),
+    timeline: [...document.querySelectorAll('.adm-tl-row')].map(r => ({
+      date: r.querySelector('.f-date').value.trim(),
+      time: r.querySelector('.f-time').value.trim(),
+      title: r.querySelector('.f-title').value.trim(),
+      desc: r.querySelector('.f-desc').value.trim(),
+      linkLabel: r.querySelector('.f-linkLabel').value.trim(),
+      linkUrl: r.querySelector('.f-linkUrl').value.trim()
+    })).filter(x => x.title),
+    startSchedule: [...document.querySelectorAll('.adm-start-row')].map(r => ({
+      category: r.querySelector('.f-cat').value.trim(),
+      start: r.querySelector('.f-start').value.trim(),
+      cot: r.querySelector('.f-cot').value.trim()
+    })).filter(x => x.category),
+    location: {
+      name: $('admLocName').value.trim(),
+      address: $('admLocAddr').value.trim(),
+      mapsUrl: $('admLocUrl').value.trim()
+    },
+    contacts: [...document.querySelectorAll('.adm-wa-row')].map(r => ({
+      title: r.querySelector('.f-title').value.trim(),
+      phone: r.querySelector('.f-phone').value.trim(),
+      desc: r.querySelector('.f-desc').value.trim(),
+      text: r.querySelector('.f-text').value.trim()
+    })).filter(x => x.title && x.phone)
+  };
+}
+
+$('btnAddLink').addEventListener('click', () => addAdmLinkRow());
+$('btnAddBulletin').addEventListener('click', () => addAdmBulletinRow());
+$('btnAddTimeline').addEventListener('click', () => addAdmTimelineRow());
+$('btnAddStart').addEventListener('click', () => addAdmStartRow());
+$('btnAddContact').addEventListener('click', () => addAdmContactRow());
+
+$('btnSaveBuletin').addEventListener('click', async () => {
+  const pin = $('admPin').value.trim();
+  const stEl = $('adminStatus');
+  if (!pin) {
+    stEl.className = 'adm-status err';
+    stEl.textContent = 'Masukkan PIN Admin terlebih dahulu.';
+    return;
+  }
+
+  const btn = $('btnSaveBuletin');
+  btn.disabled = true;
+  btn.textContent = 'Menyimpan...';
+  stEl.className = 'adm-status';
+  stEl.textContent = 'Menyimpan perubahan ke server...';
+
+  try {
+    const buletinPayload = collectAdminForm();
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'saveBuletin', pin, buletin: buletinPayload })
+    });
+    const out = await res.json();
+    if (out.status === 'success') {
+      stEl.className = 'adm-status';
+      stEl.textContent = out.message || 'Buletin berhasil disimpan!';
+      renderBuletin(out.buletin || buletinPayload);
+    } else {
+      stEl.className = 'adm-status err';
+      stEl.textContent = out.message || 'Gagal menyimpan buletin.';
+    }
+  } catch (err) {
+    stEl.className = 'adm-status err';
+    stEl.textContent = 'Gagal terhubung ke server: ' + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Simpan Buletin';
+  }
+});
+
+// Countdown Timer
+function updateCountdown() {
+  const target = new Date(CURRENT_DATA.eventStartISO || '2026-12-26T05:00:00+07:00').getTime();
+  const diff = Math.max(0, target - Date.now());
+  $('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+  $('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+  $('cdMins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+  $('cdSecs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+}
+
+async function initBuletin() {
+  // Render default dulu supaya cepat tampil
+  renderBuletin(DEFAULT_BULETIN_DATA);
+  if (IS_ADMIN) {
+    $('adminPanel').hidden = false;
+    populateAdminForm(DEFAULT_BULETIN_DATA);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Ambil data terbaru dari server Apps Script
+  try {
+    const res = await fetch(`${SCRIPT_URL}?action=getBuletin`);
+    const json = await res.json();
+    if (json && json.status === 'success' && json.buletin) {
+      const merged = { ...DEFAULT_BULETIN_DATA, ...json.buletin };
+      renderBuletin(merged);
+      if (IS_ADMIN) populateAdminForm(merged);
+      updateCountdown();
+    }
+  } catch (err) {
+    console.warn('Menggunakan data default buletin:', err);
+  }
+}
+
+initBuletin();
+</script>
+</body>
+</html>
