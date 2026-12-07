@@ -223,7 +223,7 @@
 </div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbzIhSxV9_iFM0gb4brSI2kykmsArbm9-5PFnVzsmrggBTSa8tB7puZuQFYYj4qEPCI0UQ/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxzs5WeK4dbjAb8ANaO_RUD0gsx_2Z8NgDVrsGk4A6KdEdd56KRJ6ceHcSEMl2D9o20dg/exec';
 
 const $ = id => document.getElementById(id);
 const fmtRp = n => 'Rp' + (Number(n) || 0).toLocaleString('id-ID');
@@ -269,14 +269,12 @@ function applyModeLayout() {
     $('sumSummitFullRow').hidden = true;
   }
 
-  // Verifikasi E-Bib wajib aktif: form pesanan terkunci sampai E-Bib terverifikasi
-  if (EBIB_REQUIRED_NOW || IS_SUMMIT_MODE) {
+  // Verifikasi E-Bib HANYA wajib untuk Merchandise Summit (mode=summit)
+  if (IS_SUMMIT_MODE) {
     $('ebibCard').hidden = false;
     $('ebibInput').required = true;
-    $('ebibNotice').innerHTML = IS_SUMMIT_MODE
-      ? 'Untuk memesan <b>Merchandise Summit 5500</b>, Anda <b>wajib</b> memasukkan Nomor E-Bib resmi dari pendaftaran Summit (format <b>50xxxx</b> / <b>55xxxx</b>) lalu klik <b>Verifikasi</b> terlebih dahulu.'
-      : 'Setiap peserta yang ingin memesan <b>Jersey Official</b> <b>wajib</b> memasukkan Nomor E-Bib / ID Pendaftaran resmi dari panitia lalu klik <b>Verifikasi</b> terlebih dahulu.';
-    $('ebibLabel').textContent = 'Nomor E-Bib dari Panitia (Wajib) *';
+    $('ebibNotice').innerHTML = 'Untuk memesan <b>Merchandise Summit 5500</b>, Anda <b>wajib</b> memasukkan Nomor E-Bib resmi dari pendaftaran Summit (format <b>50xxxx</b> / <b>55xxxx</b>) lalu klik <b>Verifikasi</b> terlebih dahulu.';
+    $('ebibLabel').textContent = 'Nomor E-Bib Summit dari Panitia (Wajib) *';
     $('orderSections').hidden = true;
     if (PRESET_EBIB) {
       $('ebibInput').value = PRESET_EBIB;
@@ -510,7 +508,7 @@ $('whatsapp').addEventListener('input', function () {
 $('ebibInput').addEventListener('input', () => {
   VERIFIED_EBIB = '';
   $('ebibStatus').innerHTML = '';
-  if (EBIB_REQUIRED_NOW || IS_SUMMIT_MODE) {
+  if (IS_SUMMIT_MODE) {
     $('orderSections').hidden = true;
   }
 });
@@ -585,9 +583,8 @@ async function init() {
       $('priceBanner').innerHTML = `
         <b>Official Jersey Mangewumangatus 2026:</b> ${fmtRp(UNIT_PRICE)} / pcs <i>(extra size 2XL–5XL berlaku)</i>
         <div style="margin-top:6px; font-size:13px; line-height:1.5; font-weight:normal;">
-          • Pemesanan Merchandise Jersey dan Summit <b>paling akhir sampai dengan 7 Januari 2027</b>.<br>
-          • Harga belum termasuk ongkos kirim (atau Rp0 jika ambil saat event).<br>
-          • Wajib memasukkan dan memverifikasi <b>Nomor E-Bib resmi dari panitia</b> sebelum melakukan pemesanan.
+          • Pemesanan Official Jersey <b>paling akhir sampai dengan 7 Januari 2027</b>.<br>
+          • Harga belum termasuk ongkos kirim (atau Rp0 jika ambil saat event).
         </div>
       `;
     }
@@ -599,7 +596,7 @@ async function init() {
       addItemRow(1);
     }
     toggleDeliveryMethod();
-    if (PRESET_EBIB) {
+    if (IS_SUMMIT_MODE && PRESET_EBIB) {
       verifyEbibNow();
     }
   } catch (err) {
@@ -705,7 +702,7 @@ $('orderForm').addEventListener('submit', async (ev) => {
   if (allItems.length === 0) return alert('Pilih minimal 1 item pesanan terlebih dahulu.');
 
   const ebibVal = $('ebibInput').value.trim().toUpperCase();
-  if (EBIB_REQUIRED_NOW || IS_SUMMIT_MODE) {
+  if (IS_SUMMIT_MODE) {
     if (!ebibVal) {
       $('ebibInput').focus();
       return alert('Nomor E-Bib dari panitia wajib diisi dan diverifikasi terlebih dahulu.');
@@ -768,7 +765,7 @@ $('orderForm').addEventListener('submit', async (ev) => {
     $('orderForm').reset();
     VERIFIED_EBIB = '';
     $('ebibStatus').innerHTML = '';
-    if (EBIB_REQUIRED_NOW || IS_SUMMIT_MODE) {
+    if (IS_SUMMIT_MODE) {
       $('orderSections').hidden = true;
     }
     SELECTED_DEST = null;
