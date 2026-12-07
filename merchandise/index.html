@@ -62,8 +62,11 @@
       <button type="button" class="sec" id="btnAddItem">+ Tambah Ukuran Jersey</button>
 
       <div class="summit-box">
-        <div style="font-weight:700; font-size:1.02rem; margin-bottom:10px; color:var(--accent);">
+        <div style="font-weight:700; font-size:1.02rem; margin-bottom:4px; color:var(--accent);">
           Merchandise Summit 5500 2026 (Belum Termasuk Ongkir)
+        </div>
+        <div class="muted" style="margin-bottom:10px; font-size:.88rem;">
+          <b>Keterangan:</b> Order merchandise Summit jadi <b>7 Januari 2027</b> (hanya melayani pengiriman via ekspedisi J&amp;T Express).
         </div>
 
         <div class="summit-row">
@@ -97,9 +100,12 @@
         <div class="wide">
           <label>Metode Pengambilan *</label>
           <select id="deliveryMethod" required>
-            <option value="pickup">Ambil saat Event (Rp0 — Tanpa Ongkir)</option>
+            <option id="optPickup" value="pickup">Ambil saat Event (Rp0 — Tanpa Ongkir)</option>
             <option value="shipping">Kirim via Ekspedisi (Dari Surabaya)</option>
           </select>
+          <div id="summitShipNote" class="muted" style="margin-top:6px; font-size:.85rem;" hidden>
+            Pesanan Merchandise Summit 5500 (jadi 7 Januari 2027) hanya tersedia melalui pengiriman ekspedisi J&amp;T Express.
+          </div>
         </div>
         <div id="shippingAddressWrap" class="wide grid" hidden>
           <div class="wide">
@@ -181,7 +187,7 @@
 </div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbw04foPaxMsJWKfdUv6u1SnQZaR1EQYwKi-gIx3IOuhHuAcGF31qz34GDW2vc1YdHwtKQ/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzY6Ullfoi18yZKQZNBBg32y_WiROpQXv976cic0i2ZXAVZecvUCM5lsGzQmY-xpwh8hg/exec';
 
 const $ = id => document.getElementById(id);
 const fmtRp = n => 'Rp' + (Number(n) || 0).toLocaleString('id-ID');
@@ -261,6 +267,7 @@ function addSummitFullRow(initialQty = 0) {
   `;
   row.querySelector('.sf-qty').addEventListener('input', () => {
     resetShippingSelection();
+    syncSummitDeliveryRule();
     updateSummary();
   });
   row.querySelector('.sf-size').addEventListener('change', updateSummary);
@@ -271,6 +278,7 @@ function addSummitFullRow(initialQty = 0) {
       row.querySelector('.sf-qty').value = 0;
     }
     resetShippingSelection();
+    syncSummitDeliveryRule();
     updateSummary();
   });
   $('summitFullWrap').appendChild(row);
@@ -330,7 +338,29 @@ function resetShippingSelection() {
   $('serviceSelect').innerHTML = '<option value="">-- Klik Cek Ongkos Kirim untuk memperbarui tarif --</option>';
 }
 
+function hasSummitOrder() {
+  return getSummitCapQty() > 0 || getSummitFullItems().length > 0;
+}
+
+function syncSummitDeliveryRule() {
+  const hasSummit = hasSummitOrder();
+  const optPickup = $('optPickup');
+  const sel = $('deliveryMethod');
+  if (optPickup) {
+    optPickup.hidden = hasSummit;
+    optPickup.disabled = hasSummit;
+  }
+  if ($('summitShipNote')) {
+    $('summitShipNote').hidden = !hasSummit;
+  }
+  if (hasSummit && sel.value === 'pickup') {
+    sel.value = 'shipping';
+    toggleDeliveryMethod();
+  }
+}
+
 function toggleDeliveryMethod() {
+  syncSummitDeliveryRule();
   const isPickup = $('deliveryMethod').value === 'pickup';
   $('shippingAddressWrap').hidden = isPickup;
   $('shippingCourierCard').hidden = isPickup;
@@ -350,6 +380,7 @@ function toggleDeliveryMethod() {
 $('deliveryMethod').addEventListener('change', toggleDeliveryMethod);
 $('summitCapQty').addEventListener('input', () => {
   resetShippingSelection();
+  syncSummitDeliveryRule();
   updateSummary();
 });
 
@@ -419,7 +450,8 @@ async function init() {
       <div style="margin-top:6px; font-size:13px; line-height:1.5; font-weight:normal;">
         • Semua harga <b>belum termasuk ongkos kirim</b> (atau Rp0 jika ambil saat event).<br>
         • <b>Batch 1 (s.d. 7 Des 2026):</b> Dibagikan saat event.<br>
-        • <b>Batch 2 (8 – 24 Des 2026):</b> Dibagikan/dikirim mulai 20 Jan 2027.
+        • <b>Batch 2 (8 – 24 Des 2026):</b> Dibagikan/dikirim mulai 20 Jan 2027.<br>
+        • <b>Merchandise Summit 5500 2026:</b> Order merchandise jadi <b>7 Januari 2027</b> (pengiriman via ekspedisi).
       </div>
     `;
     $('orderForm').hidden = false;
@@ -577,6 +609,7 @@ $('orderForm').addEventListener('submit', async (ev) => {
     $('orderForm').reset();
     SELECTED_DEST = null;
     $('selectedDestText').textContent = '';
+    syncSummitDeliveryRule();
     toggleDeliveryMethod();
   } catch (err) {
     $('formStatus').className = 'notice err';
