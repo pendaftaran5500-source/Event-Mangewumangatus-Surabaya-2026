@@ -56,12 +56,13 @@
       </div>
       <label id="ebibLabel">Nomor E-Bib dari Panitia *</label>
       <div style="display:flex; gap:8px;">
-        <input id="ebibInput" placeholder="Contoh: 50001 / 55001" autocomplete="off" />
+        <input id="ebibInput" placeholder="Contoh: 500001 / 550001" autocomplete="off" />
         <button type="button" class="sec" id="btnVerifyEbib">Verifikasi</button>
       </div>
       <div id="ebibStatus"></div>
     </section>
 
+    <div id="orderSections" hidden>
     <section class="card">
       <h2 id="section1Title">1. Pilihan Jersey Official</h2>
 
@@ -217,11 +218,12 @@
       </div>
       <div id="formStatus" class="notice" style="margin-top:12px;" hidden></div>
     </section>
+    </div>
   </form>
 </div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbwvNLkJyM-bZrqt5ZI0P3p9gKH7YC3rDuK1qhQvR1hiQarbddvpFfpRUO7CnN5s-h2iQw/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzIhSxV9_iFM0gb4brSI2kykmsArbm9-5PFnVzsmrggBTSa8tB7puZuQFYYj4qEPCI0UQ/exec';
 
 const $ = id => document.getElementById(id);
 const fmtRp = n => 'Rp' + (Number(n) || 0).toLocaleString('id-ID');
@@ -267,23 +269,22 @@ function applyModeLayout() {
     $('sumSummitFullRow').hidden = true;
   }
 
-  // Tampilkan kotak E-Bib: wajib mulai 26 Des 2026, atau opsional di mode Summit sebelum 26 Des
+  // Verifikasi E-Bib wajib aktif: form pesanan terkunci sampai E-Bib terverifikasi
   if (EBIB_REQUIRED_NOW || IS_SUMMIT_MODE) {
     $('ebibCard').hidden = false;
-    $('ebibInput').required = EBIB_REQUIRED_NOW;
-    if (EBIB_REQUIRED_NOW) {
-      $('ebibNotice').innerHTML = 'setiap peserta yang ingin membeli Jersey atau Merchandise Summit <b>wajib</b> memasukkan Nomor E-Bib resmi dari panitia sebagai verifikasi.';
-      $('ebibLabel').textContent = 'Nomor E-Bib dari Panitia (Wajib) *';
-    } else {
-      $('ebibNotice').innerHTML = 'Jika Anda sudah memiliki Nomor E-Bib dari pendaftaran Summit (format <b>50xxx</b> / <b>55xxx</b>), silakan masukkan di bawah ini. Mulai <b>26 Desember 2026</b>, verifikasi Nomor E-Bib bersifat <b>wajib</b>.';
-      $('ebibLabel').textContent = 'Nomor E-Bib Peserta';
-    }
+    $('ebibInput').required = true;
+    $('ebibNotice').innerHTML = IS_SUMMIT_MODE
+      ? 'Untuk memesan <b>Merchandise Summit 5500</b>, Anda <b>wajib</b> memasukkan Nomor E-Bib resmi dari pendaftaran Summit (format <b>50xxxx</b> / <b>55xxxx</b>) lalu klik <b>Verifikasi</b> terlebih dahulu.'
+      : 'Setiap peserta yang ingin memesan <b>Jersey Official</b> <b>wajib</b> memasukkan Nomor E-Bib / ID Pendaftaran resmi dari panitia lalu klik <b>Verifikasi</b> terlebih dahulu.';
+    $('ebibLabel').textContent = 'Nomor E-Bib dari Panitia (Wajib) *';
+    $('orderSections').hidden = true;
     if (PRESET_EBIB) {
       $('ebibInput').value = PRESET_EBIB;
     }
   } else {
     $('ebibCard').hidden = true;
     $('ebibInput').required = false;
+    $('orderSections').hidden = false;
   }
 }
 
@@ -505,10 +506,13 @@ $('whatsapp').addEventListener('input', function () {
   this.value = val;
 });
 
-// Reset status verifikasi jika user mengubah teks E-Bib
+// Reset status verifikasi & kunci kembali form jika user mengubah teks E-Bib
 $('ebibInput').addEventListener('input', () => {
   VERIFIED_EBIB = '';
   $('ebibStatus').innerHTML = '';
+  if (EBIB_REQUIRED_NOW || IS_SUMMIT_MODE) {
+    $('orderSections').hidden = true;
+  }
 });
 
 async function verifyEbibNow() {
@@ -525,11 +529,13 @@ async function verifyEbibNow() {
     if (json.status === 'success' && json.valid) {
       VERIFIED_EBIB = code;
       const namaInfo = json.name ? ` — a.n. <b>${json.name}</b>` : '';
-      $('ebibStatus').innerHTML = `<div class="ebib-ok">✔ E-Bib terverifikasi (${code}${namaInfo})</div>`;
+      $('ebibStatus').innerHTML = `<div class="ebib-ok">✔ E-Bib terverifikasi (${code}${namaInfo}). Silakan lanjutkan pemesanan di bawah.</div>`;
       if (json.name && !$('name').value.trim()) $('name').value = json.name;
+      $('orderSections').hidden = false;
       return true;
     } else {
       VERIFIED_EBIB = '';
+      $('orderSections').hidden = true;
       $('ebibStatus').innerHTML = `<div class="ebib-err">✖ ${json.message || 'Nomor E-Bib tidak valid atau tidak terdaftar.'}</div>`;
       return false;
     }
@@ -549,7 +555,7 @@ async function init() {
 
     WEIGHT_PER_PCS = json.weightPerPcs || 350;
     if (typeof json.ebibRequired === 'boolean') {
-      EBIB_REQUIRED_NOW = json.ebibRequired;
+      EBIB_REQUIRED_NOW = EBIB_REQUIRED_NOW || json.ebibRequired;
     }
     if (json.bank) {
       BANK_ACC = json.bank.account;
@@ -572,7 +578,7 @@ async function init() {
         <div style="margin-top:6px; font-size:13px; line-height:1.5; font-weight:normal;">
           • Pemesanan Merchandise Jersey dan Summit <b>paling akhir sampai dengan 7 Januari 2027</b>.<br>
           • Harga belum termasuk ongkos kirim (ekspedisi J&amp;T Express).<br>
-          • Mulai <b>26 Desember 2026</b>, wajib memasukkan Nomor E-Bib resmi dari panitia untuk verifikasi.
+          • Wajib memasukkan dan memverifikasi <b>Nomor E-Bib resmi dari panitia</b> sebelum melakukan pemesanan.
         </div>
       `;
     } else {
@@ -581,7 +587,7 @@ async function init() {
         <div style="margin-top:6px; font-size:13px; line-height:1.5; font-weight:normal;">
           • Pemesanan Merchandise Jersey dan Summit <b>paling akhir sampai dengan 7 Januari 2027</b>.<br>
           • Harga belum termasuk ongkos kirim (atau Rp0 jika ambil saat event).<br>
-          • Mulai <b>26 Desember 2026</b>, wajib memasukkan Nomor E-Bib resmi dari panitia untuk verifikasi.
+          • Wajib memasukkan dan memverifikasi <b>Nomor E-Bib resmi dari panitia</b> sebelum melakukan pemesanan.
         </div>
       `;
     }
@@ -593,6 +599,9 @@ async function init() {
       addItemRow(1);
     }
     toggleDeliveryMethod();
+    if (PRESET_EBIB) {
+      verifyEbibNow();
+    }
   } catch (err) {
     $('priceBanner').className = 'notice err';
     $('priceBanner').textContent = 'Gagal terhubung ke server: ' + err.message;
@@ -696,10 +705,10 @@ $('orderForm').addEventListener('submit', async (ev) => {
   if (allItems.length === 0) return alert('Pilih minimal 1 item pesanan terlebih dahulu.');
 
   const ebibVal = $('ebibInput').value.trim().toUpperCase();
-  if (EBIB_REQUIRED_NOW) {
+  if (EBIB_REQUIRED_NOW || IS_SUMMIT_MODE) {
     if (!ebibVal) {
       $('ebibInput').focus();
-      return alert('Mulai 26 Desember 2026, Nomor E-Bib dari panitia wajib diisi untuk verifikasi.');
+      return alert('Nomor E-Bib dari panitia wajib diisi dan diverifikasi terlebih dahulu.');
     }
     if (VERIFIED_EBIB !== ebibVal) {
       const ok = await verifyEbibNow();
@@ -759,6 +768,9 @@ $('orderForm').addEventListener('submit', async (ev) => {
     $('orderForm').reset();
     VERIFIED_EBIB = '';
     $('ebibStatus').innerHTML = '';
+    if (EBIB_REQUIRED_NOW || IS_SUMMIT_MODE) {
+      $('orderSections').hidden = true;
+    }
     SELECTED_DEST = null;
     $('selectedDestText').textContent = '';
     syncSummitDeliveryRule();
