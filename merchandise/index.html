@@ -20,9 +20,9 @@
     .notice { background:#eef7f2; color:#0b4f35; padding:12px 14px; border-radius:10px; font-size:.93rem; }
     .notice.err { background:#fff0ed; color:#8b2b1d; }
     .item-row { display:grid; grid-template-columns:1fr .8fr auto; gap:8px; align-items:end; margin-bottom:10px; }
-    .summit-box { border:1px solid var(--line); border-radius:12px; padding:14px; background:#fafcfb; margin-top:16px; }
+    .summit-box { border:1px solid var(--line); border-radius:12px; padding:14px; background:#fafcfb; margin-top:14px; }
     .summit-row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-    .badge-free { display:inline-block; background:var(--accent); color:#fff; font-size:.76rem; padding:2px 8px; border-radius:99px; font-weight:600; margin-left:6px; vertical-align:middle; }
+    .summit-divider { border:0; border-top:1px dashed var(--line); margin:14px 0; }
     button { background:var(--accent); color:#fff; border:0; padding:11px 16px; border-radius:8px; font-weight:600; cursor:pointer; font-size:.95rem; }
     button.sec { background:#e7eeea; color:var(--text); }
     button.del { background:#fdecec; color:#9d2424; padding:10px 12px; }
@@ -39,7 +39,7 @@
 <div class="wrap">
   <section class="card">
     <h1>Pemesanan Merchandise &amp; Jersey Mangewumangatus 2026</h1>
-    <div class="muted">Pengiriman dari Surabaya menggunakan tarif resmi ekspedisi.</div>
+    <div class="muted">Pengiriman dari Surabaya menggunakan tarif resmi ekspedisi (harga belum termasuk ongkir).</div>
     <div id="priceBanner" class="notice" style="margin-top:12px;">Memuat harga terbaru...</div>
   </section>
 
@@ -57,26 +57,34 @@
         </div>
       </div>
 
-      <label style="margin-bottom:8px;">Official Jersey (Isi 0 jika hanya memesan Merchandise Summit)</label>
+      <label style="margin-bottom:8px;">Official Jersey (Isi 0 jika hanya memesan Merchandise Summit 5500)</label>
       <div id="itemsWrap"></div>
       <button type="button" class="sec" id="btnAddItem">+ Tambah Ukuran Jersey</button>
 
       <div class="summit-box">
+        <div style="font-weight:700; font-size:1.02rem; margin-bottom:10px; color:var(--accent);">
+          Merchandise Summit 5500 2026 (Belum Termasuk Ongkir)
+        </div>
+
         <div class="summit-row">
           <div>
-            <div style="font-weight:700; font-size:1rem;">
-              Merchandise Summit (Cycling Cap + Patch)
-              <span class="badge-free">Free Ongkir Jawa</span>
-            </div>
-            <div class="muted" style="margin-top:4px;">
-              Harga: <b>Rp100.000 / paket</b> • Gratis ongkir ke seluruh Pulau Jawa.
-            </div>
+            <div style="font-weight:700;">Paket A: Cycling Cap + Finisher Patch</div>
+            <div class="muted" style="margin-top:2px;">Harga: <b>Rp100.000 / paket</b></div>
           </div>
           <div style="width:120px;">
-            <label for="summitQty" style="margin-bottom:4px;">Jumlah Paket</label>
-            <input id="summitQty" type="number" min="0" value="0" />
+            <label for="summitCapQty" style="margin-bottom:4px;">Jumlah</label>
+            <input id="summitCapQty" type="number" min="0" value="0" />
           </div>
         </div>
+
+        <hr class="summit-divider" />
+
+        <div style="margin-bottom:8px;">
+          <div style="font-weight:700;">Paket B: Cycling Cap + Finisher Patch + Kaos/Jersey</div>
+          <div class="muted" style="margin-top:2px;">Harga: <b>Rp250.000 / paket</b> (Pilih ukuran Kaos/Jersey, isi 0 jika tidak memesan)</div>
+        </div>
+        <div id="summitFullWrap"></div>
+        <button type="button" class="sec" id="btnAddSummitFull">+ Tambah Ukuran Paket B</button>
       </div>
     </section>
 
@@ -111,12 +119,7 @@
               <option>Papua Selatan</option><option>Papua Tengah</option><option>Papua Pegunungan</option><option>Papua Barat Daya</option>
             </select>
           </div>
-          <div class="wide" id="freeJavaNotice" hidden>
-            <div class="notice">
-              <b>Gratis Ongkir Seluruh Jawa!</b> Pesanan Merchandise Summit Anda ke wilayah Pulau Jawa mendapatkan pengiriman <b>Rp0</b>. Anda tidak perlu memilih kurir.
-            </div>
-          </div>
-          <div class="wide" id="destSearchWrap">
+          <div class="wide">
             <label>Cari Kota / Kabupaten / Kecamatan Tujuan *</label>
             <div style="display:flex; gap:8px;">
               <input id="destSearch" placeholder="Ketik min. 3 huruf, misal: Bandung, Sleman, Denpasar..." />
@@ -136,11 +139,7 @@
         <div>
           <label>Kurir *</label>
           <select id="courier">
-            <option value="jne">JNE</option>
-            <option value="jnt">J&amp;T Express</option>
-            <option value="sicepat">SiCepat</option>
-            <option value="pos">POS Indonesia</option>
-            <option value="anteraja">AnterAja</option>
+            <option value="jnt" selected>J&amp;T Express</option>
           </select>
         </div>
         <div style="display:flex; align-items:end;">
@@ -158,8 +157,9 @@
     <section class="card">
       <h2>4. Ringkasan &amp; Pembayaran</h2>
       <div class="notice" style="margin-bottom:14px;">
-        <div class="summary-row" id="sumJerseyRow"><span>Total Jersey (<span id="sumQty">0</span> pcs)</span><span id="sumSubtotal">Rp0</span></div>
-        <div class="summary-row" id="sumSummitRow" hidden><span>Merchandise Summit Cap + Patch (<span id="sumSummitQty">0</span> paket)</span><span id="sumSummitSubtotal">Rp0</span></div>
+        <div class="summary-row" id="sumJerseyRow"><span>Official Jersey (<span id="sumQty">0</span> pcs)</span><span id="sumSubtotal">Rp0</span></div>
+        <div class="summary-row" id="sumSummitCapRow" hidden><span>Summit 5500: Cap + Patch (<span id="sumSummitCapQty">0</span> paket)</span><span id="sumSummitCapSub">Rp0</span></div>
+        <div class="summary-row" id="sumSummitFullRow" hidden><span>Summit 5500: Cap + Patch + Kaos/Jersey (<span id="sumSummitFullQty">0</span> paket)</span><span id="sumSummitFullSub">Rp0</span></div>
         <div class="summary-row"><span>Estimasi Berat</span><span id="sumWeight">0 gram</span></div>
         <div class="summary-row"><span>Ongkos Kirim</span><span id="sumOngkir">Rp0</span></div>
         <div class="summary-total"><span>Total Transfer</span><span id="sumTotal">Rp0</span></div>
@@ -181,7 +181,7 @@
 </div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbwHGnmXVNfRA87GtUyQZpt-7GvW82h1Q-oJMFadNFVS5dXeoZOIIXpNCteE3UMsWnI7Dg/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzY6Ullfoi18yZKQZNBBg32y_WiROpQXv976cic0i2ZXAVZecvUCM5lsGzQmY-xpwh8hg/exec';
 
 const $ = id => document.getElementById(id);
 const fmtRp = n => 'Rp' + (Number(n) || 0).toLocaleString('id-ID');
@@ -191,9 +191,10 @@ const EXTRA_SIZE = {
   '4XL': 15000,
   '5XL': 20000
 };
-const SUMMIT_MERCH_PRICE = 100000;
-const SUMMIT_WEIGHT_PER_PCS = 150;
-const JAVA_PROVINCES = ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'DI Yogyakarta', 'Jawa Timur'];
+const SUMMIT_CAP_PRICE = 100000;
+const SUMMIT_FULL_PRICE = 250000;
+const SUMMIT_CAP_WEIGHT = 150;
+const SUMMIT_FULL_WEIGHT = 450;
 
 let UNIT_PRICE = 199000;
 let WEIGHT_PER_PCS = 350;
@@ -203,7 +204,7 @@ let SELECTED_SHIPPING = { service: '', cost: 0 };
 
 function addItemRow(initialQty = 1) {
   const row = document.createElement('div');
-  row.className = 'item-row';
+  row.className = 'item-row jersey-row';
   row.innerHTML = `
     <div>
       <label>Ukuran</label>
@@ -224,30 +225,62 @@ function addItemRow(initialQty = 1) {
   `;
   row.querySelector('.it-qty').addEventListener('input', () => {
     resetShippingSelection();
-    syncShippingUI();
     updateSummary();
   });
   row.querySelector('.it-size').addEventListener('change', updateSummary);
   row.querySelector('.del').addEventListener('click', () => {
-    if (document.querySelectorAll('.item-row').length > 1) {
+    if (document.querySelectorAll('.jersey-row').length > 1) {
       row.remove();
-      resetShippingSelection();
-      syncShippingUI();
-      updateSummary();
     } else {
       row.querySelector('.it-qty').value = 0;
-      resetShippingSelection();
-      syncShippingUI();
-      updateSummary();
     }
+    resetShippingSelection();
+    updateSummary();
   });
   $('itemsWrap').appendChild(row);
   updateSummary();
 }
 
+function addSummitFullRow(initialQty = 0) {
+  const row = document.createElement('div');
+  row.className = 'item-row summit-full-row';
+  row.innerHTML = `
+    <div>
+      <label>Ukuran Kaos/Jersey</label>
+      <select class="sf-size">
+        <option>XXS</option><option>XS</option><option>S</option>
+        <option selected>M</option><option>L</option><option>XL</option>
+        <option>2XL</option><option>3XL</option><option>4XL</option><option>5XL</option>
+      </select>
+    </div>
+    <div>
+      <label>Jumlah Paket</label>
+      <input type="number" class="sf-qty" min="0" value="${initialQty}" />
+    </div>
+    <button type="button" class="del" title="Hapus">✕</button>
+  `;
+  row.querySelector('.sf-qty').addEventListener('input', () => {
+    resetShippingSelection();
+    updateSummary();
+  });
+  row.querySelector('.sf-size').addEventListener('change', updateSummary);
+  row.querySelector('.del').addEventListener('click', () => {
+    if (document.querySelectorAll('.summit-full-row').length > 1) {
+      row.remove();
+    } else {
+      row.querySelector('.sf-qty').value = 0;
+    }
+    resetShippingSelection();
+    updateSummary();
+  });
+  $('summitFullWrap').appendChild(row);
+  updateSummary();
+}
+
 function getJerseyItems() {
-  return [...document.querySelectorAll('.item-row')]
+  return [...document.querySelectorAll('.jersey-row')]
     .map(r => ({
+      type: 'jersey',
       gender: '',
       size: r.querySelector('.it-size').value,
       qty: Math.max(0, Number(r.querySelector('.it-qty').value) || 0)
@@ -255,36 +288,41 @@ function getJerseyItems() {
     .filter(it => it.qty > 0);
 }
 
-function getSummitQty() {
-  return Math.max(0, Number($('summitQty').value) || 0);
+function getSummitCapQty() {
+  return Math.max(0, Number($('summitCapQty').value) || 0);
+}
+
+function getSummitFullItems() {
+  return [...document.querySelectorAll('.summit-full-row')]
+    .map(r => ({
+      type: 'summit_full',
+      gender: 'SummitFull',
+      size: r.querySelector('.sf-size').value,
+      qty: Math.max(0, Number(r.querySelector('.sf-qty').value) || 0)
+    }))
+    .filter(it => it.qty > 0);
 }
 
 function getItems() {
   const items = getJerseyItems();
-  const sQty = getSummitQty();
-  if (sQty > 0) {
+  const capQty = getSummitCapQty();
+  if (capQty > 0) {
     items.push({
-      gender: 'Summit',
-      size: 'Cap + Patch',
-      qty: sQty,
-      unitPrice: SUMMIT_MERCH_PRICE
+      type: 'summit_cap',
+      gender: 'SummitCap',
+      size: 'Cap+Patch',
+      qty: capQty
     });
   }
+  getSummitFullItems().forEach(it => items.push(it));
   return items;
 }
 
 function getTotalWeight() {
   const jQty = getJerseyItems().reduce((s, it) => s + it.qty, 0);
-  const sQty = getSummitQty();
-  return (jQty * WEIGHT_PER_PCS) + (sQty * SUMMIT_WEIGHT_PER_PCS);
-}
-
-function isFreeJavaSummitShipping() {
-  if ($('deliveryMethod').value !== 'shipping') return false;
-  const jQty = getJerseyItems().reduce((s, it) => s + it.qty, 0);
-  const sQty = getSummitQty();
-  const prov = $('province').value;
-  return sQty > 0 && jQty === 0 && JAVA_PROVINCES.includes(prov);
+  const capQty = getSummitCapQty();
+  const fullQty = getSummitFullItems().reduce((s, it) => s + it.qty, 0);
+  return (jQty * WEIGHT_PER_PCS) + (capQty * SUMMIT_CAP_WEIGHT) + (fullQty * SUMMIT_FULL_WEIGHT);
 }
 
 function resetShippingSelection() {
@@ -292,68 +330,59 @@ function resetShippingSelection() {
   $('serviceSelect').innerHTML = '<option value="">-- Klik Cek Ongkos Kirim untuk memperbarui tarif --</option>';
 }
 
-function syncShippingUI() {
+function toggleDeliveryMethod() {
   const isPickup = $('deliveryMethod').value === 'pickup';
-  const isFreeJava = isFreeJavaSummitShipping();
-
   $('shippingAddressWrap').hidden = isPickup;
-  $('freeJavaNotice').hidden = !isFreeJava;
-  $('destSearchWrap').hidden = isPickup || isFreeJava;
-  $('shippingCourierCard').hidden = isPickup || isFreeJava;
+  $('shippingCourierCard').hidden = isPickup;
 
   $('province').required = !isPickup;
   $('address').required = !isPickup;
-  $('serviceSelect').required = !isPickup && !isFreeJava;
+  $('serviceSelect').required = !isPickup;
 
   if (isPickup) {
     SELECTED_SHIPPING = { service: 'Ambil saat Event (Rp0)', cost: 0 };
-  } else if (isFreeJava) {
-    SELECTED_SHIPPING = { service: 'Free Ongkir Summit (Pulau Jawa - Rp0)', cost: 0 };
+  } else {
+    resetShippingSelection();
   }
-}
-
-function toggleDeliveryMethod() {
-  resetShippingSelection();
-  syncShippingUI();
   updateSummary();
 }
 
 $('deliveryMethod').addEventListener('change', toggleDeliveryMethod);
-$('province').addEventListener('change', () => {
+$('summitCapQty').addEventListener('input', () => {
   resetShippingSelection();
-  syncShippingUI();
-  updateSummary();
-});
-$('summitQty').addEventListener('input', () => {
-  resetShippingSelection();
-  syncShippingUI();
   updateSummary();
 });
 
 function updateSummary() {
   const jItems = getJerseyItems();
   const jQty = jItems.reduce((s, it) => s + it.qty, 0);
-  const sQty = getSummitQty();
+  const capQty = getSummitCapQty();
+  const fullItems = getSummitFullItems();
+  const fullQty = fullItems.reduce((s, it) => s + it.qty, 0);
   const weight = getTotalWeight();
 
   const jSubtotal = jItems.reduce((s, it) => {
     const extra = EXTRA_SIZE[it.size] || 0;
     return s + (it.qty * (UNIT_PRICE + extra));
   }, 0);
-  const sSubtotal = sQty * SUMMIT_MERCH_PRICE;
-  const ongkir = isFreeJavaSummitShipping() ? 0 : SELECTED_SHIPPING.cost;
-  const total = jSubtotal + sSubtotal + ongkir;
+  const capSubtotal = capQty * SUMMIT_CAP_PRICE;
+  const fullSubtotal = fullQty * SUMMIT_FULL_PRICE;
+  const total = jSubtotal + capSubtotal + fullSubtotal + SELECTED_SHIPPING.cost;
 
   $('sumQty').textContent = jQty;
   $('sumSubtotal').textContent = fmtRp(jSubtotal);
-  $('sumJerseyRow').hidden = jQty === 0 && sQty > 0;
+  $('sumJerseyRow').hidden = jQty === 0 && (capQty > 0 || fullQty > 0);
 
-  $('sumSummitQty').textContent = sQty;
-  $('sumSummitSubtotal').textContent = fmtRp(sSubtotal);
-  $('sumSummitRow').hidden = sQty === 0;
+  $('sumSummitCapQty').textContent = capQty;
+  $('sumSummitCapSub').textContent = fmtRp(capSubtotal);
+  $('sumSummitCapRow').hidden = capQty === 0;
+
+  $('sumSummitFullQty').textContent = fullQty;
+  $('sumSummitFullSub').textContent = fmtRp(fullSubtotal);
+  $('sumSummitFullRow').hidden = fullQty === 0;
 
   $('sumWeight').textContent = weight.toLocaleString('id-ID') + ' gram';
-  $('sumOngkir').textContent = isFreeJavaSummitShipping() ? 'Rp0 (Free Ongkir Jawa)' : fmtRp(ongkir);
+  $('sumOngkir').textContent = fmtRp(SELECTED_SHIPPING.cost);
   $('sumTotal').textContent = fmtRp(total);
 }
 
@@ -384,15 +413,18 @@ async function init() {
 
     UNIT_PRICE = json.pricing.price;
     $('priceBanner').innerHTML = `
-      <b>${json.pricing.label} (Jersey Official):</b> ${fmtRp(UNIT_PRICE)} / pcs<br>
-      <b>Merchandise Summit (Cycling Cap + Patch):</b> ${fmtRp(SUMMIT_MERCH_PRICE)} / paket <i>(Free Ongkir seluruh Jawa)</i>
+      <b>${json.pricing.label} (Official Jersey):</b> ${fmtRp(UNIT_PRICE)} / pcs<br>
+      <b>Summit 5500 2026 — Cap + Finisher Patch:</b> ${fmtRp(SUMMIT_CAP_PRICE)} / paket<br>
+      <b>Summit 5500 2026 — Cap + Finisher Patch + Kaos/Jersey:</b> ${fmtRp(SUMMIT_FULL_PRICE)} / paket<br>
       <div style="margin-top:6px; font-size:13px; line-height:1.5; font-weight:normal;">
-        • <b>Batch 1 (s.d. 7 Des 2026):</b> Jersey dibagikan saat event.<br>
-        • <b>Batch 2 (8 – 24 Des 2026):</b> Jersey dibagikan/dikirim mulai 20 Jan 2027.
+        • Semua harga <b>belum termasuk ongkos kirim</b> (atau Rp0 jika ambil saat event).<br>
+        • <b>Batch 1 (s.d. 7 Des 2026):</b> Dibagikan saat event.<br>
+        • <b>Batch 2 (8 – 24 Des 2026):</b> Dibagikan/dikirim mulai 20 Jan 2027.
       </div>
     `;
     $('orderForm').hidden = false;
-    addItemRow(1);
+    addItemRow(0);
+    addSummitFullRow(0);
     toggleDeliveryMethod();
   } catch (err) {
     $('priceBanner').className = 'notice err';
@@ -401,6 +433,8 @@ async function init() {
 }
 
 $('btnAddItem').addEventListener('click', () => addItemRow(1));
+$('btnAddSummitFull').addEventListener('click', () => addSummitFullRow(1));
+
 $('btnSearchDest').addEventListener('click', async () => {
   const q = $('destSearch').value.trim();
   if (q.length < 3) return alert('Ketik minimal 3 huruf nama kota/kecamatan.');
@@ -448,7 +482,7 @@ $('btnCheckCost').addEventListener('click', async () => {
     const list = json.data || [];
 
     if (!list.length) {
-      $('serviceSelect').innerHTML = '<option value="">Layanan tidak tersedia untuk kurir ini, coba kurir lain.</option>';
+      $('serviceSelect').innerHTML = '<option value="">Layanan J&T Express tidak tersedia untuk tujuan ini, coba pilih kecamatan/kota terdekat.</option>';
       return;
     }
 
@@ -492,7 +526,7 @@ function fileToBase64(file) {
 $('orderForm').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const allItems = getItems();
-  if (allItems.length === 0) return alert('Pilih minimal 1 item (Jersey atau Merchandise Summit).');
+  if (allItems.length === 0) return alert('Pilih minimal 1 item pesanan terlebih dahulu.');
 
   const waClean = $('whatsapp').value.trim().replace(/[^0-9+]/g, '');
   if (!/^\+?[0-9]{9,15}$/.test(waClean)) {
@@ -500,10 +534,8 @@ $('orderForm').addEventListener('submit', async (ev) => {
   }
 
   const isPickup = $('deliveryMethod').value === 'pickup';
-  const isFreeJava = isFreeJavaSummitShipping();
-
-  if (!isPickup && !isFreeJava && !SELECTED_DEST) return alert('Silakan pilih lokasi tujuan terlebih dahulu.');
-  if (!isPickup && !isFreeJava && !SELECTED_SHIPPING.cost) return alert('Silakan cek dan pilih layanan ekspedisi.');
+  if (!isPickup && !SELECTED_DEST) return alert('Silakan pilih lokasi tujuan terlebih dahulu.');
+  if (!isPickup && !SELECTED_SHIPPING.cost) return alert('Silakan cek dan pilih layanan ekspedisi.');
 
   const file = $('transferFile').files[0];
   if (!file) return alert('Unggah bukti transfer terlebih dahulu.');
@@ -521,17 +553,13 @@ $('orderForm').addEventListener('submit', async (ev) => {
       whatsapp: waClean,
       email: $('email').value.trim(),
       items: allItems,
-      summitQty: getSummitQty(),
-      summitPrice: SUMMIT_MERCH_PRICE,
       courierService: SELECTED_SHIPPING.service,
-      shippingCost: isFreeJava ? 0 : SELECTED_SHIPPING.cost,
+      shippingCost: SELECTED_SHIPPING.cost,
       transferFile: { name: file.name, mimeType: file.type, base64 },
       deliveryMethod: $('deliveryMethod').value,
       province: isPickup ? '-' : $('province').value,
-      destinationId: (isPickup || isFreeJava) ? '' : SELECTED_DEST.id,
-      destinationLabel: isPickup
-        ? 'Ambil saat Event'
-        : (isFreeJava ? `Free Ongkir Jawa (${$('province').value})` : SELECTED_DEST.label),
+      destinationId: isPickup ? '' : SELECTED_DEST.id,
+      destinationLabel: isPickup ? 'Ambil saat Event' : SELECTED_DEST.label,
       address: isPickup ? 'Diambil langsung saat event' : $('address').value.trim(),
     };
 
