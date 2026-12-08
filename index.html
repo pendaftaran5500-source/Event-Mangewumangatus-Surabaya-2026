@@ -1352,32 +1352,33 @@ async function buildEbibPngBlobUrl(ebib, name, catLabel, regId) {
   });
 }
 
-function showEbibCard(ebib, name, eventKey, regId) {
- const box = $('ebibResult');
- if (!box || !ebib) return;
- const catLabel = String(eventKey || '').toLowerCase().includes('5000eg')
-  ? 'SUMMIT 500KM — 5000 EG'
-  : 'SUMMIT 500KM — 500 EG';
- const dlUrl = buildEbibDownloadUrl(ebib, name, catLabel, regId);
- const baseMerch = (APP_SETTINGS?.jerseyOrderUrl || '').trim();
- const sep = baseMerch.includes('?') ? '&' : '?';
- const merchUrl = baseMerch ? (baseMerch + sep + 'mode=summit&ebib=' + encodeURIComponent(ebib)) : '#';
+async function showEbibCard(ebib, name, eventKey, regId) {
+  const box = $('ebibResult');
+  if (!box || !ebib) return;
+  const catLabel = String(eventKey || '').toLowerCase().includes('5000eg')
+    ? 'SUMMIT 500KM — 5000 EG'
+    : 'SUMMIT 500KM — 500 EG';
+  const dlUrl = await buildEbibPngBlobUrl(ebib, name, catLabel, regId);
+  const baseMerch = (APP_SETTINGS?.jerseyOrderUrl || '').trim();
+  const sep = baseMerch.includes('?') ? '&' : '?';
+  const merchUrl = baseMerch ? (baseMerch + sep + 'mode=summit&ebib=' + encodeURIComponent(ebib)) : '#';
+  const safeFile = `EBIB_${ebib}_${String(name || '').replace(/[^a-zA-Z0-9]/g, '_')}.png`;
 
- box.innerHTML = `
-  <div class="ebib-card">
-   <div class="ebib-logos">
-    <img src="${EBIB_LOGO_LEFT}" alt="Logo Inspire Create Connect">
-    <img src="${EBIB_LOGO_RIGHT}" alt="Logo 5000 500 Summit 2026">
-   </div>
-   <div class="ebib-sub">E-BIB RESMI • ${catLabel}</div>
-   <div class="ebib-num">${ebib}</div>
-   <div class="ebib-name">${name}</div>
-   <div class="ebib-meta">ID Pendaftaran: <b>${regId || '-'}</b><br>Simpan nomor E-Bib ini untuk verifikasi &amp; pemesanan Merchandise Summit.</div>
-   <div class="ebib-actions">
-    <a class="ebib-btn" href="${dlUrl}" download="EBIB_${ebib}_${name.replace(/[^a-zA-Z0-9]/g,'_')}.html">Unduh / Cetak E-Bib</a>
-    ${baseMerch ? `<a class="ebib-btn alt" href="${merchUrl}" target="_blank" rel="noopener">Pesan Merchandise Summit</a>` : ''}
-   </div>
-  </div>`;
+  box.innerHTML = `
+    <div class="ebib-card">
+      <div class="ebib-logos">
+        <img src="${EBIB_LOGO_LEFT}" alt="Logo Inspire Create Connect">
+        <img src="${EBIB_LOGO_RIGHT}" alt="Logo 5000 500 Summit 2026">
+      </div>
+      <div class="ebib-sub">E-BIB RESMI · ${catLabel}</div>
+      <div class="ebib-num">${ebib}</div>
+      <div class="ebib-name">${name}</div>
+      <div class="ebib-meta">ID Pendaftaran: <b>${regId || '-'}</b><br>Simpan nomor E-Bib ini untuk verifikasi &amp; pemesanan Merchandise.</div>
+      <div class="ebib-actions">
+        <a class="ebib-btn" href="${dlUrl}" download="${safeFile}">Unduh E-Bib (PNG)</a>
+        ${baseMerch ? `<a class="ebib-btn alt" href="${merchUrl}" target="_blank" rel="noopener">Pesan Merchandise Summit</a>` : ''}
+      </div>
+    </div>`;
  box.hidden = false;
  box.scrollIntoView({ behavior: 'smooth' });
 }
