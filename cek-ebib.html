@@ -198,8 +198,13 @@
         img.src = qrDataUrl;
       });
 
-      return canvas.toDataURL("image/png");
-    }
+            return await new Promise((resolve) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(URL.createObjectURL(blob));
+          else resolve(canvas.toDataURL("image/png"));
+        }, "image/png");
+      });
+     }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
