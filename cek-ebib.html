@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cek & Unduh Ulang E-Bib — Mangewumangatus 2026</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+  <style>
+    :root {
+      --primary: #0b6b46;
+      --primary-dark: #084f34;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1d2420;
+      --muted: #5f6c64;
+      --border: #dce5df;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px 14px 48px; }
+    .container { max-width: 520px; margin: 0 auto; }
+    .box {
+      background: var(--card); border-radius: 16px; padding: 22px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.06); border: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.35rem; color: var(--primary); }
+    p.sub { margin: 0 0 18px; font-size: 0.92rem; color: var(--muted); line-height: 1.45; }
+    .search-row { display: flex; gap: 8px; }
+    input[type="text"] {
+      flex: 1; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--border);
+      font-size: 0.95rem; outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--primary); }
+    button.btn-primary {
+      background: var(--primary); color: #fff; border: none; border-radius: 10px;
+      padding: 12px 18px; font-weight: 600; font-size: 0.95rem; cursor: pointer; white-space: nowrap;
+    }
+    button.btn-primary:hover { background: var(--primary-dark); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .alert {
+      margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; display: none;
+    }
+    .alert.error { background: #fdecec; color: #9c1c1c; border: 1px solid #f6c4c4; }
+    .alert.info { background: #eef6f1; color: #0b6b46; border: 1px solid #cde5d6; }
+    #results { margin-top: 20px; display: flex; flex-direction: column; gap: 18px; }
+    .ebib-card-wrap {
+      background: var(--card); border-radius: 16px; padding: 16px;
+      border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .ebib-preview { width: 100%; height: auto; border-radius: 12px; display: block; border: 1px solid #e6ece8; }
+    .actions { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-download {
+      flex: 1; background: var(--primary); color: #fff; border: none; border-radius: 10px;
+      padding: 11px 14px; font-weight: 600; font-size: 0.92rem; cursor: pointer;
+    }
+    .btn-copy {
+      background: #eef6f1; color: var(--primary); border: 1px solid #c5dfd0; border-radius: 10px;
+      padding: 11px 14px; font-weight: 600; font-size: 0.92rem; cursor: pointer;
+    }
+    .no-ebib-note {
+      text-align: left; font-size: 0.9rem; line-height: 1.5; color: var(--text);
+    }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 600; background: #e6f4ec; color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="box">
+      <h1>Cek & Unduh Ulang E-Bib</h1>
+      <p class="sub">Masukkan <b>Nomor WhatsApp</b>, <b>Email</b>, atau <b>ID Pendaftaran</b> yang digunakan saat mendaftar Mangewumangatus 2026.</p>
+
+      <form id="searchForm" class="search-row">
+        <input id="qInput" type="text" placeholder="Contoh: 08123456789 / email@anda.com" required />
+        <button id="btnSearch" type="submit" class="btn-primary">Cari</button>
+      </form>
+
+      <div id="alertBox" class="alert"></div>
+    </div>
+
+    <div id="results"></div>
+  </div>
+
+  <script>
+    // GANTI dengan URL Web App Apps Script Pendaftaran Anda:
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzaUkmlr7svzRWq2msljHx2wyCa5ymnkgJ8GOB4CXEyO8kjNAvj8D5lFGpmigPCt1ObYw/exec";
+
+    const form = document.getElementById("searchForm");
+    const qInput = document.getElementById("qInput");
+    const btnSearch = document.getElementById("btnSearch");
+    const alertBox = document.getElementById("alertBox");
+    const resultsEl = document.getElementById("results");
+
+    function showAlert(msg, type = "error") {
+      alertBox.textContent = msg;
+      alertBox.className = "alert " + type;
+      alertBox.style.display = "block";
+    }
+    function hideAlert() { alertBox.style.display = "none"; }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    async function renderEbibCanvas(item) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 540;
+      const ctx = canvas.getContext("2d");
+
+      // Background kartu
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Header hijau
+      ctx.fillStyle = "#0b6b46";
+      ctx.fillRect(0, 0, canvas.width, 118);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 30px system-ui, sans-serif";
+      ctx.fillText("MANGEWUMANGATUS SURABAYA 2026", 40, 56);
+      ctx.fillStyle = "#cce8dc";
+      ctx.font = "600 18px system-ui, sans-serif";
+      ctx.fillText("OFFICIAL PARTICIPANT E-BIB", 40, 90);
+
+      // Badge kategori
+      const catText = (item.category || "EVENT").toUpperCase();
+      ctx.font = "bold 20px system-ui, sans-serif";
+      const catW = ctx.measureText(catText).width + 36;
+      drawRoundRect(ctx, 40, 148, catW, 42, 21);
+      ctx.fillStyle = "#e6f4ec";
+      ctx.fill();
+      ctx.fillStyle = "#0b6b46";
+      ctx.fillText(catText, 58, 176);
+
+      // Nomor E-Bib besar
+      ctx.fillStyle = "#5f6c64";
+      ctx.font = "600 18px system-ui, sans-serif";
+      ctx.fillText("NOMOR E-BIB", 40, 232);
+
+      ctx.fillStyle = "#1d2420";
+      ctx.font = "900 84px system-ui, sans-serif";
+      ctx.fillText(item.ebib, 38, 318);
+
+      // Nama peserta (auto-fit jika panjang)
+      ctx.fillStyle = "#5f6c64";
+      ctx.font = "600 16px system-ui, sans-serif";
+      ctx.fillText("NAMA PESERTA", 40, 368);
+
+      let nameSize = 32;
+      const maxNameW = 540;
+      ctx.font = `bold ${nameSize}px system-ui, sans-serif`;
+      while (ctx.measureText(item.name.toUpperCase()).width > maxNameW && nameSize > 18) {
+        nameSize -= 2;
+        ctx.font = `bold ${nameSize}px system-ui, sans-serif`;
+      }
+      ctx.fillStyle = "#1d2420";
+      ctx.fillText(item.name.toUpperCase(), 40, 406);
+
+      // ID Pendaftaran & Status
+      ctx.fillStyle = "#5f6c64";
+      ctx.font = "600 17px system-ui, sans-serif";
+      ctx.fillText(`ID: ${item.regId}   •   Status: ${item.status}`, 40, 468);
+
+      // Garis footer
+      ctx.fillStyle = "#0b6b46";
+      ctx.fillRect(0, 524, canvas.width, 16);
+
+      // Generate QR Code
+      const qrPayload = `EBIB:${item.ebib}|ID:${item.regId}|NAMA:${item.name}|KAT:${item.category}`;
+      const qrDataUrl = await QRCode.toDataURL(qrPayload, { width: 220, margin: 1 });
+      await new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          drawRoundRect(ctx, 632, 172, 228, 228, 14);
+          ctx.strokeStyle = "#dce5df";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.drawImage(img, 636, 176, 220, 220);
+          ctx.fillStyle = "#5f6c64";
+          ctx.font = "600 15px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("SCAN VERIFIKASI", 746, 426);
+          resolve();
+        };
+        img.src = qrDataUrl;
+      });
+
+      return canvas.toDataURL("image/png");
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = qInput.value.trim();
+      if (!q) return;
+
+      hideAlert();
+      resultsEl.innerHTML = "";
+      btnSearch.disabled = true;
+      btnSearch.textContent = "Mencari...";
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=cekEbib&q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+
+        if (data.status !== "success" || !data.results || data.results.length === 0) {
+          showAlert(data.message || "Data tidak ditemukan.", "error");
+          return;
+        }
+
+        for (const item of data.results) {
+          const wrap = document.createElement("div");
+          wrap.className = "ebib-card-wrap";
+
+          if (item.ebib) {
+            const imgUrl = await renderEbibCanvas(item);
+            wrap.innerHTML = `
+              <img class="ebib-preview" src="${imgUrl}" alt="E-Bib ${item.ebib}" />
+              <div class="actions">
+                <button class="btn-download" type="button">Unduh Kartu E-Bib (PNG)</button>
+                <button class="btn-copy" type="button">Salin No. E-Bib</button>
+              </div>
+            `;
+            wrap.querySelector(".btn-download").addEventListener("click", () => {
+              const a = document.createElement("a");
+              a.href = imgUrl;
+              a.download = `EBIB_${item.ebib}_${item.name.replace(/\s+/g, "_")}.png`;
+              a.click();
+            });
+            wrap.querySelector(".btn-copy").addEventListener("click", (ev) => {
+              navigator.clipboard.writeText(item.ebib);
+              ev.target.textContent = "Tersalin ✓";
+              setTimeout(() => (ev.target.textContent = "Salin No. E-Bib"), 1800);
+            });
+          } else {
+            wrap.innerHTML = `
+              <div class="no-ebib-note">
+                <span class="badge">${item.status}</span>
+                <p style="margin:8px 0 4px;"><b>${item.name}</b> (${item.regId})</p>
+                <p style="margin:0; color:#5f6c64;">Kategori: ${item.category}<br/>Nomor E-Bib virtual belum diterbitkan atau tidak berlaku untuk kategori ini.</p>
+              </div>
+            `;
+          }
+          resultsEl.appendChild(wrap);
+        }
+      } catch (err) {
+        showAlert("Gagal terhubung ke server. Coba beberapa saat lagi.", "error");
+      } finally {
+        btnSearch.disabled = false;
+        btnSearch.textContent = "Cari";
+      }
+    });
+  </script>
+</body>
+</html>
