@@ -230,14 +230,25 @@
           wrap.className = "ebib-card-wrap";
 
           if (item.ebib) {
-            const imgUrl = await renderEbibCanvas(item);
-            wrap.innerHTML = `
-              <img class="ebib-preview" src="${imgUrl}" alt="E-Bib ${item.ebib}" />
-              <div class="actions">
-                <button class="btn-download" type="button">Unduh Kartu E-Bib (PNG)</button>
-                <button class="btn-copy" type="button">Salin No. E-Bib</button>
-              </div>
-            `;
+          const imgUrl = await renderEbibCanvas(item);
+          const catLower = String(item.category || "").toLowerCase();
+          const isSummit = catLower.includes("summit");
+          const is5000 = catLower.includes("5000eg");
+          const waGroupUrl = is5000
+            ? "https://chat.whatsapp.com/EtGxYYSU4dUKaf7PYGG2ZD?s=sh&p=a&iam=2"
+            : "https://chat.whatsapp.com/KSHNNjLhBNRDLJbLTWL6kZ?s=sh&p=a&iam=2";
+          const waGroupLabel = is5000
+            ? "Gabung Grup WA Summit 5000 EG"
+            : "Gabung Grup WA Summit 500 EG";
+
+          wrap.innerHTML = `
+            <img class="ebib-preview" src="${imgUrl}" alt="E-Bib ${item.ebib}" />
+            <div class="actions">
+              <button class="btn-download" type="button">Unduh Kartu E-Bib (PNG)</button>
+              <button class="btn-copy" type="button">Salin No. E-Bib</button>
+              ${isSummit ? `<a href="${waGroupUrl}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:8px;background:#25D366;color:#fff;font-weight:700;text-decoration:none;">${waGroupLabel}</a>` : ""}
+            </div>
+          `;
             wrap.querySelector(".btn-download").addEventListener("click", () => {
               const a = document.createElement("a");
               a.href = imgUrl;
