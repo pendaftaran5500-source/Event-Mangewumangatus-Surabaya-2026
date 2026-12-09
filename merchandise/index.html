@@ -756,7 +756,22 @@ $('orderForm').addEventListener('submit', async (ev) => {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     });
-    const json = await res.json();
+    let json = await res.json();
+    // Jika server mendeteksi pesanan sebelumnya, tampilkan konfirmasi resmi
+    if (json.status === 'confirm_duplicate') {
+      const yakinLanjut = confirm(json.message);
+      if (!yakinLanjut) {
+        return; // Pembeli klik Batal: hentikan pengiriman, isian form tetap utuh
+      }
+      // Pembeli klik OK: kirim ulang dengan penanda sudah dikonfirmasi
+      payload.confirmDuplicate = true;
+      const res2 = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      json = await res2.json();
+    }
     if (json.status !== 'success') throw new Error(json.message || 'Gagal mengirim pesanan.');
 
     $('formStatus').className = 'notice';
