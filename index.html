@@ -94,7 +94,122 @@
     font-size: 13px;
   }
 }
- 
+  
+  /* Modal Konfirmasi Pendaftaran */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 35, 28, 0.72);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10000;
+}
+.confirm-overlay[hidden] {
+  display: none;
+}
+.confirm-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 520px;
+  max-height: 88vh;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  border-top: 5px solid #153e31;
+}
+.confirm-header {
+  background: #153e31;
+  color: #ffffff;
+  padding: 16px 20px;
+}
+.confirm-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.confirm-header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  opacity: 0.9;
+}
+.confirm-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  font-size: 14px;
+  color: #1f2933;
+}
+.confirm-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #e2e8f0;
+}
+.confirm-row:last-child {
+  border-bottom: none;
+}
+.confirm-label {
+  color: #64748b;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.confirm-val {
+  text-align: right;
+  font-weight: 600;
+  color: #0f172a;
+  word-break: break-word;
+}
+.confirm-total {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #f2f7f3;
+  border: 1.5px solid #153e31;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.confirm-total .confirm-label {
+  color: #153e31;
+  font-weight: 700;
+}
+.confirm-total .confirm-val {
+  color: #153e31;
+  font-size: 18px;
+  font-weight: 800;
+}
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  padding: 14px 20px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+.confirm-btn {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+.confirm-btn.back {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+.confirm-btn.proceed {
+  background: #153e31;
+  color: #ffffff;
+}
+.confirm-btn.proceed:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+} 
  </style>
 </head>
 <body>
@@ -1530,6 +1645,81 @@ $('f').addEventListener('submit', async ev => {
   checkMinorAndLock();
  }
 });
+ //floating windows untuk check pendaftaran
+ function openConfirmModal(payload, totalText) {
+  return new Promise((resolve) => {
+    const modal = document.getElementById('confirmModal');
+    const body = document.getElementById('confirmBody');
+    const btnBack = document.getElementById('btnConfirmBack');
+    const btnSend = document.getElementById('btnConfirmSend');
+
+    const esc = (s) => String(s || '-')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    const row = (label, val) => `
+      <div class="confirm-row">
+        <span class="confirm-label">${label}</span>
+        <span class="confirm-val">${esc(val)}</span>
+      </div>`;
+
+    const p = payload.participant || {};
+    const q = payload.pair || {};
+    const c = payload.child || {};
+    const em = payload.emergency || {};
+    const j = payload.jersey || {};
+    const ev = String(payload.event || '').toLowerCase();
+
+    let html = '';
+    html += row('Kategori Event', payload.eventLabel || payload.event);
+    html += row('Nama Peserta', p.name);
+    html += row('WhatsApp', p.whatsapp);
+    html += row('Tanggal Lahir', p.dob);
+    html += row('Email', payload.email);
+    html += row('Kota / Provinsi', [p.city, p.province].filter(Boolean).join(', ') || p.country);
+
+    if (ev === '500km pairing') {
+      html += row('Nama Pasangan', q.name);
+      html += row('WA Pasangan', q.whatsapp);
+    }
+    if (ev === '5km parenting bike') {
+      html += row('Nama Anak', c.name);
+      html += row('Tgl Lahir Anak', c.dob);
+    }
+
+    html += row('Kontak Darurat', `${em.name || '-'} (${em.whatsapp || '-'})`);
+
+    if (j.primary || j.s_primary) {
+      const jerseyLabel = payload.optionalJersey ? 'Jersey Opsional' : 'Jersey Utama';
+      html += row(jerseyLabel, `${j.primary || ''} - ${j.s_primary || ''}`);
+    }
+    if (ev === '500km pairing' && (j.pair || j.s_pair)) {
+      html += row('Jersey Pasangan', `${j.pair || ''} - ${j.s_pair || ''}`);
+    }
+
+    if (payload.transferFile && payload.transferFile.name) {
+      html += row('Bukti Transfer', payload.transferFile.name);
+    }
+
+    html += `
+      <div class="confirm-total">
+        <span class="confirm-label">Total Transfer</span>
+        <span class="confirm-val">${esc(totalText || 'Gratis (Rp0)')}</span>
+      </div>`;
+
+    body.innerHTML = html;
+    modal.hidden = false;
+
+    const close = (result) => {
+      modal.hidden = true;
+      btnBack.onclick = null;
+      btnSend.onclick = null;
+      resolve(result);
+    };
+
+    btnBack.onclick = () => close(false);
+    btnSend.onclick = () => close(true);
+  });
+}
 </script>
  <a class="wa-float"
    href="https://wa.me/6282179997747?text=Halo%20Panitia%20Mangewumangatus%202026%2C%20saya%20butuh%20bantuan%20terkait%20pendaftaran."
@@ -1541,5 +1731,19 @@ $('f').addEventListener('submit', async ev => {
   </svg>
   <span>Chat Panitia</span>
 </a>
+ 
+ <div id="confirmModal" class="confirm-overlay" hidden>
+  <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-header">
+      <h3 id="confirmTitle">Periksa Kembali Data Pendaftaran</h3>
+      <p>Pastikan semua data sudah benar sebelum dikirim ke panitia.</p>
+    </div>
+    <div id="confirmBody" class="confirm-body"></div>
+    <div class="confirm-actions">
+      <button type="button" id="btnConfirmBack" class="confirm-btn back">Kembali &amp; Perbaiki</button>
+      <button type="button" id="btnConfirmSend" class="confirm-btn proceed">Lanjutkan &amp; Kirim</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
