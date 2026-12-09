@@ -1470,9 +1470,20 @@ async function buildEbibPngBlobUrl(ebib, name, catLabel, regId) {
 async function showEbibCard(ebib, name, eventKey, regId) {
   const box = $('ebibResult');
   if (!box || !ebib) return;
-  const catLabel = String(eventKey || '').toLowerCase().includes('5000eg')
+
+  const is5000 = String(eventKey || '').toLowerCase().includes('5000eg');
+  const catLabel = is5000
     ? 'SUMMIT 500KM — 5000 EG'
     : 'SUMMIT 500KM — 500 EG';
+
+  // Link Grup WA otomatis sesuai kategori Summit
+  const waGroupUrl = is5000
+    ? 'https://chat.whatsapp.com/EtGxYYSU4dUKaf7PYGG2ZD?s=sh&p=a&iam=2'
+    : 'https://chat.whatsapp.com/KSHNNjLhBNRDLJbLTWL6kZ?s=sh&p=a&iam=2';
+  const waGroupLabel = is5000
+    ? 'Gabung Grup WA Summit 5000 EG'
+    : 'Gabung Grup WA Summit 500 EG';
+
   const dlUrl = await buildEbibPngBlobUrl(ebib, name, catLabel, regId);
   const baseMerch = (APP_SETTINGS?.jerseyOrderUrl || '').trim();
   const sep = baseMerch.includes('?') ? '&' : '?';
@@ -1491,11 +1502,12 @@ async function showEbibCard(ebib, name, eventKey, regId) {
       <div class="ebib-meta">ID Pendaftaran: <b>${regId || '-'}</b><br>Simpan nomor E-Bib ini untuk verifikasi &amp; pemesanan Merchandise.</div>
       <div class="ebib-actions">
         <a class="ebib-btn" href="${dlUrl}" download="${safeFile}">Unduh E-Bib (PNG)</a>
+        <a class="ebib-btn" href="${waGroupUrl}" target="_blank" rel="noopener" style="background:#25D366;color:#fff;">${waGroupLabel}</a>
         ${baseMerch ? `<a class="ebib-btn alt" href="${merchUrl}" target="_blank" rel="noopener">Pesan Merchandise Summit</a>` : ''}
       </div>
     </div>`;
- box.hidden = false;
- box.scrollIntoView({ behavior: 'smooth' });
+  box.hidden = false;
+  box.scrollIntoView({ behavior: 'smooth' });
 }
 
 $('f').addEventListener('submit', async ev => {
