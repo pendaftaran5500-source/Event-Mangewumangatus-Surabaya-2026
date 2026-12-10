@@ -214,6 +214,12 @@
 </head>
 <body>
 
+<div id="inAppWarning" style="display:none; background:#fff3cd; color:#664d03; border:1px solid #f0c36d; padding:12px 14px; border-radius:10px; margin:12px auto 16px; max-width:760px; font-size:14px; line-height:1.5;">
+  <b>⚠️ Perhatian Pengguna Instagram / TikTok / Facebook:</b><br>
+  Anda membuka halaman ini melalui browser dalam aplikasi yang sering memutus pengiriman formulir.<br>
+  Silakan ketuk ikon <b>titik tiga (•••)</b> di pojok kanan atas lalu pilih <b>"Buka di Browser" (Safari / Chrome)</b> agar pengiriman berjalan lancar.
+</div>
+
 <header class="hero">
  <div class="hero-inner">
   <img src="header-banner.png" alt="Banner Mangewumangatus 2026">
@@ -1764,5 +1770,14 @@ $('f').addEventListener('submit', async ev => {
     </div>
   </div>
 </div>
+ <script>
+  (function () {
+    const ua = navigator.userAgent || navigator.vendor || '';
+    if (/Instagram|FBAN|FBAV|BytedanceWebview|TikTok/i.test(ua)) {
+      const box = document.getElementById('inAppWarning');
+      if (box) box.style.display = 'block';
+    }
+  })();
+</script>
 </body>
 </html>
