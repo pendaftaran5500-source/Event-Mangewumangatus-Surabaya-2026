@@ -212,6 +212,13 @@
 
       <label>Unggah Bukti Transfer (JPG/PNG/PDF, maks. 5 MB) *</label>
       <input id="transferFile" type="file" accept=".jpg,.jpeg,.png,.pdf" required />
+      <div id="dupWarningBox" class="notice warn" style="margin-top:14px;" hidden>
+        <div id="dupWarningText" style="margin-bottom:8px;"></div>
+        <label style="display:flex; align-items:flex-start; gap:8px; margin:0; cursor:pointer; font-weight:600;">
+          <input type="checkbox" id="chkConfirmDup" style="width:auto; margin-top:3px;" />
+          <span>Saya mengerti sudah ada pesanan sebelumnya, dan saya memang ingin membuat pesanan tambahan baru.</span>
+        </label>
+      </div>
 
       <div style="margin-top:16px;">
         <button type="submit" id="btnSubmit" style="width:100%;">Kirim Pesanan</button>
