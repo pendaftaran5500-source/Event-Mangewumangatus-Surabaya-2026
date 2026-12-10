@@ -696,8 +696,23 @@ function fileToBase64(file) {
   });
 }
 
+let IS_SUBMITTING = false;
+let SUBMIT_TOKEN = crypto.randomUUID ? crypto.randomUUID() : ('tok-' + Date.now() + '-' + Math.random().toString(36).slice(2));
+
+// Reset kotak warning duplikat jika user mengubah identitas pemesan
+['name', 'whatsapp', 'email', 'ebibInput'].forEach(id => {
+  $(id).addEventListener('input', () => {
+    $('dupWarningBox').hidden = true;
+    $('chkConfirmDup').checked = false;
+  });
+});
+
 $('orderForm').addEventListener('submit', async (ev) => {
   ev.preventDefault();
+
+  // 1. Blokir klik ganda sinkron di browser
+  if (IS_SUBMITTING) return;
+
   const allItems = getItems();
   if (allItems.length === 0) return alert('Pilih minimal 1 item pesanan terlebih dahulu.');
 
@@ -718,6 +733,16 @@ $('orderForm').addEventListener('submit', async (ev) => {
     return alert('Nomor WhatsApp tidak valid. Masukkan hanya angka (9–15 digit).');
   }
 
+  // 2. Cek apakah baru saja mengirim pesanan identik dalam 2 menit terakhir di perangkat ini
+  const recentKey = `mm2026_last_order_${waClean}_${IS_SUMMIT_MODE ? 'summit' : 'umum'}`;
+  const lastSentAt = Number(localStorage.getItem(recentKey) || 0);
+  if (Date.now() - lastSentAt < 2 * 60 * 1000 && !$('chkConfirmDup').checked) {
+    $('dupWarningText').innerHTML = '<b>⚠️ Pesanan Baru Saja Terkirim:</b> Perangkat ini baru saja mengirimkan pesanan dengan nomor WhatsApp yang sama kurang dari 2 menit lalu. Jika Anda tidak bermaksud memesan dua kali, silakan cek email/konfirmasi Anda.';
+    $('dupWarningBox').hidden = false;
+    $('dupWarningBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
   syncSummitDeliveryRule();
   const isPickup = $('deliveryMethod').value === 'pickup';
   if (!isPickup && !SELECTED_DEST) return alert('Silakan pilih lokasi tujuan terlebih dahulu.');
@@ -728,13 +753,16 @@ $('orderForm').addEventListener('submit', async (ev) => {
   if (file.size > 5 * 1024 * 1024) return alert('Ukuran file maksimal 5 MB.');
 
   const btn = $('btnSubmit');
+  IS_SUBMITTING = true;
   btn.disabled = true;
-  btn.textContent = 'Mengirim pesanan...';
+  btn.textContent = 'Memeriksa & mengirim pesanan...';
   $('formStatus').hidden = true;
 
   try {
     const base64 = await fileToBase64(file);
     const payload = {
+      submitToken: SUBMIT_TOKEN,
+      confirmDuplicate: $('chkConfirmDup').checked,
       mode: IS_SUMMIT_MODE ? 'summit' : 'umum',
       ebib: ebibVal,
       name: $('name').value.trim(),
@@ -756,24 +784,26 @@ $('orderForm').addEventListener('submit', async (ev) => {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     });
-    let json = await res.json();
-    // Jika server mendeteksi pesanan sebelumnya, tampilkan konfirmasi resmi
+    const json = await res.json();
+
+    // 3. Jika backend mendeteksi riwayat pesanan sebelumnya, tampilkan kotak warning di layar (bukan popup confirm)
     if (json.status === 'confirm_duplicate') {
-      const yakinLanjut = confirm(json.message);
-      if (!yakinLanjut) {
-        return; // Pembeli klik Batal: hentikan pengiriman, isian form tetap utuh
-      }
-      // Pembeli klik OK: kirim ulang dengan penanda sudah dikonfirmasi
-      payload.confirmDuplicate = true;
-      const res2 = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      json = await res2.json();
+      $('dupWarningText').innerHTML = `<b>⚠️ Peringatan Pesanan Ganda:</b><br>${json.message}`;
+      $('dupWarningBox').hidden = false;
+      $('chkConfirmDup').checked = false;
+      $('dupWarningBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      btn.textContent = 'Kirim Pesanan Tambahan';
+      return;
     }
+
     if (json.status !== 'success') throw new Error(json.message || 'Gagal mengirim pesanan.');
 
+    // Simpan penanda sukses di localStorage & buat token baru untuk transaksi berikutnya
+    localStorage.setItem(recentKey, String(Date.now()));
+    SUBMIT_TOKEN = crypto.randomUUID ? crypto.randomUUID() : ('tok-' + Date.now() + '-' + Math.random().toString(36).slice(2));
+
+    $('dupWarningBox').hidden = true;
+    $('chkConfirmDup').checked = false;
     $('formStatus').className = 'notice';
     $('formStatus').textContent = json.message;
     $('formStatus').hidden = false;
@@ -787,13 +817,15 @@ $('orderForm').addEventListener('submit', async (ev) => {
     $('selectedDestText').textContent = '';
     syncSummitDeliveryRule();
     toggleDeliveryMethod();
+    btn.textContent = 'Kirim Pesanan';
   } catch (err) {
     $('formStatus').className = 'notice err';
     $('formStatus').textContent = 'Gagal: ' + err.message;
     $('formStatus').hidden = false;
-  } finally {
-    btn.disabled = false;
     btn.textContent = 'Kirim Pesanan';
+  } finally {
+    IS_SUBMITTING = false;
+    btn.disabled = false;
   }
 });
 
