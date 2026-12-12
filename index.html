@@ -274,12 +274,36 @@
    <div class="field"><label>Tanggal Buka (KOL)</label><input id="admKolStart" type="date"></div>
    <div class="field"><label>Tanggal Tutup (KOL)</label><input id="admKolEnd" type="date"></div>
 
-    <label class="check"><input id="admActSummit" type="checkbox"> Aktifkan Kategori Summit (7–24 Des 2026)</label>
+   <label class="check"><input id="admActSummit" type="checkbox"> Aktifkan Kategori Summit (7–24 Des 2026)</label>
    </div>
-  </div>
-  <p style="margin-top:14px;">
+   </div>
+   <p style="margin-top:14px;">
    <button type="button" id="btnSaveAdmin">Simpan Pengaturan</button>
-  </p>
+   </p>
+
+  <!-- WIDGET PINDAH KATEGORI PESERTA -->
+  <div style="margin-top:18px; padding:14px; border:1px solid #cbd5e1; border-radius:10px; background:#f8fafc;">
+    <h4 style="margin:0 0 10px 0; font-size:15px;">Pindah Kategori &amp; Terbitkan E-Bib Baru</h4>
+    
+    <label style="display:block; font-size:13px; margin-bottom:4px;">ID Pendaftaran Peserta (Contoh: REG-0045)</label>
+    <input type="text" id="switchRegId" placeholder="Masukkan ID Pendaftaran..." style="width:100%; padding:8px; margin-bottom:10px; border:1px solid #94a3b8; border-radius:6px;">
+
+    <label style="display:block; font-size:13px; margin-bottom:4px;">Kategori Tujuan</label>
+    <select id="switchNewEvent" style="width:100%; padding:8px; margin-bottom:12px; border:1px solid #94a3b8; border-radius:6px;">
+      <option value="summit 500km 500eg">Summit 500Km — 500 EG (E-Bib 50xxxx)</option>
+      <option value="summit 500km 5000eg">Summit 500Km — 5000 EG (E-Bib 55xxxx)</option>
+      <option value="50km">50Km (Reguler)</option>
+      <option value="500km solo">500Km Solo (Reguler)</option>
+      <option value="500km pairing">500Km Pair (Reguler)</option>
+      <option value="5km parenting bike">5Km Parent &amp; Kids Ride (Reguler)</option>
+    </select>
+
+    <button type="button" onclick="prosesPindahKategori()" style="background:#0f172a; color:#fff; border:none; padding:10px 14px; border-radius:6px; cursor:pointer; font-weight:600;">
+      Proses Pindah Kategori
+    </button>
+
+    <div id="switchResult" style="margin-top:10px; font-size:13px;"></div>
+  </div>
  </section>
 
  <form id="f">
@@ -1778,6 +1802,53 @@ $('f').addEventListener('submit', async ev => {
       if (box) box.style.display = 'block';
     }
   })();
+
+  <script>
+async function prosesPindahKategori() {
+  // Sesuaikan 'SCRIPT_URL' di bawah jika di index.html Anda namanya API_URL atau WEB_APP_URL
+  const endpointUrl = (typeof SCRIPT_URL !== 'undefined') ? SCRIPT_URL : ((typeof API_URL !== 'undefined') ? API_URL : '');
+  const pin = document.getElementById('adminPin')?.value || prompt('Masukkan PIN Admin:');
+  const regId = document.getElementById('switchRegId').value.trim();
+  const newEvent = document.getElementById('switchNewEvent').value;
+  const resBox = document.getElementById('switchResult');
+
+  if (!regId) {
+    resBox.innerHTML = '<span style="color:#dc2626;">ID Pendaftaran wajib diisi.</span>';
+    return;
+  }
+
+  resBox.innerHTML = 'Memproses perpindahan kategori...';
+
+  try {
+    const resp = await fetch(endpointUrl, {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'switchCategory',
+        pin: pin,
+        regId: regId,
+        newEvent: newEvent
+      })
+    });
+    const json = await resp.json();
+
+    if (json.status === 'success') {
+      const d = json.data;
+      resBox.innerHTML = `
+        <div style="padding:10px; background:#dcfce7; color:#166534; border-radius:6px;">
+          <strong>Berhasil!</strong><br>
+          Nama: <b>${d.name}</b> (${d.regId})<br>
+          Kategori: ${d.oldCategory} &rarr; <b>${d.newCategory}</b><br>
+          E-Bib Lama: ${d.oldEbib} &rarr; E-Bib Baru: <b>${d.newEbib}</b>
+        </div>
+      `;
+    } else {
+      resBox.innerHTML = `<span style="color:#dc2626;">${json.message}</span>`;
+    }
+  } catch (err) {
+    resBox.innerHTML = `<span style="color:#dc2626;">Gagal terhubung: ${err.message}</span>`;
+  }
+}
+
 </script>
 </body>
 </html>
