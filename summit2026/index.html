@@ -1162,6 +1162,9 @@
         mm: "./assets/logo-mm.png",
         sponsor1: "./assets/logo-sponsor-1.png",
         sponsor2: "./assets/logo-sponsor-2.png",
+        sponsor3: "./assets/logo-sponsor-3.png",
+        sponsor4: "./assets/logo-sponsor-4.png",
+        sponsor5: "./assets/logo-sponsor-5.png",
       },
     };
 
@@ -1345,7 +1348,15 @@
     let currentData = null;
 
     // Cache gambar logo asli yang dimuat dari ./assets/ atau local file picker
-    const loadedLogos = { summit: null, mm: null, sponsor1: null, sponsor2: null };
+    const loadedLogos = {
+      summit: null,
+      mm: null,
+      sponsor1: null,
+      sponsor2: null,
+      sponsor3: null,
+      sponsor4: null,
+      sponsor5: null,
+    };
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -1855,7 +1866,6 @@
     }
 
     function drawSponsorFooter(ctx, w, footerY, footerH) {
-      // Bar sponsor bersih agar logo sponsor warna putih/terang maupun berwarna tetap jelas
       ctx.save();
       ctx.strokeStyle = "rgba(255,255,255,0.18)";
       ctx.lineWidth = 1.5;
@@ -1864,21 +1874,29 @@
       ctx.lineTo(w - 86, footerY - 12);
       ctx.stroke();
 
-      const has1 = Boolean(loadedLogos.sponsor1);
-      const has2 = Boolean(loadedLogos.sponsor2);
+    const sponsors = [
+     loadedLogos.sponsor1,
+     loadedLogos.sponsor2,
+     loadedLogos.sponsor3,
+     loadedLogos.sponsor4,
+     loadedLogos.sponsor5,
+   ].filter(Boolean);
 
-      if (has1 && has2) {
-        drawImageContain(ctx, loadedLogos.sponsor1, 90, footerY, (w - 220) * 0.56, footerH, "left");
-        drawImageContain(ctx, loadedLogos.sponsor2, 90 + (w - 220) * 0.58 + 20, footerY, (w - 220) * 0.42, footerH, "right");
-      } else if (has1) {
-        drawImageContain(ctx, loadedLogos.sponsor1, 96, footerY, w - 192, footerH, "center");
-      } else if (has2) {
-        drawImageContain(ctx, loadedLogos.sponsor2, 96, footerY, w - 192, footerH, "center");
+      if (sponsors.length > 0) {
+        const padX = 90;
+        const gap = 28;
+        const totalW = w - padX * 2;
+        const slotW = (totalW - gap * (sponsors.length - 1)) / sponsors.length;
+
+        sponsors.forEach((img, idx) => {
+          const x = padX + idx * (slotW + gap);
+          drawImageContain(ctx, img, x, footerY, slotW, footerH, "center");
+        });
       } else {
         ctx.fillStyle = "rgba(255,255,255,0.48)";
         ctx.font = '600 20px "Plus Jakarta Sans", Arial, sans-serif';
         ctx.textAlign = "center";
-        ctx.fillText("SLOT LOGO SPONSOR ASLI (./assets/logo-sponsor-1.png)", w / 2, footerY + footerH / 2 + 7);
+        ctx.fillText("SLOT 5 LOGO SPONSOR ASLI (./assets/logo-sponsor-1..5.png)", w / 2, footerY + footerH / 2 + 7);
       }
       ctx.restore();
     }
