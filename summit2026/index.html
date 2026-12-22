@@ -1111,6 +1111,7 @@
 
         <!-- Panel opsional uji 4 logo lokal (berguna bagi panitia sebelum upload ke ./assets/) -->
         <details class="logo-tester" id="logoTester">
+          <details class="logo-tester hidden" id="logoTester">
           <summary data-i18n="logo_tester_sum">⚙️ Uji Pasang 4 Logo Asli Lokal (Khusus Preview Panitia)</summary>
           <p style="margin:8px 0 0;font-size:11.8px;color:var(--muted);">
             Pilih file PNG logo asli dari perangkatmu untuk melihat hasilnya langsung di E-Sertifikat & Progress Card. Untuk semua peserta, simpan file PNG tersebut di folder <code>frontend-pendaftaran/assets/</code> sesuai path di <code>CONFIG.CERT_LOGOS</code>.
@@ -2170,8 +2171,10 @@
       }
 
       if (new URLSearchParams(window.location.search).get("preview") === "1") {
-        document.getElementById("logoTester").open = true;
-      }
+  const lt = document.getElementById("logoTester");
+  lt.classList.remove("hidden");
+  lt.open = true;
+}
     })();
   </script>
 </body>
