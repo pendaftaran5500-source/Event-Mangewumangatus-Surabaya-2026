@@ -91,6 +91,18 @@
       box-shadow: 0 6px 14px rgba(21, 128, 61, 0.25);
     }
 
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 120px;
+      object-fit: contain;
+      display: block;
+      border-radius: 10px;
+      /* Jika logo-summit.png berwarna putih/terang, hapus tanda komentar pada 2 baris di bawah: */
+      /* background: var(--forest); */
+      /* padding: 4px 8px; */
+    }
+
     .brand-text strong {
       display: block;
       font-size: 14.5px;
@@ -832,6 +844,43 @@
       font-size: 11.5px;
     }
 
+    /* ---------- SPONSOR FOOTER ---------- */
+    .sponsor-footer {
+      margin-top: 24px;
+      background: var(--forest);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-sm);
+      /* Jika semua logo sponsor berwarna gelap/hitam, ganti background ke #ffffff dan color ke var(--muted) */
+    }
+
+    .sponsor-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      opacity: 0.88;
+    }
+
+    .sponsor-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px 28px;
+    }
+
+    .sponsor-logos img {
+      height: 44px;
+      max-width: 150px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
     .toast {
       position: fixed;
       top: 72px;
@@ -865,7 +914,8 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="./index.html" class="brand">
-        <span class="brand-badge">5500</span>
+        <img src="./assets/logo-summit.png" alt="5500 SUMMIT" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+        <span class="brand-badge" style="display:none;">5500</span>
         <span class="brand-text">
           <strong>5500 SUMMIT 2026</strong>
           <span data-i18n="sub_brand">Pelaporan Aktivitas & E-Sertifikat</span>
@@ -1109,12 +1159,11 @@
         <!-- Hidden preview canvas for Progress Card -->
         <canvas id="progressCanvas" width="1080" height="1350" class="hidden"></canvas>
 
-        <!-- Panel opsional uji 4 logo lokal (berguna bagi panitia sebelum upload ke ./assets/) -->
-        <details class="logo-tester" id="logoTester">
-          <details class="logo-tester hidden" id="logoTester">
-          <summary data-i18n="logo_tester_sum">⚙️ Uji Pasang 4 Logo Asli Lokal (Khusus Preview Panitia)</summary>
+        <!-- Panel opsional uji logo lokal (tersembunyi dari peserta, buka lewat ?preview=1 khusus panitia) -->
+        <details class="logo-tester hidden" id="logoTester">
+          <summary data-i18n="logo_tester_sum">⚙️ Uji Pasang Logo Asli Lokal (Khusus Preview Panitia)</summary>
           <p style="margin:8px 0 0;font-size:11.8px;color:var(--muted);">
-            Pilih file PNG logo asli dari perangkatmu untuk melihat hasilnya langsung di E-Sertifikat & Progress Card. Untuk semua peserta, simpan file PNG tersebut di folder <code>frontend-pendaftaran/assets/</code> sesuai path di <code>CONFIG.CERT_LOGOS</code>.
+            Pilih file PNG logo asli dari perangkatmu untuk melihat hasilnya langsung di E-Sertifikat & Progress Card. Untuk semua peserta, simpan file PNG tersebut di folder <code>summit2026/assets/</code> sesuai path di <code>CONFIG.CERT_LOGOS</code>.
           </p>
           <div class="logo-inputs-grid">
             <div class="logo-input-item">
@@ -1126,17 +1175,41 @@
               <input type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" onchange="loadLocalLogo('mm', this)" />
             </div>
             <div class="logo-input-item">
-              <strong>3. Logo Sponsor Kiri / Baris Bawah</strong>
+              <strong>3. Logo Sponsor 1</strong>
               <input type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" onchange="loadLocalLogo('sponsor1', this)" />
             </div>
             <div class="logo-input-item">
-              <strong>4. Logo Sponsor Kanan (Opsional)</strong>
+              <strong>4. Logo Sponsor 2</strong>
               <input type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" onchange="loadLocalLogo('sponsor2', this)" />
+            </div>
+            <div class="logo-input-item">
+              <strong>5. Logo Sponsor 3</strong>
+              <input type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" onchange="loadLocalLogo('sponsor3', this)" />
+            </div>
+            <div class="logo-input-item">
+              <strong>6. Logo Sponsor 4</strong>
+              <input type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" onchange="loadLocalLogo('sponsor4', this)" />
+            </div>
+            <div class="logo-input-item">
+              <strong>7. Logo Sponsor 5</strong>
+              <input type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" onchange="loadLocalLogo('sponsor5', this)" />
             </div>
           </div>
         </details>
       </section>
     </div>
+
+    <!-- SPONSOR FOOTER -->
+    <footer class="sponsor-footer">
+      <div class="sponsor-label" data-i18n="sponsor_label">Disponsori oleh</div>
+      <div class="sponsor-logos">
+        <img src="./assets/logo-sponsor-1.png" alt="Sponsor 1" onerror="this.style.display='none'" />
+        <img src="./assets/logo-sponsor-2.png" alt="Sponsor 2" onerror="this.style.display='none'" />
+        <img src="./assets/logo-sponsor-3.png" alt="Sponsor 3" onerror="this.style.display='none'" />
+        <img src="./assets/logo-sponsor-4.png" alt="Sponsor 4" onerror="this.style.display='none'" />
+        <img src="./assets/logo-sponsor-5.png" alt="Sponsor 5" onerror="this.style.display='none'" />
+      </div>
+    </footer>
   </main>
 
   <div class="toast" id="toast"></div>
@@ -1148,16 +1221,14 @@
      * ========================================================================
      */
     const CONFIG = {
-      // Tempel URL Web App Google Apps Script (.../exec) di sini.
-      // Selama masih kosong "", halaman berjalan di Mode Demo untuk pengujian UI & sertifikat.
+      // URL Web App Google Apps Script (.../exec)
       SCRIPT_URL: "https://script.google.com/macros/s/AKfycby_PtlFvhrPVovMCb5aOOa4tdjWHyZ6K2QSQzwZHnux156BYE376TaSw8dPRL0mYzvQBg/exec",
 
       DEADLINE_ISO: "2026-12-30T23:59:59+07:00",
       EVENT_DATES: ["26.12.26", "27.12.26", "28.12.26", "29.12.26", "30.12.26"],
 
-      // Path 4 file logo asli di GitHub Pages (disarankan PNG transparan resolusi tinggi).
+      // Path file logo asli di GitHub Pages (disarankan PNG transparan resolusi tinggi).
       // Logo digambar apa adanya tanpa mengubah bentuk maupun warna aslinya.
-      // Jika hanya memakai 3 file (Summit + MM + 1 gambar gabungan sponsor), biarkan sponsor2 kosong "".
       CERT_LOGOS: {
         summit: "./assets/logo-summit.png",
         mm: "./assets/logo-mm.png",
@@ -1213,7 +1284,8 @@
         cert_lock_title: "E-Sertifikat Belum Terbuka",
         cert_unlock_desc: "Selamat! Target 500 KM dan EG terverifikasi telah terpenuhi. Logo Summit, MM, dan Sponsor dipertahankan sesuai bentuk & warna aslinya.",
         btn_dl_cert: "⬇ Unduh E-Sertifikat (PNG)",
-        logo_tester_sum: "⚙️ Uji Pasang 4 Logo Asli Lokal (Khusus Preview Panitia)",
+        logo_tester_sum: "⚙️ Uji Pasang Logo Asli Lokal (Khusus Preview Panitia)",
+        sponsor_label: "Disponsori oleh",
       },
       en: {
         sub_brand: "Activity Report & E-Certificate",
@@ -1258,7 +1330,8 @@
         cert_lock_title: "E-Certificate Locked",
         cert_unlock_desc: "Congratulations! Your verified 500 KM and EG targets are complete. Summit, MM, and Sponsor logos are preserved in their original shapes & colors.",
         btn_dl_cert: "⬇ Download E-Certificate (PNG)",
-        logo_tester_sum: "⚙️ Test 4 Local Original Logos (Committee Preview)",
+        logo_tester_sum: "⚙️ Test Local Original Logos (Committee Preview)",
+        sponsor_label: "Sponsored by",
       },
     };
 
@@ -1787,7 +1860,7 @@
     }
 
     /* ========================================================================
-     * LOADER & RENDERER 4 LOGO ASLI (TANPA UBAH BENTUK / WARNA)
+     * LOADER & RENDERER LOGO ASLI (TANPA UBAH BENTUK / WARNA)
      * ======================================================================== */
 
     function preloadConfiguredLogos() {
@@ -1875,29 +1948,37 @@
       ctx.lineTo(w - 86, footerY - 12);
       ctx.stroke();
 
-    const sponsors = [
-     loadedLogos.sponsor1,
-     loadedLogos.sponsor2,
-     loadedLogos.sponsor3,
-     loadedLogos.sponsor4,
-     loadedLogos.sponsor5,
-   ].filter(Boolean);
+      const labelText = currentLang === "en" ? "SPONSORED BY" : "DISPONSORI OLEH";
+      ctx.fillStyle = "rgba(255,255,255,0.75)";
+      ctx.font = '700 14px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign = "center";
+      ctx.fillText(labelText, w / 2, footerY + 12);
+
+      const sponsors = [
+        loadedLogos.sponsor1,
+        loadedLogos.sponsor2,
+        loadedLogos.sponsor3,
+        loadedLogos.sponsor4,
+        loadedLogos.sponsor5,
+      ].filter(Boolean);
+
+      const logoY = footerY + 22;
+      const logoH = footerH - 22;
 
       if (sponsors.length > 0) {
         const padX = 90;
-        const gap = 28;
+        const gap = w < 1200 ? 22 : 28;
         const totalW = w - padX * 2;
         const slotW = (totalW - gap * (sponsors.length - 1)) / sponsors.length;
 
         sponsors.forEach((img, idx) => {
           const x = padX + idx * (slotW + gap);
-          drawImageContain(ctx, img, x, footerY, slotW, footerH, "center");
+          drawImageContain(ctx, img, x, logoY, slotW, logoH, "center");
         });
       } else {
         ctx.fillStyle = "rgba(255,255,255,0.48)";
-        ctx.font = '600 20px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.textAlign = "center";
-        ctx.fillText("SLOT 5 LOGO SPONSOR ASLI (./assets/logo-sponsor-1..5.png)", w / 2, footerY + footerH / 2 + 7);
+        ctx.font = '600 18px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText("SLOT 5 LOGO SPONSOR ASLI (./assets/logo-sponsor-1..5.png)", w / 2, logoY + logoH / 2 + 6);
       }
       ctx.restore();
     }
@@ -2108,7 +2189,7 @@
       ctx.fillText(fmtNum(p.totalKmApproved, 1), startX + col1 + col2 / 2, totY + 68);
       ctx.fillText(fmtNum(p.totalEgApproved, 0), startX + col1 + col2 + (tableW - col1 - col2) / 2, totY + 68);
 
-      drawSponsorFooter(ctx, w, 1228, 86);
+      drawSponsorFooter(ctx, w, 1228, 96);
     }
 
     function roundRect(ctx, x, y, w, h, r) {
@@ -2136,7 +2217,7 @@
       } catch (err) {
         showAlert(
           "dashAlert",
-          "Gagal mengekspor gambar karena pembatasan keamanan logo lintas domain. Simpan 4 file logo di folder ./assets/ repo GitHub Pages yang sama.",
+          "Gagal mengekspor gambar karena pembatasan keamanan logo lintas domain. Simpan semua file logo di folder ./assets/ repo GitHub Pages yang sama.",
           "error"
         );
       }
@@ -2171,10 +2252,10 @@
       }
 
       if (new URLSearchParams(window.location.search).get("preview") === "1") {
-  const lt = document.getElementById("logoTester");
-  lt.classList.remove("hidden");
-  lt.open = true;
-}
+        const lt = document.getElementById("logoTester");
+        lt.classList.remove("hidden");
+        lt.open = true;
+      }
     })();
   </script>
 </body>
