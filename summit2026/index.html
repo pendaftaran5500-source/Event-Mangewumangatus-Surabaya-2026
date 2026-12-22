@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelaporan Aktivitas & E-Sertifikat — 5500 SUMMIT 2026</title>
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --forest: #173a20;
+      --forest-deep: #0e2414;
+      --primary-light: #ecfdf5;
+      --primary-ring: rgba(21, 128, 61, 0.16);
+      --gold: #d4af37;
+      --gold-soft: #fef9c3;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --radius-card: 20px;
+      --radius-input: 12px;
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top center, #e3f3e9 0%, var(--bg) 38%) no-repeat fixed;
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- TOPBAR ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--forest), var(--primary));
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.04em;
+      box-shadow: 0 6px 14px rgba(21, 128, 61, 0.25);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 14.5px;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      transition: all 0.16s ease;
+    }
+
+    .nav-link:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* ---------- LAYOUT ---------- */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--forest-deep) 0%, var(--forest) 52%, #1e522d 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 28px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 36px rgba(23, 58, 32, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 999px;
+      border: 34px solid rgba(255, 255, 255, 0.05);
+      right: -80px;
+      top: -90px;
+      pointer-events: none;
+    }
+
+    .hero-copy {
+      max-width: 660px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 13.8px;
+      opacity: 0.92;
+    }
+
+    .deadline-box {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 16px;
+      padding: 12px 16px;
+      min-width: 220px;
+    }
+
+    .deadline-box small {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.85;
+      font-weight: 700;
+    }
+
+    .deadline-box strong {
+      display: block;
+      font-size: 14.5px;
+      margin-top: 2px;
+    }
+
+    .deadline-status {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .deadline-status.closed {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* ---------- CARDS & FORMS ---------- */
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .demo-banner {
+      background: var(--warn-bg);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 16px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lookup-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lookup-row input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="url"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-input);
+      font-size: 14px;
+      background: #f8fafc;
+      color: var(--text);
+      transition: all 0.18s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-ring);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+      .nav-link.hide-sm {
+        display: none;
+      }
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(21, 128, 61, 0.24);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(21, 128, 61, 0.34);
+    }
+
+    .btn-forest {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* ---------- ALERTS & BADGES ---------- */
+    .alert {
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    .alert-success {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #86efac;
+    }
+
+    .alert-info {
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid var(--border-strong);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-yellow { background: #fef9c3; color: #854d0e; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-slate { background: #e2e8f0; color: #475569; }
+    .badge-gold { background: linear-gradient(135deg, #fef08a, #facc15); color: #713f12; }
+
+    /* ---------- PROFILE & PROGRESS ---------- */
+    .profile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .profile-name {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .progress-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: #f8fafc;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .progress-head span {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .progress-head strong {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .bar-track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, var(--forest));
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    .bar-note {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* ---------- POINTS GRID ---------- */
+    .points-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .points-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .point-tile {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .point-tile.earned {
+      background: var(--primary-light);
+      border-color: #86efac;
+    }
+
+    .point-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .point-tile strong {
+      font-size: 13px;
+    }
+
+    .point-score {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .point-tile small {
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .status-strip {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    /* ---------- DATE PILLS ---------- */
+    .date-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .date-pill {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .date-pill.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #fff;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1.5px solid #bbf7d0;
+      background: var(--primary-light);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 12.8px;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    .check-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* ---------- OFFICIAL GREEN TABLE ---------- */
+    .official-table-wrap {
+      background: var(--forest);
+      border-radius: 18px;
+      padding: 16px;
+      color: #fff;
+      overflow-x: auto;
+    }
+
+    .official-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+    }
+
+    .official-table th,
+    .official-table td {
+      padding: 11px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+      text-align: center;
+      font-size: 13.5px;
+    }
+
+    .official-table th:first-child,
+    .official-table td:first-child {
+      text-align: left;
+      border-right: 1px solid rgba(255, 255, 255, 0.28);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .official-table th:nth-child(2),
+    .official-table td:nth-child(2) {
+      border-right: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .official-table th {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .official-table tr.total-row td {
+      border-bottom: none;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .strava-pill {
+      display: inline-block;
+      background: #fc4c02;
+      color: #fff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin: 2px;
+    }
+
+    /* ---------- ACTIVITY LOG LIST ---------- */
+    .log-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #fcfdfe;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .log-item-main strong {
+      display: block;
+      font-size: 13.5px;
+    }
+
+    .log-item-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .log-note {
+      font-size: 11.8px;
+      color: var(--danger);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* ---------- CERTIFICATE & PROGRESS CANVAS ---------- */
+    .canvas-preview {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      display: block;
+      background: var(--forest-deep);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cert-lock-box {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      background: #f8fafc;
+      color: var(--muted);
+    }
+
+    .logo-tester {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #f8fafc;
+      padding: 12px 14px;
+    }
+
+    .logo-tester summary {
+      cursor: pointer;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .logo-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .logo-inputs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .logo-input-item {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .logo-input-item input[type="file"] {
+      width: 100%;
+      margin-top: 4px;
+      font-size: 11.5px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 120;
+      background: #0f172a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-badge">5500</span>
+        <span class="brand-text">
+          <strong>5500 SUMMIT 2026</strong>
+          <span data-i18n="sub_brand">Pelaporan Aktivitas & E-Sertifikat</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a href="./merchandise.html" class="nav-link hide-sm" data-i18n="nav_merch">Merchandise</a>
+        <a href="./index.html" class="nav-link hide-sm" data-i18n="nav_reg">Pendaftaran</a>
+        <div class="lang-toggle" role="group" aria-label="Pilih Bahasa">
+          <button type="button" class="lang-btn active" id="btnLangId" onclick="setLanguage('id')">ID</button>
+          <button type="button" class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-pill" data-i18n="hero_pill">26 – 30 Desember 2026 • Virtual Endurance</div>
+        <h1 data-i18n="hero_title">Lapor Aktivitas 5500 SUMMIT</h1>
+        <p data-i18n="hero_desc">Selesaikan total 500 KM dan 500 EG / 5000 EG sesuai kategorimu dalam 5 hari (bebas cicil atau langsung). Wajib menyertakan link Strava dengan Heart Rate (HR) Monitor aktif.</p>
+      </div>
+      <div class="deadline-box">
+        <small data-i18n="deadline_lbl">Batas Akhir Input</small>
+        <strong>30 Des 2026 • 23:59 WIB</strong>
+        <span class="deadline-status" id="deadlineBadge">Masih Dibuka</span>
+      </div>
+    </section>
+
+    <!-- DEMO BANNER (otomatis hilang saat SCRIPT_URL diisi) -->
+    <div class="demo-banner hidden" id="demoBanner">
+      <div>
+        <strong>Mode Demo Aktif:</strong> <code>CONFIG.SCRIPT_URL</code> belum diisi. Kamu tetap bisa mencoba seluruh alur, Progress Card, dan E-Sertifikat.
+      </div>
+      <div class="demo-btns">
+        <button type="button" class="btn btn-outline btn-sm" onclick="loadDemo('SMT26-0001')">Demo Belum Lulus</button>
+        <button type="button" class="btn btn-forest btn-sm" onclick="loadDemo('SMT26-DEMO')">Demo Lulus + E-Sertifikat</button>
+      </div>
+    </div>
+
+    <!-- LOOKUP CARD -->
+    <section class="card" id="lookupCard">
+      <h2 data-i18n="lookup_title" style="margin-bottom:6px;">Cek Profil Peserta</h2>
+      <p style="margin:0 0 14px;font-size:13px;color:var(--muted);" data-i18n="lookup_desc">Masukkan No E-Bib (contoh: <code>SMT26-0001</code>), Email, atau Nomor WhatsApp yang terdaftar.</p>
+      <div id="lookupAlert" class="alert hidden"></div>
+      <form onsubmit="handleLookupSubmit(event)" class="lookup-row">
+        <input type="text" id="lookupInput" placeholder="Contoh: SMT26-0001 / email@domain.com / 081234567890" required />
+        <button type="submit" class="btn btn-primary" id="btnLookup" data-i18n="btn_find">Cari Data Saya</button>
+      </form>
+    </section>
+
+    <!-- PARTICIPANT DASHBOARD -->
+    <div id="dashboard" class="hidden">
+      <div id="dashAlert" class="alert hidden"></div>
+
+      <!-- PROFILE + PROGRESS + POINTS -->
+      <section class="card">
+        <div class="profile-top">
+          <div>
+            <h2 class="profile-name" id="pName" style="color:var(--text);font-size:22px;">-</h2>
+            <div class="profile-tags">
+              <span class="badge badge-slate" id="pBib">-</span>
+              <span class="badge badge-green" id="pCat">-</span>
+              <span class="badge badge-slate" id="pJerseyBadge">-</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="refreshParticipant()" data-i18n="btn_refresh">↻ Refresh</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="logoutParticipant()" data-i18n="btn_switch">Ganti Peserta</button>
+          </div>
+        </div>
+
+        <div class="progress-grid">
+          <div class="progress-box">
+            <div class="progress-head">
+              <span data-i18n="prog_km">Jarak Terverifikasi (KM)</span>
+              <strong id="pKmText">0 / 500 KM</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="pKmBar"></div></div>
+            <div class="bar-note" id="pKmNote"></div>
+          </div>
+          <div class="progress-box">
+            <div class="progress-head">
+              <span data-i18n="prog_eg">Elevation Gain Terverifikasi (EG)</span>
+              <strong id="pEgText">0 / 500 M</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="pEgBar"></div></div>
+            <div class="bar-note" id="pEgNote"></div>
+          </div>
+        </div>
+
+        <div class="points-grid">
+          <div class="point-tile" id="tileQual">
+            <div class="point-tile-top">
+              <strong data-i18n="pt_qual_title">1. Kualifikasi (Wajib)</strong>
+              <span class="badge badge-slate" id="ptQualBadge">Belum</span>
+            </div>
+            <div class="point-score" id="ptQualScore">0 / 1</div>
+            <small data-i18n="pt_qual_desc">500 KM + target EG kategori (Approved)</small>
+          </div>
+          <div class="point-tile" id="tileSoc">
+            <div class="point-tile-top">
+              <strong data-i18n="pt_soc_title">2. Media Sosial (Wajib)</strong>
+              <span class="badge badge-slate" id="ptSocBadge">Belum</span>
+            </div>
+            <div class="point-score" id="ptSocScore">0 / 1</div>
+            <small data-i18n="pt_soc_desc">Cerita / promosi event untuk Grand Prize</small>
+          </div>
+          <div class="point-tile" id="tileMerch">
+            <div class="point-tile-top">
+              <strong data-i18n="pt_merch_title">3. Merchandise (Ekstra)</strong>
+              <span class="badge badge-slate" id="ptMerchBadge">Tidak</span>
+            </div>
+            <div class="point-score" id="ptMerchScore">0 / 1</div>
+            <small id="ptMerchDesc">Ditarik otomatis dari data pesanan jersey</small>
+          </div>
+        </div>
+
+        <div class="status-strip">
+          <div><strong data-i18n="lbl_total_pt">Total Poin:</strong> <span id="pTotalPts">0 / 3</span></div>
+          <div><strong data-i18n="lbl_cert_stat">E-Sertifikat:</strong> <span id="pCertBadge" class="badge badge-slate">Belum</span></div>
+          <div><strong data-i18n="lbl_gp_stat">Grand Prize (Internal):</strong> <span id="pGpBadge" class="badge badge-slate">Belum</span></div>
+        </div>
+      </section>
+
+      <!-- TWO-COLUMN WORKSPACE -->
+      <div class="grid-main">
+        <!-- LEFT: INPUT AKTIVITAS + RIWAYAT -->
+        <div>
+          <section class="card">
+            <div class="card-header">
+              <h2 data-i18n="act_form_title">Input Aktivitas Harian</h2>
+              <span class="badge badge-green" data-i18n="hr_req">HR Monitor Wajib</span>
+            </div>
+            <form onsubmit="handleActivitySubmit(event)" id="activityForm">
+              <div class="field">
+                <label data-i18n="lbl_date">Pilih Tanggal Bersepeda (26 – 30 Des 2026) *</label>
+                <div class="date-pills" id="datePills"></div>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label data-i18n="lbl_km">Jarak (KM) *</label>
+                  <input type="number" id="inKm" step="0.01" min="0.1" max="1000" placeholder="Contoh: 105.5" required />
+                </div>
+                <div class="field">
+                  <label data-i18n="lbl_eg">Elevation Gain (EG / meter) *</label>
+                  <input type="number" id="inEg" step="1" min="0" max="20000" placeholder="Contoh: 1200" required />
+                </div>
+              </div>
+              <div class="field">
+                <label data-i18n="lbl_strava">Link Aktivitas Strava *</label>
+                <input type="url" id="inStrava" placeholder="https://www.strava.com/activities/..." required />
+                <small style="color:var(--muted);font-size:11.5px;display:block;margin-top:4px;" data-i18n="strava_hint">Mendukung link <code>strava.com/activities/...</code> maupun shortlink <code>strava.app.link/...</code>.</small>
+              </div>
+              <label class="check-card">
+                <input type="checkbox" id="inHrConfirm" required />
+                <span data-i18n="hr_confirm">Saya memastikan aktivitas Strava bersifat publik dan memiliki grafik <strong>Heart Rate (HR) Monitor</strong> yang aktif selama bersepeda.</span>
+              </label>
+              <button type="submit" class="btn btn-primary" style="width:100%;" id="btnSubmitAct" data-i18n="btn_save_act">Kirim Laporan Aktivitas</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2 data-i18n="log_title">Riwayat Aktivitas Terkirim</h2>
+              <span class="badge badge-slate" id="logCountBadge">0 log</span>
+            </div>
+            <div id="logsContainer"></div>
+          </section>
+        </div>
+
+        <!-- RIGHT: OFFICIAL TABLE + SOSMED -->
+        <div>
+          <section class="card">
+            <div class="card-header">
+              <h2 data-i18n="table_title">Rekap Harian 5500 SUMMIT</h2>
+              <button type="button" class="btn btn-forest btn-sm" onclick="downloadProgressCard()" data-i18n="btn_dl_card">⬇ Progress Card IG</button>
+            </div>
+            <div class="official-table-wrap">
+              <table class="official-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="col_date">Tanggal</th>
+                    <th>KM</th>
+                    <th>EG</th>
+                    <th>Strava</th>
+                  </tr>
+                </thead>
+                <tbody id="dailyTableBody"></tbody>
+              </table>
+            </div>
+            <p style="margin:10px 0 0;font-size:11.5px;color:var(--muted);" data-i18n="table_note">* Hanya aktivitas berstatus <strong>Approved</strong> yang dihitung ke total resmi. Unduh Progress Card di atas untuk dibagikan ke Instagram Story / Feed.</p>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2 data-i18n="soc_title">Link Media Sosial (Grand Prize)</h2>
+              <span class="badge badge-slate" id="socStatusPill">Belum</span>
+            </div>
+            <p style="margin:0 0 12px;font-size:12.8px;color:var(--muted);" data-i18n="soc_desc">
+              <strong>Tidak wajib untuk E-Sertifikat</strong>, tetapi <strong>wajib (1 Poin)</strong> untuk masuk daftar Grand Prize internal panitia.
+            </p>
+            <form onsubmit="handleSosmedSubmit(event)" id="sosmedForm">
+              <div class="field">
+                <label data-i18n="lbl_soc_url">Link Postingan / Reels / Video</label>
+                <input type="url" id="inSocialUrl" placeholder="https://www.instagram.com/p/..." required />
+              </div>
+              <button type="submit" class="btn btn-forest" style="width:100%;" id="btnSubmitSoc" data-i18n="btn_save_soc">Simpan Link Media Sosial</button>
+            </form>
+            <div id="socCurrentLink" style="margin-top:10px;font-size:12px;"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- E-SERTIFIKAT & PROGRESS CARD CANVAS -->
+      <section class="card" id="certSection">
+        <div class="card-header">
+          <h2 data-i18n="cert_title">E-Sertifikat Resmi 5500 SUMMIT 2026</h2>
+          <span class="badge badge-slate" id="certHeaderBadge">Terkunci</span>
+        </div>
+
+        <div id="certLockedBox" class="cert-lock-box">
+          <div style="font-size:32px;margin-bottom:6px;">🔒</div>
+          <strong style="color:var(--text);font-size:15px;display:block;margin-bottom:4px;" data-i18n="cert_lock_title">E-Sertifikat Belum Terbuka</strong>
+          <p style="margin:0;font-size:13px;" id="certLockReason">Selesaikan target 500 KM dan EG sesuai kategorimu hingga diverifikasi panitia (Approved).</p>
+        </div>
+
+        <div id="certUnlockedBox" class="hidden">
+          <p style="margin:0 0 12px;font-size:13px;color:var(--primary-dark);font-weight:600;" data-i18n="cert_unlock_desc">
+            Selamat! Target 500 KM dan EG terverifikasi telah terpenuhi. Logo Summit, MM, dan Sponsor dipertahankan sesuai bentuk & warna aslinya.
+          </p>
+          <canvas id="certCanvas" width="1600" height="1131" class="canvas-preview"></canvas>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <button type="button" class="btn btn-primary" onclick="downloadCertificate()" data-i18n="btn_dl_cert">⬇ Unduh E-Sertifikat (PNG)</button>
+            <button type="button" class="btn btn-outline" onclick="downloadProgressCard()" data-i18n="btn_dl_card_2">⬇ Unduh Progress Card (IG)</button>
+          </div>
+        </div>
+
+        <!-- Hidden preview canvas for Progress Card -->
+        <canvas id="progressCanvas" width="1080" height="1350" class="hidden"></canvas>
+
+        <!-- Panel opsional uji 4 logo lokal (berguna bagi panitia sebelum upload ke ./assets/) -->
+        <details class="logo-tester" id="logoTester">
+          <summary data-i18n="logo_tester_sum">⚙️ Uji Pasang 4 Logo Asli Lokal (Khusus Preview Panitia)</summary>
+          <p style="margin:8px 0 0;font-size:11.8px;color:var(--muted);">
+            Pilih file PNG logo asli dari perangkatmu untuk melihat hasilnya langsung di E-Sertifikat & Progress Card. Untuk semua peserta, simpan file PNG tersebut di folder <code>frontend-pendaftaran/assets/</code> sesuai path di <code>CONFIG.CERT_LOGOS</code>.
+          </p>
+          <div class="logo-inputs-grid">
+            <div class="logo-input-item">
+              <strong>1. Logo 5500 SUMMIT (Kiri Atas)</strong>
+              <input type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" onchange="loadLocalLogo('summit', this)" />
+            </div>
+            <div class="logo-input-item">
+              <strong>2. Logo MM (Kanan Atas)</strong>
+              <input type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" onchange="loadLocalLogo('mm', this)" />
+            </div>
+            <div class="logo-input-item">
+              <strong>3. Logo Sponsor Kiri / Baris Bawah</strong>
+              <input type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" onchange="loadLocalLogo('sponsor1', this)" />
+            </div>
+            <div class="logo-input-item">
+              <strong>4. Logo Sponsor Kanan (Opsional)</strong>
+              <input type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" onchange="loadLocalLogo('sponsor2', this)" />
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /**
+     * ========================================================================
+     * KONFIGURASI UTAMA — SESUAIKAN SETELAH DEPLOY APPS SCRIPT & UPLOAD LOGO
+     * ========================================================================
+     */
+    const CONFIG = {
+      // Tempel URL Web App Google Apps Script (.../exec) di sini.
+      // Selama masih kosong "", halaman berjalan di Mode Demo untuk pengujian UI & sertifikat.
+      SCRIPT_URL: "https://script.google.com/macros/s/AKfycby_PtlFvhrPVovMCb5aOOa4tdjWHyZ6K2QSQzwZHnux156BYE376TaSw8dPRL0mYzvQBg/exec",
+
+      DEADLINE_ISO: "2026-12-30T23:59:59+07:00",
+      EVENT_DATES: ["26.12.26", "27.12.26", "28.12.26", "29.12.26", "30.12.26"],
+
+      // Path 4 file logo asli di GitHub Pages (disarankan PNG transparan resolusi tinggi).
+      // Logo digambar apa adanya tanpa mengubah bentuk maupun warna aslinya.
+      // Jika hanya memakai 3 file (Summit + MM + 1 gambar gabungan sponsor), biarkan sponsor2 kosong "".
+      CERT_LOGOS: {
+        summit: "./assets/logo-summit.png",
+        mm: "./assets/logo-mm.png",
+        sponsor1: "./assets/logo-sponsor-1.png",
+        sponsor2: "./assets/logo-sponsor-2.png",
+      },
+    };
+
+    const I18N = {
+      id: {
+        sub_brand: "Pelaporan Aktivitas & E-Sertifikat",
+        nav_merch: "Merchandise",
+        nav_reg: "Pendaftaran",
+        hero_pill: "26 – 30 Desember 2026 • Virtual Endurance",
+        hero_title: "Lapor Aktivitas 5500 SUMMIT",
+        hero_desc: "Selesaikan total 500 KM dan 500 EG / 5000 EG sesuai kategorimu dalam 5 hari (bebas cicil atau langsung). Wajib menyertakan link Strava dengan Heart Rate (HR) Monitor aktif.",
+        deadline_lbl: "Batas Akhir Input",
+        lookup_title: "Cek Profil Peserta",
+        lookup_desc: "Masukkan No E-Bib (contoh: SMT26-0001), Email, atau Nomor WhatsApp yang terdaftar.",
+        btn_find: "Cari Data Saya",
+        btn_refresh: "↻ Refresh",
+        btn_switch: "Ganti Peserta",
+        prog_km: "Jarak Terverifikasi (KM)",
+        prog_eg: "Elevation Gain Terverifikasi (EG)",
+        pt_qual_title: "1. Kualifikasi (Wajib)",
+        pt_qual_desc: "500 KM + target EG kategori (Approved)",
+        pt_soc_title: "2. Media Sosial (Wajib)",
+        pt_soc_desc: "Cerita / promosi event untuk Grand Prize",
+        pt_merch_title: "3. Merchandise (Ekstra)",
+        lbl_total_pt: "Total Poin:",
+        lbl_cert_stat: "E-Sertifikat:",
+        lbl_gp_stat: "Grand Prize (Internal):",
+        act_form_title: "Input Aktivitas Harian",
+        hr_req: "HR Monitor Wajib",
+        lbl_date: "Pilih Tanggal Bersepeda (26 – 30 Des 2026) *",
+        lbl_km: "Jarak (KM) *",
+        lbl_eg: "Elevation Gain (EG / meter) *",
+        lbl_strava: "Link Aktivitas Strava *",
+        hr_confirm: "Saya memastikan aktivitas Strava bersifat publik dan memiliki grafik Heart Rate (HR) Monitor yang aktif selama bersepeda.",
+        btn_save_act: "Kirim Laporan Aktivitas",
+        log_title: "Riwayat Aktivitas Terkirim",
+        table_title: "Rekap Harian 5500 SUMMIT",
+        btn_dl_card: "⬇ Progress Card IG",
+        btn_dl_card_2: "⬇ Unduh Progress Card (IG)",
+        col_date: "Tanggal",
+        soc_title: "Link Media Sosial (Grand Prize)",
+        lbl_soc_url: "Link Postingan / Reels / Video",
+        btn_save_soc: "Simpan Link Media Sosial",
+        cert_title: "E-Sertifikat Resmi 5500 SUMMIT 2026",
+        cert_lock_title: "E-Sertifikat Belum Terbuka",
+        cert_unlock_desc: "Selamat! Target 500 KM dan EG terverifikasi telah terpenuhi. Logo Summit, MM, dan Sponsor dipertahankan sesuai bentuk & warna aslinya.",
+        btn_dl_cert: "⬇ Unduh E-Sertifikat (PNG)",
+        logo_tester_sum: "⚙️ Uji Pasang 4 Logo Asli Lokal (Khusus Preview Panitia)",
+      },
+      en: {
+        sub_brand: "Activity Report & E-Certificate",
+        nav_merch: "Merchandise",
+        nav_reg: "Registration",
+        hero_pill: "December 26 – 30, 2026 • Virtual Endurance",
+        hero_title: "5500 SUMMIT Activity Report",
+        hero_desc: "Complete a total of 500 KM and 500 EG / 5000 EG based on your category within 5 days (flexible rides). Valid Strava link with active Heart Rate (HR) Monitor is required.",
+        deadline_lbl: "Submission Deadline",
+        lookup_title: "Find Participant Profile",
+        lookup_desc: "Enter your registered E-Bib Number (e.g., SMT26-0001), Email, or WhatsApp number.",
+        btn_find: "Find My Data",
+        btn_refresh: "↻ Refresh",
+        btn_switch: "Switch Participant",
+        prog_km: "Verified Distance (KM)",
+        prog_eg: "Verified Elevation Gain (EG)",
+        pt_qual_title: "1. Qualification (Mandatory)",
+        pt_qual_desc: "500 KM + category EG target (Approved)",
+        pt_soc_title: "2. Social Media (Mandatory)",
+        pt_soc_desc: "Event post / story for Grand Prize",
+        pt_merch_title: "3. Merchandise (Extra)",
+        lbl_total_pt: "Total Points:",
+        lbl_cert_stat: "E-Certificate:",
+        lbl_gp_stat: "Grand Prize (Internal):",
+        act_form_title: "Submit Daily Activity",
+        hr_req: "HR Monitor Required",
+        lbl_date: "Select Ride Date (Dec 26 – 30, 2026) *",
+        lbl_km: "Distance (KM) *",
+        lbl_eg: "Elevation Gain (EG / meters) *",
+        lbl_strava: "Strava Activity Link *",
+        hr_confirm: "I confirm my Strava activity is public and includes active Heart Rate (HR) Monitor data.",
+        btn_save_act: "Submit Activity Log",
+        log_title: "Submitted Activity Logs",
+        table_title: "5500 SUMMIT Daily Summary",
+        btn_dl_card: "⬇ IG Progress Card",
+        btn_dl_card_2: "⬇ Download Progress Card (IG)",
+        col_date: "Date",
+        soc_title: "Social Media Link (Grand Prize)",
+        lbl_soc_url: "Post / Reel / Video Link",
+        btn_save_soc: "Save Social Media Link",
+        cert_title: "Official 5500 SUMMIT 2026 E-Certificate",
+        cert_lock_title: "E-Certificate Locked",
+        cert_unlock_desc: "Congratulations! Your verified 500 KM and EG targets are complete. Summit, MM, and Sponsor logos are preserved in their original shapes & colors.",
+        btn_dl_cert: "⬇ Download E-Certificate (PNG)",
+        logo_tester_sum: "⚙️ Test 4 Local Original Logos (Committee Preview)",
+      },
+    };
+
+    // Data demo hanya dipakai ketika CONFIG.SCRIPT_URL masih kosong ""
+    const DEMO_RECORDS = {
+      "SMT26-0001": {
+        ok: true,
+        isClosed: false,
+        participant: {
+          bib: "SMT26-0001",
+          name: "Budi Santoso",
+          whatsapp: "081234567890",
+          email: "budi.santoso@example.com",
+          category: "500EG",
+          targetKm: 500,
+          targetEg: 500,
+          totalKmApproved: 10.5,
+          totalEgApproved: 520,
+          totalKmPending: 0,
+          totalEgPending: 0,
+          socialLink: "https://instagram.com/p/sample5500",
+          socialStatus: "Approved",
+          jerseyPurchased: false,
+          jerseyMatchedBy: "",
+          points: { qualification: 0, social: 1, merch: 0, total: 1 },
+          certUnlocked: false,
+          certStatus: "Belum",
+          grandPrizeEligible: false,
+          grandPrizeStatus: "Belum",
+        },
+        daily: [
+          { date: "26.12.26", kmApproved: 10.5, egApproved: 520, kmPending: 0, egPending: 0, count: 1, stravaLinks: ["https://www.strava.com/activities/1234567890"] },
+          { date: "27.12.26", kmApproved: 0, egApproved: 0, kmPending: 0, egPending: 0, count: 0, stravaLinks: [] },
+          { date: "28.12.26", kmApproved: 0, egApproved: 0, kmPending: 0, egPending: 0, count: 0, stravaLinks: [] },
+          { date: "29.12.26", kmApproved: 0, egApproved: 0, kmPending: 0, egPending: 0, count: 0, stravaLinks: [] },
+          { date: "30.12.26", kmApproved: 0, egApproved: 0, kmPending: 0, egPending: 0, count: 0, stravaLinks: [] },
+        ],
+        logs: [
+          { idLog: "LOG-0001", rideDate: "26.12.26", km: 10.5, eg: 520, stravaUrl: "https://www.strava.com/activities/1234567890", hrConfirmed: true, status: "Approved", adminNote: "Aktivitas terverifikasi sesuai bukti Strava" },
+        ],
+      },
+      "SMT26-DEMO": {
+        ok: true,
+        isClosed: false,
+        participant: {
+          bib: "SMT26-DEMO",
+          name: "Aldy Andika Pratama",
+          whatsapp: "087777311077",
+          email: "aldy.demo@example.com",
+          category: "5000EG",
+          targetKm: 500,
+          targetEg: 5000,
+          totalKmApproved: 518.4,
+          totalEgApproved: 5240,
+          totalKmPending: 0,
+          totalEgPending: 0,
+          socialLink: "https://www.instagram.com/p/demo5500/",
+          socialStatus: "Approved",
+          jerseyPurchased: true,
+          jerseyMatchedBy: "Email",
+          jerseyOrderId: "SMT26-0017",
+          points: { qualification: 1, social: 1, merch: 1, total: 3 },
+          certUnlocked: true,
+          certStatus: "Berhak",
+          grandPrizeEligible: true,
+          grandPrizeStatus: "Eligible (3 Poin)",
+        },
+        daily: [
+          { date: "26.12.26", kmApproved: 112.4, egApproved: 1210, kmPending: 0, egPending: 0, count: 1, stravaLinks: ["https://www.strava.com/activities/900001"] },
+          { date: "27.12.26", kmApproved: 104.0, egApproved: 1050, kmPending: 0, egPending: 0, count: 1, stravaLinks: ["https://www.strava.com/activities/900002"] },
+          { date: "28.12.26", kmApproved: 0, egApproved: 0, kmPending: 0, egPending: 0, count: 0, stravaLinks: [] },
+          { date: "29.12.26", kmApproved: 162.0, egApproved: 1680, kmPending: 0, egPending: 0, count: 1, stravaLinks: ["https://www.strava.com/activities/900003"] },
+          { date: "30.12.26", kmApproved: 140.0, egApproved: 1300, kmPending: 0, egPending: 0, count: 1, stravaLinks: ["https://www.strava.com/activities/900004"] },
+        ],
+        logs: [
+          { idLog: "LOG-0101", rideDate: "26.12.26", km: 112.4, eg: 1210, stravaUrl: "https://www.strava.com/activities/900001", hrConfirmed: true, status: "Approved", adminNote: "OK - HR aktif" },
+          { idLog: "LOG-0102", rideDate: "27.12.26", km: 104.0, eg: 1050, stravaUrl: "https://www.strava.com/activities/900002", hrConfirmed: true, status: "Approved", adminNote: "OK - HR aktif" },
+          { idLog: "LOG-0103", rideDate: "29.12.26", km: 162.0, eg: 1680, stravaUrl: "https://www.strava.com/activities/900003", hrConfirmed: true, status: "Approved", adminNote: "OK - HR aktif" },
+          { idLog: "LOG-0104", rideDate: "30.12.26", km: 140.0, eg: 1300, stravaUrl: "https://www.strava.com/activities/900004", hrConfirmed: true, status: "Approved", adminNote: "OK - HR aktif" },
+        ],
+      },
+    };
+
+    const isDemoMode = !CONFIG.SCRIPT_URL || !CONFIG.SCRIPT_URL.trim();
+    let currentLang = localStorage.getItem("mm_lang") === "en" ? "en" : "id";
+    let selectedDate = CONFIG.EVENT_DATES[0];
+    let lastQuery = "";
+    let currentData = null;
+
+    // Cache gambar logo asli yang dimuat dari ./assets/ atau local file picker
+    const loadedLogos = { summit: null, mm: null, sponsor1: null, sponsor2: null };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      const s = String(url || "").trim();
+      return /^https?:\/\//i.test(s) ? s : "#";
+    }
+
+    function fmtNum(val, decimals = 1) {
+      const n = Number(val || 0);
+      return n.toLocaleString("id-ID", {
+        minimumFractionDigits: n % 1 === 0 ? 0 : Math.min(decimals, 2),
+        maximumFractionDigits: decimals,
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function showAlert(id, msg, type = "error") {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = `alert alert-${type}`;
+    }
+
+    function hideAlert(id) {
+      const el = document.getElementById(id);
+      el.className = "alert hidden";
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === "en" ? "en" : "id";
+      localStorage.setItem("mm_lang", currentLang);
+      document.getElementById("btnLangId").classList.toggle("active", currentLang === "id");
+      document.getElementById("btnLangEn").classList.toggle("active", currentLang === "en");
+
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      updateDeadlineBadge();
+      if (currentData) renderDashboard(currentData);
+    }
+
+    function updateDeadlineBadge() {
+      const closed = Date.now() > new Date(CONFIG.DEADLINE_ISO).getTime();
+      const badge = document.getElementById("deadlineBadge");
+      if (closed) {
+        badge.textContent = currentLang === "en" ? "Closed" : "Sudah Ditutup";
+        badge.classList.add("closed");
+      } else {
+        badge.textContent = currentLang === "en" ? "Open" : "Masih Dibuka";
+        badge.classList.remove("closed");
+      }
+    }
+
+    function renderDatePills() {
+      const wrap = document.getElementById("datePills");
+      wrap.innerHTML = CONFIG.EVENT_DATES.map(
+        (d) => `<button type="button" class="date-pill ${d === selectedDate ? "active" : ""}" onclick="pickDate('${d}')">${d}</button>`
+      ).join("");
+    }
+
+    function pickDate(d) {
+      selectedDate = d;
+      renderDatePills();
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(CONFIG.SCRIPT_URL.trim(), {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+      });
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (_) {
+        throw new Error("Respons server tidak valid. Pastikan Apps Script sudah di-deploy sebagai Web App (Anyone).");
+      }
+    }
+
+    function loadDemo(key) {
+      lastQuery = key;
+      const cloned = JSON.parse(JSON.stringify(DEMO_RECORDS[key] || DEMO_RECORDS["SMT26-0001"]));
+      document.getElementById("lookupInput").value = key;
+      hideAlert("lookupAlert");
+      hideAlert("dashAlert");
+      currentData = cloned;
+      renderDashboard(currentData);
+      showToast(`Mode Demo: ${cloned.participant.name}`);
+    }
+
+    async function handleLookupSubmit(e) {
+      e.preventDefault();
+      hideAlert("lookupAlert");
+      hideAlert("dashAlert");
+      const q = document.getElementById("lookupInput").value.trim();
+      if (!q) return;
+
+      if (isDemoMode) {
+        const up = q.toUpperCase();
+        loadDemo(up.includes("DEMO") ? "SMT26-DEMO" : "SMT26-0001");
+        return;
+      }
+
+      const btn = document.getElementById("btnLookup");
+      btn.disabled = true;
+      btn.textContent = currentLang === "en" ? "Searching..." : "Mencari...";
+
+      try {
+        const data = await apiPost({ action: "lookup", query: q });
+        if (!data.ok) throw new Error(data.error || "Data tidak ditemukan.");
+        lastQuery = q;
+        localStorage.setItem("summit26_last_query", q);
+        currentData = data;
+        renderDashboard(data);
+      } catch (err) {
+        showAlert("lookupAlert", err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = I18N[currentLang].btn_find;
+      }
+    }
+
+    async function refreshParticipant() {
+      if (!lastQuery) return;
+      if (isDemoMode) {
+        renderDashboard(currentData);
+        showToast("Demo refreshed");
+        return;
+      }
+      try {
+        const data = await apiPost({ action: "lookup", query: lastQuery });
+        if (data.ok) {
+          currentData = data;
+          renderDashboard(data);
+          showToast(currentLang === "en" ? "Data updated ✓" : "Data diperbarui ✓");
+        }
+      } catch (err) {
+        showAlert("dashAlert", err.message, "error");
+      }
+    }
+
+    function logoutParticipant() {
+      currentData = null;
+      lastQuery = "";
+      localStorage.removeItem("summit26_last_query");
+      document.getElementById("dashboard").classList.add("hidden");
+      document.getElementById("lookupCard").classList.remove("hidden");
+      hideAlert("dashAlert");
+    }
+
+    function badgeClassForStatus(st) {
+      const s = String(st || "").toLowerCase();
+      if (s === "approved" || s === "berhak" || s === "ya" || s.startsWith("eligible")) return "badge-green";
+      if (s === "pending") return "badge-yellow";
+      if (s === "rejected" || s === "ditolak") return "badge-red";
+      return "badge-slate";
+    }
+
+    function renderDashboard(data) {
+      const p = data.participant;
+      const closed = Boolean(data.isClosed) || Date.now() > new Date(CONFIG.DEADLINE_ISO).getTime();
+
+      document.getElementById("lookupCard").classList.add("hidden");
+      document.getElementById("dashboard").classList.remove("hidden");
+
+      // Header profil
+      document.getElementById("pName").textContent = p.name;
+      document.getElementById("pBib").textContent = `E-Bib: ${p.bib}`;
+      document.getElementById("pCat").textContent = `Target: 500 KM + ${p.targetEg.toLocaleString("id-ID")} EG`;
+      const jb = document.getElementById("pJerseyBadge");
+      jb.textContent = p.jerseyPurchased
+        ? (currentLang === "en" ? "Merch Verified (+1 Pt)" : "Beli Jersey Terverifikasi (+1 Poin)")
+        : (currentLang === "en" ? "No Merch Purchase" : "Belum Beli Jersey");
+      jb.className = `badge ${p.jerseyPurchased ? "badge-gold" : "badge-slate"}`;
+
+      // Progress Bars
+      const kmPct = Math.min(100, (p.totalKmApproved / p.targetKm) * 100);
+      const egPct = Math.min(100, (p.totalEgApproved / p.targetEg) * 100);
+      document.getElementById("pKmText").textContent = `${fmtNum(p.totalKmApproved, 2)} / ${p.targetKm} KM`;
+      document.getElementById("pKmBar").style.width = `${kmPct}%`;
+      document.getElementById("pKmNote").textContent =
+        p.totalKmPending > 0
+          ? `+${fmtNum(p.totalKmPending, 2)} KM menunggu verifikasi panitia`
+          : kmPct >= 100 ? "Target jarak tercapai ✓" : `Kurang ${fmtNum(p.targetKm - p.totalKmApproved, 2)} KM lagi`;
+
+      document.getElementById("pEgText").textContent = `${fmtNum(p.totalEgApproved, 0)} / ${p.targetEg.toLocaleString("id-ID")} M`;
+      document.getElementById("pEgBar").style.width = `${egPct}%`;
+      document.getElementById("pEgNote").textContent =
+        p.totalEgPending > 0
+          ? `+${fmtNum(p.totalEgPending, 0)} EG menunggu verifikasi panitia`
+          : egPct >= 100 ? "Target EG tercapai ✓" : `Kurang ${fmtNum(p.targetEg - p.totalEgApproved, 0)} EG lagi`;
+
+      // Poin 1 / 1 / 1
+      document.getElementById("tileQual").classList.toggle("earned", p.points.qualification === 1);
+      document.getElementById("ptQualScore").textContent = `${p.points.qualification} / 1`;
+      document.getElementById("ptQualBadge").textContent = p.points.qualification === 1 ? "Lulus" : "Belum";
+      document.getElementById("ptQualBadge").className = `badge ${p.points.qualification === 1 ? "badge-green" : "badge-slate"}`;
+
+      document.getElementById("tileSoc").classList.toggle("earned", p.points.social === 1);
+      document.getElementById("ptSocScore").textContent = `${p.points.social} / 1`;
+      document.getElementById("ptSocBadge").textContent = p.socialStatus;
+      document.getElementById("ptSocBadge").className = `badge ${badgeClassForStatus(p.socialStatus)}`;
+
+      document.getElementById("tileMerch").classList.toggle("earned", p.points.merch === 1);
+      document.getElementById("ptMerchScore").textContent = `${p.points.merch} / 1`;
+      document.getElementById("ptMerchBadge").textContent = p.jerseyPurchased ? "Ya" : "Tidak";
+      document.getElementById("ptMerchBadge").className = `badge ${p.jerseyPurchased ? "badge-green" : "badge-slate"}`;
+      document.getElementById("ptMerchDesc").textContent = p.jerseyPurchased
+        ? `Cocok otomatis via ${p.jerseyMatchedBy || "PesananJersey"}`
+        : "Ditarik otomatis dari data pesanan jersey";
+
+      document.getElementById("pTotalPts").textContent = `${p.points.total} / 3`;
+      const certB = document.getElementById("pCertBadge");
+      certB.textContent = p.certStatus;
+      certB.className = `badge ${badgeClassForStatus(p.certStatus)}`;
+
+      const gpB = document.getElementById("pGpBadge");
+      gpB.textContent = p.grandPrizeStatus;
+      gpB.className = `badge ${badgeClassForStatus(p.grandPrizeStatus)}`;
+
+      // Official daily table
+      const tbody = document.getElementById("dailyTableBody");
+      const rowsHtml = (data.daily || []).map((d) => {
+        const links = d.stravaLinks.length
+          ? d.stravaLinks.map((u, idx) => `<a class="strava-pill" href="${escapeHtml(safeUrl(u))}" target="_blank" rel="noopener noreferrer">#${idx + 1}</a>`).join("")
+          : `<span style="opacity:.6">-</span>`;
+        const pendingTag = d.kmPending > 0 ? `<div style="font-size:10px;color:#fde68a;">(+${fmtNum(d.kmPending, 1)} pend)</div>` : "";
+        return `
+          <tr>
+            <td>${escapeHtml(d.date)}</td>
+            <td>${fmtNum(d.kmApproved, 1)}${pendingTag}</td>
+            <td>${fmtNum(d.egApproved, 0)}</td>
+            <td>${links}</td>
+          </tr>
+        `;
+      }).join("");
+      tbody.innerHTML = rowsHtml + `
+        <tr class="total-row">
+          <td>TOTAL</td>
+          <td>${fmtNum(p.totalKmApproved, 1)}</td>
+          <td>${fmtNum(p.totalEgApproved, 0)}</td>
+          <td>${p.certUnlocked ? "✓" : "-"}</td>
+        </tr>
+      `;
+
+      // Social media box
+      const socPill = document.getElementById("socStatusPill");
+      socPill.textContent = p.socialStatus;
+      socPill.className = `badge ${badgeClassForStatus(p.socialStatus)}`;
+      document.getElementById("inSocialUrl").value = p.socialLink || "";
+      document.getElementById("btnSubmitSoc").disabled = closed || p.socialStatus === "Approved";
+      document.getElementById("inSocialUrl").disabled = closed || p.socialStatus === "Approved";
+      document.getElementById("socCurrentLink").innerHTML = p.socialLink
+        ? `Link saat ini: <a href="${escapeHtml(safeUrl(p.socialLink))}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">Buka Link Postingan ↗</a>`
+        : "";
+
+      // Disable activity form if closed
+      document.getElementById("btnSubmitAct").disabled = closed;
+
+      // Logs list
+      const logs = data.logs || [];
+      document.getElementById("logCountBadge").textContent = `${logs.length} log`;
+      const logsWrap = document.getElementById("logsContainer");
+      if (logs.length === 0) {
+        logsWrap.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:13px;padding:18px 8px;">Belum ada aktivitas yang dilaporkan.</div>`;
+      } else {
+        logsWrap.innerHTML = logs.slice().reverse().map((l) => `
+          <div class="log-item">
+            <div class="log-item-main">
+              <strong>${escapeHtml(l.rideDate)} — ${fmtNum(l.km, 2)} KM • ${fmtNum(l.eg, 0)} EG</strong>
+              <div class="log-item-meta">
+                ${escapeHtml(l.idLog)} • HR: ${l.hrConfirmed ? "Ya" : "Tidak"} •
+                <a href="${escapeHtml(safeUrl(l.stravaUrl))}" target="_blank" rel="noopener noreferrer" style="color:#fc4c02;font-weight:700;text-decoration:none;">Buka Strava ↗</a>
+              </div>
+              ${l.adminNote ? `<div class="log-note" style="color:${l.status === 'Rejected' ? 'var(--danger)' : 'var(--muted)'};">Catatan panitia: ${escapeHtml(l.adminNote)}</div>` : ""}
+            </div>
+            <span class="badge ${badgeClassForStatus(l.status)}">${escapeHtml(l.status)}</span>
+          </div>
+        `).join("");
+      }
+
+      // E-Certificate box
+      const certHeaderBadge = document.getElementById("certHeaderBadge");
+      const lockBox = document.getElementById("certLockedBox");
+      const unlockBox = document.getElementById("certUnlockedBox");
+      if (p.certUnlocked) {
+        certHeaderBadge.textContent = "Terbuka ✓";
+        certHeaderBadge.className = "badge badge-green";
+        lockBox.classList.add("hidden");
+        unlockBox.classList.remove("hidden");
+        renderCertificateCanvas();
+      } else {
+        const remKm = Math.max(0, p.targetKm - p.totalKmApproved);
+        const remEg = Math.max(0, p.targetEg - p.totalEgApproved);
+        certHeaderBadge.textContent = "Terkunci";
+        certHeaderBadge.className = "badge badge-slate";
+        lockBox.classList.remove("hidden");
+        unlockBox.classList.add("hidden");
+        document.getElementById("certLockReason").textContent =
+          `Kurang ${fmtNum(remKm, 2)} KM dan ${fmtNum(remEg, 0)} EG terverifikasi (Approved) untuk membuka E-Sertifikat kategori ${p.category}.`;
+      }
+
+      // Refresh preview logo lokal jika panel terbuka
+      renderProgressCardCanvas();
+    }
+
+    async function handleActivitySubmit(e) {
+      e.preventDefault();
+      hideAlert("dashAlert");
+      if (!currentData) return;
+
+      const kmVal = parseFloat(document.getElementById("inKm").value);
+      const egVal = parseFloat(document.getElementById("inEg").value);
+      const stravaUrl = document.getElementById("inStrava").value.trim();
+      const hrConfirmed = document.getElementById("inHrConfirm").checked;
+
+      if (!/^https?:\/\/((www\.|m\.)?strava\.com\/(activities|routes)\/|strava\.app\.link\/)/i.test(stravaUrl)) {
+        showAlert("dashAlert", "Link Strava tidak valid. Gunakan link dari strava.com atau strava.app.link.", "error");
+        return;
+      }
+
+      if (isDemoMode) {
+        const newId = "LOG-DEMO-" + (currentData.logs.length + 1);
+        currentData.logs.push({
+          idLog: newId,
+          rideDate: selectedDate,
+          km: kmVal,
+          eg: egVal,
+          stravaUrl,
+          hrConfirmed,
+          status: "Pending",
+          adminNote: "Simulasi demo (menunggu verifikasi)",
+        });
+        const dayObj = currentData.daily.find((d) => d.date === selectedDate);
+        if (dayObj) {
+          dayObj.kmPending += kmVal;
+          dayObj.egPending += egVal;
+        }
+        currentData.participant.totalKmPending += kmVal;
+        currentData.participant.totalEgPending += egVal;
+        document.getElementById("activityForm").reset();
+        renderDashboard(currentData);
+        showAlert("dashAlert", `Demo: Aktivitas ${selectedDate} (${newId}) ditambahkan sebagai Pending.`, "success");
+        return;
+      }
+
+      const btn = document.getElementById("btnSubmitAct");
+      btn.disabled = true;
+      btn.textContent = currentLang === "en" ? "Submitting..." : "Mengirim...";
+
+      try {
+        const res = await apiPost({
+          action: "submit_activity",
+          query: lastQuery || currentData.participant.bib,
+          bib: currentData.participant.bib,
+          rideDate: selectedDate,
+          km: kmVal,
+          eg: egVal,
+          stravaUrl,
+          hrConfirmed,
+        });
+        if (!res.ok) throw new Error(res.error || "Gagal menyimpan aktivitas.");
+        currentData = res;
+        document.getElementById("activityForm").reset();
+        renderDashboard(res);
+        showAlert("dashAlert", res.message || "Aktivitas berhasil dilaporkan.", "success");
+        showToast("Terkirim ✓");
+      } catch (err) {
+        showAlert("dashAlert", err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = I18N[currentLang].btn_save_act;
+      }
+    }
+
+    async function handleSosmedSubmit(e) {
+      e.preventDefault();
+      hideAlert("dashAlert");
+      if (!currentData) return;
+      const socialUrl = document.getElementById("inSocialUrl").value.trim();
+
+      if (isDemoMode) {
+        currentData.participant.socialLink = socialUrl;
+        currentData.participant.socialStatus = "Pending";
+        renderDashboard(currentData);
+        showAlert("dashAlert", "Demo: Link media sosial disimpan sebagai Pending.", "success");
+        return;
+      }
+
+      const btn = document.getElementById("btnSubmitSoc");
+      btn.disabled = true;
+      btn.textContent = currentLang === "en" ? "Saving..." : "Menyimpan...";
+
+      try {
+        const res = await apiPost({
+          action: "submit_sosmed",
+          query: lastQuery || currentData.participant.bib,
+          bib: currentData.participant.bib,
+          socialUrl,
+        });
+        if (!res.ok) throw new Error(res.error || "Gagal menyimpan link media sosial.");
+        currentData = res;
+        renderDashboard(res);
+        showAlert("dashAlert", res.message || "Link media sosial tersimpan.", "success");
+      } catch (err) {
+        showAlert("dashAlert", err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = I18N[currentLang].btn_save_soc;
+      }
+    }
+
+    /* ========================================================================
+     * LOADER & RENDERER 4 LOGO ASLI (TANPA UBAH BENTUK / WARNA)
+     * ======================================================================== */
+
+    function preloadConfiguredLogos() {
+      Object.keys(CONFIG.CERT_LOGOS).forEach((key) => {
+        const src = CONFIG.CERT_LOGOS[key];
+        if (!src) return;
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          loadedLogos[key] = img;
+          if (currentData) {
+            if (currentData.participant.certUnlocked) renderCertificateCanvas();
+            renderProgressCardCanvas();
+          }
+        };
+        img.onerror = () => {
+          loadedLogos[key] = null;
+        };
+        img.src = src;
+      });
+    }
+
+    function loadLocalLogo(key, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          loadedLogos[key] = img;
+          if (currentData && currentData.participant.certUnlocked) renderCertificateCanvas();
+          renderProgressCardCanvas();
+          showToast(`Logo "${key}" terpasang di preview ✓`);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Menggambar gambar logo dengan proporsi ASLI (contain) tanpa distorsi atau perubahan warna
+    function drawImageContain(ctx, img, x, y, boxW, boxH, align = "center") {
+      if (!img || !img.naturalWidth || !img.naturalHeight) return false;
+      const ratio = Math.min(boxW / img.naturalWidth, boxH / img.naturalHeight);
+      const dw = img.naturalWidth * ratio;
+      const dh = img.naturalHeight * ratio;
+      let dx = x + (boxW - dw) / 2;
+      if (align === "left") dx = x;
+      if (align === "right") dx = x + (boxW - dw);
+      const dy = y + (boxH - dh) / 2;
+      ctx.drawImage(img, dx, dy, dw, dh);
+      return true;
+    }
+
+    function drawTopoBackdrop(ctx, w, h) {
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.42, 60, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+      grad.addColorStop(0, "#1d4a29");
+      grad.addColorStop(0.55, "#15361d");
+      grad.addColorStop(1, "#0d2112");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Garis kontur topografi halus (dekoratif, tidak menyentuh warna/bentuk logo)
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.045)";
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 8; i++) {
+        ctx.beginPath();
+        const baseY = h * 0.14 + i * (h * 0.1);
+        for (let x = 0; x <= w; x += 28) {
+          const y = baseY + Math.sin(x * 0.0045 + i * 1.1) * 34 + Math.cos(x * 0.002 + i) * 18;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawSponsorFooter(ctx, w, footerY, footerH) {
+      // Bar sponsor bersih agar logo sponsor warna putih/terang maupun berwarna tetap jelas
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,255,255,0.18)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(86, footerY - 12);
+      ctx.lineTo(w - 86, footerY - 12);
+      ctx.stroke();
+
+      const has1 = Boolean(loadedLogos.sponsor1);
+      const has2 = Boolean(loadedLogos.sponsor2);
+
+      if (has1 && has2) {
+        drawImageContain(ctx, loadedLogos.sponsor1, 90, footerY, (w - 220) * 0.56, footerH, "left");
+        drawImageContain(ctx, loadedLogos.sponsor2, 90 + (w - 220) * 0.58 + 20, footerY, (w - 220) * 0.42, footerH, "right");
+      } else if (has1) {
+        drawImageContain(ctx, loadedLogos.sponsor1, 96, footerY, w - 192, footerH, "center");
+      } else if (has2) {
+        drawImageContain(ctx, loadedLogos.sponsor2, 96, footerY, w - 192, footerH, "center");
+      } else {
+        ctx.fillStyle = "rgba(255,255,255,0.48)";
+        ctx.font = '600 20px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.textAlign = "center";
+        ctx.fillText("SLOT LOGO SPONSOR ASLI (./assets/logo-sponsor-1.png)", w / 2, footerY + footerH / 2 + 7);
+      }
+      ctx.restore();
+    }
+
+    function renderCertificateCanvas() {
+      if (!currentData || !currentData.participant.certUnlocked) return;
+      const p = currentData.participant;
+      const canvas = document.getElementById("certCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      drawTopoBackdrop(ctx, w, h);
+
+      // Frame ganda emas tipis
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.72)";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(42, 42, w - 84, h - 84);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(58, 58, w - 116, h - 116);
+
+      // 2 Logo Atas (SUMMIT kiri atas, MM kanan atas) — bentuk & warna asli
+      if (!drawImageContain(ctx, loadedLogos.summit, 96, 86, 260, 140, "left")) {
+        ctx.fillStyle = "rgba(255,255,255,0.75)";
+        ctx.font = '800 32px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.textAlign = "left";
+        ctx.fillText("5500 SUMMIT", 100, 152);
+        ctx.font = '500 16px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillStyle = "rgba(255,255,255,0.5)";
+        ctx.fillText("(./assets/logo-summit.png)", 100, 180);
+      }
+
+      if (!drawImageContain(ctx, loadedLogos.mm, w - 356, 86, 260, 140, "right")) {
+        ctx.fillStyle = "rgba(255,255,255,0.75)";
+        ctx.font = '800 32px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.textAlign = "right";
+        ctx.fillText("LOGO MM", w - 100, 152);
+        ctx.font = '500 16px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillStyle = "rgba(255,255,255,0.5)";
+        ctx.fillText("(./assets/logo-mm.png)", w - 100, 180);
+      }
+
+      // Judul Sertifikat
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#facc15";
+      ctx.font = '700 22px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText("E - C E R T I F I C A T E   O F   A C H I E V E M E N T", w / 2, 290);
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+      ctx.font = '500 28px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText("Sertifikat ini diberikan dengan bangga kepada", w / 2, 355);
+
+      // Nama Peserta (skala otomatis agar nama panjang tidak terpotong)
+      const displayName = String(p.name || "-").toUpperCase();
+      let nameSize = 76;
+      ctx.font = `800 ${nameSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+      while (ctx.measureText(displayName).width > w - 260 && nameSize > 40) {
+        nameSize -= 4;
+        ctx.font = `800 ${nameSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+      }
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(displayName, w / 2, 462);
+
+      // Garis bawah emas
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(w / 2 - 280, 496);
+      ctx.lineTo(w / 2 + 280, 496);
+      ctx.stroke();
+
+      // E-Bib & Kategori
+      ctx.fillStyle = "#bbf7d0";
+      ctx.font = '700 26px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(`NO. E-BIB: ${p.bib}   •   KATEGORI: 500 KM + ${p.targetEg.toLocaleString("id-ID")} EG`, w / 2, 548);
+
+      // Kalimat pengakuan
+      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+      ctx.font = '500 25px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText("Telah berhasil menyelesaikan tantangan bersepeda virtual 5500 SUMMIT 2026", w / 2, 622);
+      ctx.fillText("periode 26 – 30 Desember 2026 dengan capaian terverifikasi:", w / 2, 662);
+
+      // Kotak Statistik KM & EG
+      const drawStatPill = (cx, cy, label, value) => {
+        const bw = 360;
+        const bh = 122;
+        ctx.fillStyle = "rgba(255, 255, 255, 0.1)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+        ctx.lineWidth = 2;
+        roundRect(ctx, cx - bw / 2, cy, bw, bh, 22);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+        ctx.font = '700 18px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(label, cx, cy + 40);
+
+        ctx.fillStyle = "#facc15";
+        ctx.font = '800 44px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(value, cx, cy + 92);
+      };
+
+      drawStatPill(w / 2 - 210, 706, "TOTAL JARAK", `${fmtNum(p.totalKmApproved, 2)} KM`);
+      drawStatPill(w / 2 + 210, 706, "TOTAL ELEVATION GAIN", `${fmtNum(p.totalEgApproved, 0)} M`);
+
+      // Footer sponsor & nomor sertifikat
+      ctx.fillStyle = "rgba(255, 255, 255, 0.56)";
+      ctx.font = '600 17px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign = "center";
+      ctx.fillText(`ID Sertifikat: CERT-${p.bib}   •   Terverifikasi Sistem 5500 SUMMIT 2026`, w / 2, 878);
+
+      drawSponsorFooter(ctx, w, 922, 118);
+    }
+
+    function renderProgressCardCanvas() {
+      if (!currentData) return;
+      const p = currentData.participant;
+      const canvas = document.getElementById("progressCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      drawTopoBackdrop(ctx, w, h);
+
+      // Header 2 logo atas
+      if (!drawImageContain(ctx, loadedLogos.summit, 72, 68, 250, 130, "left")) {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '800 32px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.textAlign = "left";
+        ctx.fillText("5500 SUMMIT", 76, 138);
+      }
+      if (!drawImageContain(ctx, loadedLogos.mm, w - 322, 68, 250, 130, "right")) {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '800 28px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.textAlign = "right";
+        ctx.fillText("LOGO MM", w - 76, 138);
+      }
+
+      // Identitas peserta
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#facc15";
+      ctx.font = '700 22px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(`PROGRESS CARD  •  ${p.category}`, w / 2, 260);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = '800 44px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(String(p.name || "-").toUpperCase(), w / 2, 318);
+      ctx.fillStyle = "rgba(255,255,255,0.72)";
+      ctx.font = '600 22px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(`No. E-Bib: ${p.bib}`, w / 2, 358);
+
+      // Tabel harian vertikal persis seperti template resmi hijau
+      const startX = 92;
+      const tableW = w - 184;
+      const col1 = tableW * 0.42;
+      const col2 = tableW * 0.29;
+      const startY = 415;
+      const rowH = 112;
+
+      ctx.strokeStyle = "rgba(255,255,255,0.75)";
+      ctx.lineWidth = 3;
+
+      // Garis vertikal pemisah kolom
+      ctx.beginPath();
+      ctx.moveTo(startX + col1, startY);
+      ctx.lineTo(startX + col1, startY + rowH * 7);
+      ctx.moveTo(startX + col1 + col2, startY);
+      ctx.lineTo(startX + col1 + col2, startY + rowH * 7);
+      ctx.stroke();
+
+      // Header tabel
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = '800 32px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText("K M", startX + col1 + col2 / 2, startY + 66);
+      ctx.fillText("E G", startX + col1 + col2 + (tableW - col1 - col2) / 2, startY + 66);
+
+      ctx.beginPath();
+      ctx.moveTo(startX, startY + rowH);
+      ctx.lineTo(startX + tableW, startY + rowH);
+      ctx.stroke();
+
+      // 5 baris tanggal + 1 baris TOTAL
+      (currentData.daily || []).forEach((d, idx) => {
+        const y = startY + rowH * (idx + 1);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '700 34px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(d.date, startX + 26, y + 68);
+
+        ctx.textAlign = "center";
+        ctx.font = '700 36px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(d.kmApproved > 0 ? fmtNum(d.kmApproved, 1) : "-", startX + col1 + col2 / 2, y + 68);
+        ctx.fillText(d.egApproved > 0 ? fmtNum(d.egApproved, 0) : "-", startX + col1 + col2 + (tableW - col1 - col2) / 2, y + 68);
+
+        ctx.beginPath();
+        ctx.moveTo(startX, y + rowH);
+        ctx.lineTo(startX + tableW, y + rowH);
+        ctx.stroke();
+      });
+
+      const totY = startY + rowH * 6;
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#facc15";
+      ctx.font = '800 36px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText("T O T A L", startX + 26, totY + 68);
+      ctx.textAlign = "center";
+      ctx.fillText(fmtNum(p.totalKmApproved, 1), startX + col1 + col2 / 2, totY + 68);
+      ctx.fillText(fmtNum(p.totalEgApproved, 0), startX + col1 + col2 + (tableW - col1 - col2) / 2, totY + 68);
+
+      drawSponsorFooter(ctx, w, 1228, 86);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function downloadCanvas(canvasId, filename) {
+      try {
+        const canvas = document.getElementById(canvasId);
+        const link = document.createElement("a");
+        link.download = filename;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("Berhasil mengunduh PNG ✓");
+      } catch (err) {
+        showAlert(
+          "dashAlert",
+          "Gagal mengekspor gambar karena pembatasan keamanan logo lintas domain. Simpan 4 file logo di folder ./assets/ repo GitHub Pages yang sama.",
+          "error"
+        );
+      }
+    }
+
+    function downloadCertificate() {
+      if (!currentData || !currentData.participant.certUnlocked) return;
+      renderCertificateCanvas();
+      downloadCanvas("certCanvas", `E-Sertifikat-5500SUMMIT2026-${currentData.participant.bib}.png`);
+    }
+
+    function downloadProgressCard() {
+      if (!currentData) return;
+      renderProgressCardCanvas();
+      downloadCanvas("progressCanvas", `ProgressCard-5500SUMMIT2026-${currentData.participant.bib}.png`);
+    }
+
+    // INIT
+    (function init() {
+      renderDatePills();
+      updateDeadlineBadge();
+      setLanguage(currentLang);
+      preloadConfiguredLogos();
+
+      if (isDemoMode) {
+        document.getElementById("demoBanner").classList.remove("hidden");
+      } else {
+        const saved = localStorage.getItem("summit26_last_query");
+        if (saved) {
+          document.getElementById("lookupInput").value = saved;
+        }
+      }
+
+      if (new URLSearchParams(window.location.search).get("preview") === "1") {
+        document.getElementById("logoTester").open = true;
+      }
+    })();
+  </script>
+</body>
+</html>
