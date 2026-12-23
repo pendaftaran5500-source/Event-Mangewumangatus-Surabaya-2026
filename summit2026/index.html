@@ -938,7 +938,7 @@
       <div class="hero-copy">
         <div class="hero-pill" data-i18n="hero_pill">26 – 30 Desember 2026 • Virtual Endurance</div>
         <h1 data-i18n="hero_title">Lapor Aktivitas 5500 SUMMIT</h1>
-        <p data-i18n="hero_desc">Selesaikan total 500 KM dan 500 EG / 5000 EG sesuai kategorimu dalam 5 hari (bebas cicil atau langsung). Wajib menyertakan link Strava dengan Heart Rate (HR) Monitor aktif.</p>
+        <p data-i18n="hero_desc">Selesaikan total 500 KM dan 500 EG / 5000 EG sesuai kategorimu dalam 5 hari (bebas cicil atau langsung). Wajib menyertakan link Strava publik. Heart Rate (HR) Monitor tidak wajib untuk E-Sertifikat, tetapi tetap wajib untuk Grand Prize.</p>
       </div>
       <div class="deadline-box">
         <small data-i18n="deadline_lbl">Batas Akhir Input</small>
@@ -1050,7 +1050,7 @@
           <section class="card">
             <div class="card-header">
               <h2 data-i18n="act_form_title">Input Aktivitas Harian</h2>
-              <span class="badge badge-green" data-i18n="hr_req">HR Monitor Wajib</span>
+              <span class="badge badge-green" data-i18n="hr_req">HR Wajib utk Grand Prize</span>
             </div>
             <form onsubmit="handleActivitySubmit(event)" id="activityForm">
               <div class="field">
@@ -1073,8 +1073,8 @@
                 <small style="color:var(--muted);font-size:11.5px;display:block;margin-top:4px;" data-i18n="strava_hint">Mendukung link <code>strava.com/activities/...</code> maupun shortlink <code>strava.app.link/...</code>.</small>
               </div>
               <label class="check-card">
-                <input type="checkbox" id="inHrConfirm" required />
-                <span data-i18n="hr_confirm">Saya memastikan aktivitas Strava bersifat publik dan memiliki grafik <strong>Heart Rate (HR) Monitor</strong> yang aktif selama bersepeda.</span>
+                <input type="checkbox" id="inHrConfirm" />
+                <span data-i18n="hr_confirm">Aktivitas Strava saya memiliki grafik <strong>Heart Rate (HR) Monitor</strong> aktif <em>(wajib untuk Grand Prize; tanpa HR tetap bisa unduh E-Sertifikat jika 500 KM & EG terpenuhi)</em>.</span>
               </label>
               <button type="submit" class="btn btn-primary" style="width:100%;" id="btnSubmitAct" data-i18n="btn_save_act">Kirim Laporan Aktivitas</button>
             </form>
@@ -1252,7 +1252,7 @@
         nav_reg: "Pendaftaran",
         hero_pill: "26 – 30 Desember 2026 • Virtual Endurance",
         hero_title: "Lapor Aktivitas 5500 SUMMIT",
-        hero_desc: "Selesaikan total 500 KM dan 500 EG / 5000 EG sesuai kategorimu dalam 5 hari (bebas cicil atau langsung). Wajib menyertakan link Strava dengan Heart Rate (HR) Monitor aktif.",
+        hero_desc: "Selesaikan total 500 KM dan 500 EG / 5000 EG sesuai kategorimu dalam 5 hari (bebas cicil atau langsung). Wajib menyertakan link Strava publik. Heart Rate (HR) Monitor tidak wajib untuk E-Sertifikat, tetapi tetap wajib untuk Grand Prize.",
         deadline_lbl: "Batas Akhir Input",
         lookup_title: "Cek Profil Peserta",
         lookup_desc: "Masukkan No E-Bib (contoh: SMT26-0001), Email, atau Nomor WhatsApp yang terdaftar.",
@@ -1270,12 +1270,12 @@
         lbl_cert_stat: "E-Sertifikat:",
         lbl_gp_stat: "Grand Prize (Internal):",
         act_form_title: "Input Aktivitas Harian",
-        hr_req: "HR Monitor Wajib",
+        hr_req: "HR Wajib utk Grand Prize",
         lbl_date: "Pilih Tanggal Bersepeda (26 – 30 Des 2026) *",
         lbl_km: "Jarak (KM) *",
         lbl_eg: "Elevation Gain (EG / meter) *",
         lbl_strava: "Link Aktivitas Strava *",
-        hr_confirm: "Saya memastikan aktivitas Strava bersifat publik dan memiliki grafik Heart Rate (HR) Monitor yang aktif selama bersepeda.",
+        hr_confirm: "Aktivitas Strava saya memiliki grafik Heart Rate (HR) Monitor aktif (wajib untuk Grand Prize; tanpa HR tetap bisa unduh E-Sertifikat jika 500 KM & EG terpenuhi).",
         btn_save_act: "Kirim Laporan Aktivitas",
         log_title: "Riwayat Aktivitas Terkirim",
         table_title: "Rekap Harian 5500 SUMMIT",
@@ -1298,7 +1298,7 @@
         nav_reg: "Registration",
         hero_pill: "December 26 – 30, 2026 • Virtual Endurance",
         hero_title: "5500 SUMMIT Activity Report",
-        hero_desc: "Complete a total of 500 KM and 500 EG / 5000 EG based on your category within 5 days (flexible rides). Valid Strava link with active Heart Rate (HR) Monitor is required.",
+        hero_desc: "Complete a total of 500 KM and 500 EG / 5000 EG based on your category within 5 days (flexible rides). Public Strava link is required. Heart Rate (HR) Monitor is optional for E-Certificate, but remains mandatory for the Grand Prize.",
         deadline_lbl: "Submission Deadline",
         lookup_title: "Find Participant Profile",
         lookup_desc: "Enter your registered E-Bib Number (e.g., SMT26-0001), Email, or WhatsApp number.",
@@ -1316,12 +1316,12 @@
         lbl_cert_stat: "E-Certificate:",
         lbl_gp_stat: "Grand Prize (Internal):",
         act_form_title: "Submit Daily Activity",
-        hr_req: "HR Monitor Required",
+        hr_req: "HR Required for Grand Prize",
         lbl_date: "Select Ride Date (Dec 26 – 30, 2026) *",
         lbl_km: "Distance (KM) *",
         lbl_eg: "Elevation Gain (EG / meters) *",
         lbl_strava: "Strava Activity Link *",
-        hr_confirm: "I confirm my Strava activity is public and includes active Heart Rate (HR) Monitor data.",
+        hr_confirm: "My Strava activity includes active Heart Rate (HR) Monitor data (required for Grand Prize; E-Certificate is still unlocked without HR once 500 KM & EG targets are met).",
         btn_save_act: "Submit Activity Log",
         log_title: "Submitted Activity Logs",
         table_title: "5500 SUMMIT Daily Summary",
@@ -1613,6 +1613,13 @@
     function renderDashboard(data) {
       const p = data.participant;
       const closed = Boolean(data.isClosed) || Date.now() > new Date(CONFIG.DEADLINE_ISO).getTime();
+
+      // Aturan E-Sertifikat: terbuka jika 500 KM & target EG terverifikasi terpenuhi (tanpa wajib HR)
+      const targetMet = Number(p.totalKmApproved || 0) >= Number(p.targetKm || 500) && Number(p.totalEgApproved || 0) >= Number(p.targetEg || 500);
+      p.certUnlocked = Boolean(p.certUnlocked) || targetMet;
+      if (p.certUnlocked && (!p.certStatus || String(p.certStatus).toLowerCase() === "belum")) {
+        p.certStatus = "Berhak";
+      }
 
       document.getElementById("lookupCard").classList.add("hidden");
       document.getElementById("dashboard").classList.remove("hidden");
