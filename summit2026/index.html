@@ -1881,13 +1881,27 @@
         if (!src) return;
         const img = new Image();
         img.crossOrigin = "anonymous";
-        img.onload = () => {
-          loadedLogos[key] = img;
-          if (currentData) {
-            if (currentData.participant.certUnlocked) renderCertificateCanvas();
-            renderProgressCardCanvas();
-          }
-        };
+             img.onload = () => {
+       loadedLogos[key] = img;
+       if (key.startsWith("sponsor")) {
+         const idx = Number(key.replace("sponsor", "")) - 1;
+         const footerImg = document.querySelectorAll(".sponsor-logos img")[idx];
+         if (footerImg) {
+           try {
+             const box = getTrimmedLogoBox(img);
+             const c = document.createElement("canvas");
+             c.width = box.sw;
+             c.height = box.sh;
+             c.getContext("2d").drawImage(img, box.sx, box.sy, box.sw, box.sh, 0, 0, box.sw, box.sh);
+             footerImg.src = c.toDataURL("image/png");
+           } catch (_) {}
+         }
+       }
+       if (currentData) {
+         if (currentData.participant.certUnlocked) renderCertificateCanvas();
+         renderProgressCardCanvas();
+       }
+     };
         img.onerror = () => {
           loadedLogos[key] = null;
         };
