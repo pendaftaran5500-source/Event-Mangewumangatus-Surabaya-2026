@@ -1967,13 +1967,13 @@
         loadedLogos.sponsor5,
       ].filter(Boolean);
 
-      const logoY = footerY + 22;
-      const logoH = footerH - 22;
+      const padX = 48;
+      const gap = 24;
+      const totalW = w - padX * 2;
+      const logoY = footerY + 52;
+      const logoH = footerH - 68; // ~142 px
 
       if (sponsors.length > 0) {
-        const padX = 90;
-        const gap = w < 1200 ? 22 : 28;
-        const totalW = w - padX * 2;
         const slotW = (totalW - gap * (sponsors.length - 1)) / sponsors.length;
 
         sponsors.forEach((img, idx) => {
