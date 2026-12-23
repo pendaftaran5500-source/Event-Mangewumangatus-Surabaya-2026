@@ -98,7 +98,7 @@
       object-fit: contain;
       display: block;
       border-radius: 10px;
-      /* Jika logo-summit.jpg berwarna putih/terang, hapus tanda komentar pada 2 baris di bawah: */
+      /* Jika logo-summit.png berwarna putih/terang, hapus tanda komentar pada 2 baris di bawah: */
       /* background: var(--forest); */
       /* padding: 4px 8px; */
     }
@@ -1238,6 +1238,11 @@
         sponsor4: "./assets/logo-sponsor-4.png",
         sponsor5: "./assets/logo-sponsor-5.png",
       },
+
+      // Tema pita sponsor bawah di E-Sertifikat Konsep C Varian 1:
+      // "dark" = hijau gelap (#09170d) untuk logo putih/terang
+      // "light" = krem terang (#faf8f2) untuk logo gelap/hitam/berlatar putih
+      CERT_SPONSOR_THEME: "dark",
     };
 
     const I18N = {
@@ -1983,115 +1988,539 @@
       ctx.restore();
     }
 
+    // Helper teks dengan jarak antar huruf (aman di semua browser HP)
+    function drawTrackedText(ctx, text, x, y, spacing = 0, align = "left") {
+      const s = String(text || "");
+      if (!spacing || s.length <= 1) {
+        ctx.textAlign = align;
+        ctx.fillText(s, x, y);
+        return;
+      }
+      const chars = Array.from(s);
+      const widths = chars.map((ch) => ctx.measureText(ch).width);
+      const totalW = widths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
+      let cursorX = x;
+      if (align === "center") cursorX = x - totalW / 2;
+      else if (align === "right") cursorX = x - totalW;
+      ctx.textAlign = "left";
+      chars.forEach((ch, idx) => {
+        ctx.fillText(ch, cursorX, y);
+        cursorX += widths[idx] + spacing;
+      });
+    }
+
+    // Helper bungkus baris teks agar nama panjang/deskripsi tidak terpotong
+    function wrapCanvasLines(ctx, text, maxWidth, maxLines = 3) {
+      const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return ["-"];
+      const lines = [];
+      let line = "";
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? `${line} ${words[i]}` : words[i];
+        if (ctx.measureText(test).width <= maxWidth || !line) {
+          line = test;
+        } else {
+          lines.push(line);
+          line = words[i];
+          if (lines.length === maxLines - 1) {
+            const rest = words.slice(i).join(" ");
+            lines.push(rest);
+            return lines;
+          }
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    // Grafik dinamis profil 5 hari peserta di panel emas Konsep C Varian 1
+    function drawSummitProfileChart(ctx, x, y, w, h, dailyArr) {
+      const days = Array.isArray(dailyArr) && dailyArr.length > 0
+        ? dailyArr.slice(0, 5)
+        : [
+            { date: "26.12.26", egApproved: 0, kmApproved: 0 },
+            { date: "27.12.26", egApproved: 0, kmApproved: 0 },
+            { date: "28.12.26", egApproved: 0, kmApproved: 0 },
+            { date: "29.12.26", egApproved: 0, kmApproved: 0 },
+            { date: "30.12.26", egApproved: 0, kmApproved: 0 },
+          ];
+
+      const egVals = days.map((d) => Math.max(0, Number(d.egApproved || 0)));
+      const useKm = egVals.every((v) => v === 0);
+      const vals = useKm ? days.map((d) => Math.max(0, Number(d.kmApproved || 0))) : egVals;
+      const maxVal = Math.max(...vals, 1);
+
+      const baseY = y + h;
+      const topPad = 14;
+      const plotH = h - topPad;
+      const padX = 16;
+      const stepX = vals.length > 1 ? (w - padX * 2) / (vals.length - 1) : 0;
+
+      const pts = vals.map((v, idx) => ({
+        px: x + padX + idx * stepX,
+        py: baseY - (v / maxVal) * plotH,
+        label: String(days[idx].date || "").slice(0, 2) || `${idx + 1}`,
+      }));
+
+      ctx.save();
+      // Garis acuan tipis horizontal
+      ctx.strokeStyle = "rgba(16, 39, 23, 0.16)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x, baseY);
+      ctx.lineTo(x + w, baseY);
+      ctx.stroke();
+
+      // Garis putus-putus vertikal tipis tiap hari
+      ctx.setLineDash([4, 5]);
+      ctx.strokeStyle = "rgba(16, 39, 23, 0.13)";
+      pts.forEach((pt) => {
+        ctx.beginPath();
+        ctx.moveTo(pt.px, y);
+        ctx.lineTo(pt.px, baseY);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // Area bayangan di bawah kurva elevasi
+      ctx.beginPath();
+      ctx.moveTo(pts[0].px, baseY);
+      pts.forEach((pt) => ctx.lineTo(pt.px, pt.py));
+      ctx.lineTo(pts[pts.length - 1].px, baseY);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(14, 36, 20, 0.18)";
+      ctx.fill();
+
+      // Garis utama profil elevasi
+      ctx.beginPath();
+      pts.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.px, pt.py);
+        else ctx.lineTo(pt.px, pt.py);
+      });
+      ctx.strokeStyle = "#102717";
+      ctx.lineWidth = 5;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      // Titik tiap hari + label tanggal singkat
+      ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign = "center";
+      pts.forEach((pt) => {
+        ctx.beginPath();
+        ctx.arc(pt.px, pt.py, 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#102717";
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "#efd384";
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(14, 36, 20, 0.62)";
+        ctx.fillText(pt.label, pt.px, baseY + 23);
+      });
+      ctx.restore();
+    }
+
+    // Pita sponsor penuh 1 baris (Konsep C Varian 1)
+    function drawCertSponsorFooter(ctx, w, footerY, footerH) {
+      const isLight = CONFIG.CERT_SPONSOR_THEME === "light";
+      const bg = isLight ? "#faf8f2" : "#09170d";
+      const borderCol = isLight ? "rgba(212, 175, 55, 0.72)" : "rgba(235, 208, 130, 0.62)";
+      const labelCol = isLight ? "#4a5e50" : "rgba(243, 220, 151, 0.85)";
+
+      ctx.save();
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, footerY, w, footerH);
+
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, footerY);
+      ctx.lineTo(w, footerY);
+      ctx.stroke();
+
+      const labelText = currentLang === "en" ? "SPONSORED BY" : "DISPONSORI OLEH";
+      ctx.fillStyle = labelCol;
+      ctx.font = '800 18px "Plus Jakarta Sans", Arial, sans-serif';
+      drawTrackedText(ctx, labelText, w / 2, footerY + 42, 4, "center");
+
+      const sponsors = [
+        loadedLogos.sponsor1,
+        loadedLogos.sponsor2,
+        loadedLogos.sponsor3,
+        loadedLogos.sponsor4,
+        loadedLogos.sponsor5,
+      ].filter(Boolean);
+
+      const padX = 80;
+      const gap = 32;
+      const totalW = w - padX * 2;
+      const logoY = footerY + 62;
+      const logoH = footerH - 88; // ~88 px untuk area logo dengan margin bawah aman
+
+      if (sponsors.length > 0) {
+        const slotW = (totalW - gap * (sponsors.length - 1)) / sponsors.length;
+        sponsors.forEach((img, idx) => {
+          const x = padX + idx * (slotW + gap);
+          drawImageContain(ctx, img, x, logoY, slotW, logoH, "center");
+        });
+      } else {
+        const slotW = (totalW - gap * 4) / 5;
+        for (let i = 0; i < 5; i++) {
+          const x = padX + i * (slotW + gap);
+          ctx.fillStyle = isLight ? "#e5e0d2" : "rgba(255, 255, 255, 0.11)";
+          ctx.strokeStyle = isLight ? "#d5cebd" : "rgba(255, 255, 255, 0.16)";
+          ctx.lineWidth = 2;
+          roundRect(ctx, x, logoY + 8, slotW, logoH - 16, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = isLight ? "#203b28" : "rgba(255, 255, 255, 0.85)";
+          ctx.font = '800 18px "Plus Jakarta Sans", Arial, sans-serif';
+          ctx.textAlign = "center";
+          ctx.fillText(`SPONSOR ${i + 1}`, x + slotW / 2, logoY + logoH / 2 + 6);
+        }
+      }
+      ctx.restore();
+    }
+
     function renderCertificateCanvas() {
       if (!currentData || !currentData.participant.certUnlocked) return;
       const p = currentData.participant;
       const canvas = document.getElementById("certCanvas");
       const ctx = canvas.getContext("2d");
-      const w = canvas.width;
-      const h = canvas.height;
+      const w = canvas.width;  // 1600
+      const h = canvas.height; // 1131
+      const isEn = currentLang === "en";
 
-      drawTopoBackdrop(ctx, w, h);
+      // Dimensi Konsep C Varian 1 (64% hijau / 36% emas + pita sponsor penuh 176 px)
+      const splitX = 1024;
+      const footerH = 176;
+      const splitH = h - footerH; // 955
 
-      // Frame ganda emas tipis
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.72)";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(42, 42, w - 84, h - 84);
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(58, 58, w - 116, h - 116);
+      ctx.clearRect(0, 0, w, h);
+      ctx.textBaseline = "alphabetic";
 
-      // 2 Logo Atas (SUMMIT kiri atas, MM kanan atas) — bentuk & warna asli
-      if (!drawImageContain(ctx, loadedLogos.summit, 96, 86, 260, 140, "left")) {
-        ctx.fillStyle = "rgba(255,255,255,0.75)";
-        ctx.font = '800 32px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.textAlign = "left";
-        ctx.fillText("5500 SUMMIT", 100, 152);
-        ctx.font = '500 16px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillStyle = "rgba(255,255,255,0.5)";
-        ctx.fillText("(./assets/logo-summit.png)", 100, 180);
-      }
-
-      if (!drawImageContain(ctx, loadedLogos.mm, w - 356, 86, 260, 140, "right")) {
-        ctx.fillStyle = "rgba(255,255,255,0.75)";
-        ctx.font = '800 32px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.textAlign = "right";
-        ctx.fillText("LOGO MM", w - 100, 152);
-        ctx.font = '500 16px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillStyle = "rgba(255,255,255,0.5)";
-        ctx.fillText("(./assets/logo-mm.png)", w - 100, 180);
-      }
-
-      // Judul Sertifikat
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#facc15";
-      ctx.font = '700 22px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText("E - C E R T I F I C A T E   O F   A C H I E V E M E N T", w / 2, 290);
-
-      ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
-      ctx.font = '500 28px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText("Sertifikat ini diberikan dengan bangga kepada", w / 2, 355);
-
-      // Nama Peserta (skala otomatis agar nama panjang tidak terpotong)
-      const displayName = String(p.name || "-").toUpperCase();
-      let nameSize = 76;
-      ctx.font = `800 ${nameSize}px "Plus Jakarta Sans", Arial, sans-serif`;
-      while (ctx.measureText(displayName).width > w - 260 && nameSize > 40) {
-        nameSize -= 4;
-        ctx.font = `800 ${nameSize}px "Plus Jakarta Sans", Arial, sans-serif`;
-      }
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText(displayName, w / 2, 462);
-
-      // Garis bawah emas
-      ctx.strokeStyle = "#d4af37";
-      ctx.lineWidth = 3;
+      // 1) PANEL KIRI — Hijau Hutan + Siluet Pegunungan
+      ctx.save();
       ctx.beginPath();
-      ctx.moveTo(w / 2 - 280, 496);
-      ctx.lineTo(w / 2 + 280, 496);
+      ctx.rect(0, 0, splitX, splitH);
+      ctx.clip();
+
+      const leftGrad = ctx.createLinearGradient(0, 0, splitX, splitH);
+      leftGrad.addColorStop(0, "#1c4a2a");
+      leftGrad.addColorStop(0.55, "#12331c");
+      leftGrad.addColorStop(1, "#0d2414");
+      ctx.fillStyle = leftGrad;
+      ctx.fillRect(0, 0, splitX, splitH);
+
+      // Cahaya halus di pojok kiri atas agar panel tidak datar
+      const glow = ctx.createRadialGradient(220, 180, 40, 220, 180, 620);
+      glow.addColorStop(0, "rgba(130, 210, 152, 0.10)");
+      glow.addColorStop(1, "rgba(130, 210, 152, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, splitX, splitH);
+
+      // Lapis belakang siluet gunung (ditempatkan di bawah area teks ID agar terbaca bersih)
+      ctx.beginPath();
+      ctx.moveTo(0, splitH);
+      ctx.lineTo(186, 834);
+      ctx.lineTo(340, 884);
+      ctx.lineTo(576, 762);
+      ctx.lineTo(778, 862);
+      ctx.lineTo(912, 800);
+      ctx.lineTo(splitX, 864);
+      ctx.lineTo(splitX, splitH);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(143, 211, 164, 0.12)";
+      ctx.fill();
+
+      // Lapis depan siluet gunung + garis kontur emas tipis
+      ctx.beginPath();
+      ctx.moveTo(0, splitH);
+      ctx.lineTo(160, 876);
+      ctx.lineTo(324, 912);
+      ctx.lineTo(548, 806);
+      ctx.lineTo(744, 892);
+      ctx.lineTo(892, 838);
+      ctx.lineTo(splitX, 898);
+      ctx.lineTo(splitX, splitH);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(143, 211, 164, 0.10)";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(0, splitH);
+      ctx.lineTo(186, 834);
+      ctx.lineTo(340, 884);
+      ctx.lineTo(576, 762);
+      ctx.lineTo(778, 862);
+      ctx.lineTo(912, 800);
+      ctx.lineTo(splitX, 864);
+      ctx.strokeStyle = "rgba(230, 201, 120, 0.34)";
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = "round";
+      ctx.stroke();
+      ctx.restore();
+
+      // 2) PANEL KANAN — Emas Hangat + Garis Kontur Topografi
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(splitX, 0, w - splitX, splitH);
+      ctx.clip();
+
+      const rightGrad = ctx.createLinearGradient(splitX, 0, w, splitH);
+      rightGrad.addColorStop(0, "#efd384");
+      rightGrad.addColorStop(0.55, "#dfbd60");
+      rightGrad.addColorStop(1, "#c89b35");
+      ctx.fillStyle = rightGrad;
+      ctx.fillRect(splitX, 0, w - splitX, splitH);
+
+      // Kurva topografi halus
+      ctx.strokeStyle = "rgba(16, 39, 23, 0.11)";
+      ctx.lineWidth = 2.5;
+      const topoOffsets = [150, 355, 570, 775];
+      topoOffsets.forEach((baseY) => {
+        ctx.beginPath();
+        ctx.moveTo(splitX - 24, baseY);
+        ctx.bezierCurveTo(splitX + 145, baseY - 110, splitX + 365, baseY + 95, w + 30, baseY - 45);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // Garis tipis pemisah antara panel hijau dan emas
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(splitX, 0);
+      ctx.lineTo(splitX, splitH);
       ctx.stroke();
 
-      // E-Bib & Kategori
-      ctx.fillStyle = "#bbf7d0";
-      ctx.font = '700 26px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(`NO. E-BIB: ${p.bib}   •   KATEGORI: 500 KM + ${p.targetEg.toLocaleString("id-ID")} EG`, w / 2, 548);
-
-      // Kalimat pengakuan
-      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-      ctx.font = '500 25px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText("Telah berhasil menyelesaikan tantangan bersepeda virtual 5500 SUMMIT 2026", w / 2, 622);
-      ctx.fillText("periode 26 – 30 Desember 2026 dengan capaian terverifikasi:", w / 2, 662);
-
-      // Kotak Statistik KM & EG
-      const drawStatPill = (cx, cy, label, value) => {
-        const bw = 360;
-        const bh = 122;
-        ctx.fillStyle = "rgba(255, 255, 255, 0.1)";
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
-        ctx.lineWidth = 2;
-        roundRect(ctx, cx - bw / 2, cy, bw, bh, 22);
-        ctx.fill();
+      // 3) LOGO KIRI ATAS — 5500 SUMMIT (bentuk & warna asli)
+      if (!drawImageContain(ctx, loadedLogos.summit, 72, 54, 340, 128, "left")) {
+        ctx.save();
+        ctx.strokeStyle = "#f0d78c";
+        ctx.lineWidth = 6;
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(74, 152);
+        ctx.lineTo(114, 80);
+        ctx.lineTo(142, 122);
+        ctx.lineTo(166, 90);
+        ctx.lineTo(204, 152);
+        ctx.closePath();
         ctx.stroke();
 
-        ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
-        ctx.font = '700 18px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(label, cx, cy + 40);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '800 50px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.textAlign = "left";
+        ctx.fillText("5500", 224, 124);
+        ctx.fillStyle = "#ebd082";
+        ctx.font = '800 22px "Plus Jakarta Sans", Arial, sans-serif';
+        drawTrackedText(ctx, "SUMMIT", 226, 154, 6, "left");
+        ctx.restore();
+      }
 
-        ctx.fillStyle = "#facc15";
-        ctx.font = '800 44px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(value, cx, cy + 92);
-      };
+      // 4) LOGO KANAN ATAS — SEGITIGA / MM (bentuk & warna asli)
+      if (!drawImageContain(ctx, loadedLogos.mm, w - 58 - 224, 46, 224, 154, "right")) {
+        ctx.save();
+        const cx = w - 134;
+        ctx.beginPath();
+        ctx.moveTo(cx, 56);
+        ctx.lineTo(cx + 76, 186);
+        ctx.lineTo(cx - 76, 186);
+        ctx.closePath();
+        ctx.fillStyle = "#102717";
+        ctx.fill();
 
-      drawStatPill(w / 2 - 210, 706, "TOTAL JARAK", `${fmtNum(p.totalKmApproved, 2)} KM`);
-      drawStatPill(w / 2 + 210, 706, "TOTAL ELEVATION GAIN", `${fmtNum(p.totalEgApproved, 0)} M`);
+        ctx.beginPath();
+        ctx.moveTo(cx, 84);
+        ctx.lineTo(cx + 52, 172);
+        ctx.lineTo(cx - 52, 172);
+        ctx.closePath();
+        ctx.strokeStyle = "#edd080";
+        ctx.lineWidth = 4;
+        ctx.lineJoin = "round";
+        ctx.stroke();
 
-      // Footer sponsor & nomor sertifikat
+        ctx.fillStyle = "#edd080";
+        ctx.font = '800 28px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.textAlign = "center";
+        ctx.fillText("MM", cx, 160);
+        ctx.restore();
+      }
+
+      // 5) KONTEN PANEL KIRI
+      const leftX = 72;
+      const contentMaxW = 876;
+
+      // Eyebrow tag dengan aksen garis kiri emas
+      ctx.fillStyle = "#ebd082";
+      ctx.fillRect(leftX, 248, 6, 24);
+      ctx.font = '800 20px "Plus Jakarta Sans", Arial, sans-serif';
+      drawTrackedText(ctx, "OFFICIAL FINISHER  •  2026", leftX + 20, 267, 4, "left");
+
+      // Subjudul
+      ctx.fillStyle = "rgba(255, 255, 255, 0.74)";
+      ctx.font = '600 31px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign = "left";
+      ctx.fillText(isEn ? "Certificate of Achievement" : "Sertifikat Pencapaian Resmi", leftX, 324);
+
+      // Nama peserta (otomatis 1-2 baris & menyesuaikan ukuran font agar tidak memotong/tabrakan)
+      const displayName = String(p.name || "-").trim().toUpperCase();
+      let nameSize = 78;
+      let nameLines = [displayName];
+      // Pakai lebar 760 px agar nama 3 kata seperti "ALDY ANDIKA PRATAMA" tampil tegas 2 baris
+      const preferredWrapW = 760;
+      ctx.font = `800 ${nameSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+      if (ctx.measureText(displayName).width <= contentMaxW && displayName.split(/\s+/).length <= 2) {
+        nameLines = [displayName];
+      } else {
+        while (nameSize >= 46) {
+          ctx.font = `800 ${nameSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+          const candidate = wrapCanvasLines(ctx, displayName, preferredWrapW, 3);
+          const widest = Math.max(...candidate.map((ln) => ctx.measureText(ln).width));
+          if (candidate.length <= 2 && widest <= contentMaxW) {
+            nameLines = candidate;
+            break;
+          }
+          nameSize -= 4;
+        }
+        if (nameSize < 46) {
+          nameSize = 44;
+          ctx.font = `800 ${nameSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+          nameLines = wrapCanvasLines(ctx, displayName, contentMaxW, 3);
+        }
+      }
+
+      const nameLineH = nameSize * 1.08;
+      const nameStartY = 414;
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "left";
+      ctx.font = `800 ${nameSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+      nameLines.forEach((ln, idx) => {
+        ctx.fillText(ln, leftX, nameStartY + idx * nameLineH);
+      });
+
+      const afterNameY = nameStartY + (nameLines.length - 1) * nameLineH;
+
+      // Deskripsi singkat pencapaian
+      const descText = isEn
+        ? `Successfully completed the 5500 SUMMIT 2026 virtual cycling challenge in the ${p.category} category with verified distance & elevation gain.`
+        : `Berhasil menuntaskan tantangan bersepeda virtual 5500 SUMMIT 2026 kategori ${p.category} dengan catatan jarak & elevasi terverifikasi.`;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
+      ctx.font = '500 26px "Plus Jakarta Sans", Arial, sans-serif';
+      const descLines = wrapCanvasLines(ctx, descText, 820, 3);
+      const descStartY = afterNameY + 58;
+      descLines.forEach((ln, idx) => {
+        ctx.fillText(ln, leftX, descStartY + idx * 39);
+      });
+
+      const afterDescY = descStartY + (descLines.length - 1) * 39;
+
+      // Pill periode event
+      const dateText = isEn ? "DECEMBER 26 – 30, 2026" : "26 – 30 DESEMBER 2026";
+      const pillY = Math.min(afterDescY + 40, 682);
+      ctx.font = '800 20px "Plus Jakarta Sans", Arial, sans-serif';
+      const pillTextW = ctx.measureText(dateText).width + 2 * Math.max(0, dateText.length - 1);
+      const pillW = pillTextW + 58;
+      const pillH = 54;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
+      ctx.lineWidth = 2;
+      roundRect(ctx, leftX, pillY, pillW, pillH, pillH / 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#c2e5cc";
+      drawTrackedText(ctx, dateText, leftX + pillW / 2, pillY + 34, 2, "center");
+
+      // ID sertifikat
+      const idText = isEn
+        ? `ID: CERT-${p.bib}  •  VERIFIED BY 5500 SUMMIT 2026`
+        : `ID: CERT-${p.bib}  •  TERVERIFIKASI SISTEM 5500 SUMMIT 2026`;
       ctx.fillStyle = "rgba(255, 255, 255, 0.56)";
-      ctx.font = '600 17px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.textAlign = "center";
-      ctx.fillText(`ID Sertifikat: CERT-${p.bib}   •   Terverifikasi Sistem 5500 SUMMIT 2026`, w / 2, 878);
+      ctx.font = '700 17px "Plus Jakarta Sans", Arial, sans-serif';
+      drawTrackedText(ctx, idText, leftX, pillY + 90, 1.5, "left");
 
-      drawSponsorFooter(ctx, w, 922, 118);
+      // 6) KONTEN PANEL KANAN (EMAS)
+      const rightX = splitX + 58;
+      const rightW = w - splitX - 116; // 460
+
+      // Total Distance
+      ctx.fillStyle = "rgba(14, 36, 20, 0.72)";
+      ctx.font = '800 20px "Plus Jakarta Sans", Arial, sans-serif';
+      drawTrackedText(ctx, isEn ? "TOTAL DISTANCE" : "TOTAL JARAK", rightX, 266, 3, "left");
+
+      const kmStr = fmtNum(p.totalKmApproved, 2);
+      let kmFontSize = 94;
+      ctx.font = `800 ${kmFontSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+      while (ctx.measureText(kmStr).width > rightW && kmFontSize > 60) {
+        kmFontSize -= 4;
+        ctx.font = `800 ${kmFontSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+      }
+      ctx.fillStyle = "#0e2414";
+      ctx.textAlign = "left";
+      ctx.fillText(kmStr, rightX, 354);
+
+      ctx.fillStyle = "rgba(14, 36, 20, 0.84)";
+      ctx.font = '800 24px "Plus Jakarta Sans", Arial, sans-serif';
+      drawTrackedText(ctx, isEn ? "KILOMETERS" : "KILOMETER", rightX, 396, 3, "left");
+
+      // Garis pemisah tipis
+      ctx.strokeStyle = "rgba(14, 36, 20, 0.22)";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(rightX, 438);
+      ctx.lineTo(rightX + rightW, 438);
+      ctx.stroke();
+
+      // Elevation Gain
+      ctx.fillStyle = "rgba(14, 36, 20, 0.72)";
+      ctx.font = '800 20px "Plus Jakarta Sans", Arial, sans-serif';
+      drawTrackedText(ctx, "ELEVATION GAIN", rightX, 492, 3, "left");
+
+      const egStr = fmtNum(p.totalEgApproved, 0);
+      let egFontSize = 94;
+      ctx.font = `800 ${egFontSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+      while (ctx.measureText(egStr).width > rightW && egFontSize > 60) {
+        egFontSize -= 4;
+        ctx.font = `800 ${egFontSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+      }
+      ctx.fillStyle = "#0e2414";
+      ctx.textAlign = "left";
+      ctx.fillText(egStr, rightX, 580);
+
+      ctx.fillStyle = "rgba(14, 36, 20, 0.84)";
+      ctx.font = '800 24px "Plus Jakarta Sans", Arial, sans-serif';
+      drawTrackedText(ctx, isEn ? "METERS EG" : "METER EG", rightX, 622, 3, "left");
+
+      // Grafik profil 5 hari peserta + label
+      drawSummitProfileChart(ctx, rightX, 668, rightW, 118, currentData.daily);
+      ctx.fillStyle = "rgba(14, 36, 20, 0.72)";
+      ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
+      drawTrackedText(
+        ctx,
+        isEn ? "5-DAY SUMMIT PROFILE" : "PROFIL ELEVASI 5 HARI",
+        rightX,
+        844,
+        2.5,
+        "left"
+      );
+
+      // Pill gelap No. E-Bib & Kategori
+      const bibY = 864;
+      const bibH = 60;
+      ctx.fillStyle = "#122e1b";
+      roundRect(ctx, rightX, bibY, rightW, bibH, 14);
+      ctx.fill();
+
+      ctx.fillStyle = "#f3dc97";
+      ctx.font = '800 22px "Plus Jakarta Sans", Arial, sans-serif';
+      drawTrackedText(ctx, p.bib, rightX + 26, bibY + 38, 1.5, "left");
+      drawTrackedText(ctx, p.category, rightX + rightW - 26, bibY + 38, 1.5, "right");
+
+      // 7) PITA FOOTER SPONSOR PENUH (1 BARIS)
+      drawCertSponsorFooter(ctx, w, splitH, footerH);
     }
 
     function renderProgressCardCanvas() {
@@ -2251,12 +2680,21 @@
         }
       }
 
-    if (new URLSearchParams(window.location.search).get("preview") === "1") {
-     const lt = document.getElementById("logoTester");
-     lt.classList.remove("hidden");
-     lt.open = true;
-     loadDemo("SMT26-DEMO");
-   }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (currentData) {
+            if (currentData.participant.certUnlocked) renderCertificateCanvas();
+            renderProgressCardCanvas();
+          }
+        });
+      }
+
+      if (new URLSearchParams(window.location.search).get("preview") === "1") {
+        const lt = document.getElementById("logoTester");
+        lt.classList.remove("hidden");
+        lt.open = true;
+        loadDemo("SMT26-DEMO");
+      }
     })();
   </script>
 </body>
