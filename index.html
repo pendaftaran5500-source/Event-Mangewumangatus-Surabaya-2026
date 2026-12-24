@@ -1795,6 +1795,7 @@ $('f').addEventListener('submit', async ev => {
   </div>
 </div>
  <script>
+ <script>
   (function () {
     const ua = navigator.userAgent || navigator.vendor || '';
     if (/Instagram|FBAN|FBAV|BytedanceWebview|TikTok/i.test(ua)) {
@@ -1803,52 +1804,53 @@ $('f').addEventListener('submit', async ev => {
     }
   })();
 
-  <script>
-async function prosesPindahKategori() {
-  // Sesuaikan 'SCRIPT_URL' di bawah jika di index.html Anda namanya API_URL atau WEB_APP_URL
-  const endpointUrl = (typeof SCRIPT_URL !== 'undefined') ? SCRIPT_URL : ((typeof API_URL !== 'undefined') ? API_URL : '');
-  const pin = document.getElementById('adminPin')?.value || prompt('Masukkan PIN Admin:');
-  const regId = document.getElementById('switchRegId').value.trim();
-  const newEvent = document.getElementById('switchNewEvent').value;
-  const resBox = document.getElementById('switchResult');
+  async function prosesPindahKategori() {
+    const endpointUrl = (typeof SCRIPT_URL !== 'undefined') ? SCRIPT_URL : '';
+    const pin = document.getElementById('admPin')?.value.trim() || prompt('Masukkan PIN Admin:');
+    const regId = document.getElementById('switchRegId').value.trim();
+    const newEvent = document.getElementById('switchNewEvent').value;
+    const resBox = document.getElementById('switchResult');
 
-  if (!regId) {
-    resBox.innerHTML = '<span style="color:#dc2626;">ID Pendaftaran wajib diisi.</span>';
-    return;
-  }
-
-  resBox.innerHTML = 'Memproses perpindahan kategori...';
-
-  try {
-    const resp = await fetch(endpointUrl, {
-      method: 'POST',
-      body: JSON.stringify({
-        action: 'switchCategory',
-        pin: pin,
-        regId: regId,
-        newEvent: newEvent
-      })
-    });
-    const json = await resp.json();
-
-    if (json.status === 'success') {
-      const d = json.data;
-      resBox.innerHTML = `
-        <div style="padding:10px; background:#dcfce7; color:#166534; border-radius:6px;">
-          <strong>Berhasil!</strong><br>
-          Nama: <b>${d.name}</b> (${d.regId})<br>
-          Kategori: ${d.oldCategory} &rarr; <b>${d.newCategory}</b><br>
-          E-Bib Lama: ${d.oldEbib} &rarr; E-Bib Baru: <b>${d.newEbib}</b>
-        </div>
-      `;
-    } else {
-      resBox.innerHTML = `<span style="color:#dc2626;">${json.message}</span>`;
+    if (!pin) {
+      resBox.innerHTML = '<span style="color:#dc2626;">PIN Admin wajib diisi.</span>';
+      return;
     }
-  } catch (err) {
-    resBox.innerHTML = `<span style="color:#dc2626;">Gagal terhubung: ${err.message}</span>`;
-  }
-}
+    if (!regId) {
+      resBox.innerHTML = '<span style="color:#dc2626;">ID Pendaftaran wajib diisi.</span>';
+      return;
+    }
 
+    resBox.innerHTML = 'Memproses perpindahan kategori...';
+
+    try {
+      const resp = await fetch(endpointUrl, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'switchCategory',
+          pin: pin,
+          regId: regId,
+          newEvent: newEvent
+        })
+      });
+      const json = await resp.json();
+
+      if (json.status === 'success') {
+        const d = json.data;
+        resBox.innerHTML = `
+          <div style="padding:10px; background:#dcfce7; color:#166534; border-radius:6px;">
+            <strong>Berhasil!</strong><br>
+            Nama: <b>${d.name}</b> (${d.regId})<br>
+            Kategori: ${d.oldCategory} &rarr; <b>${d.newCategory}</b><br>
+            E-Bib Lama: ${d.oldEbib} &rarr; E-Bib Baru: <b>${d.newEbib}</b>
+          </div>
+        `;
+      } else {
+        resBox.innerHTML = `<span style="color:#dc2626;">${json.message}</span>`;
+      }
+    } catch (err) {
+      resBox.innerHTML = `<span style="color:#dc2626;">Gagal terhubung: ${err.message}</span>`;
+    }
+  }
 </script>
 </body>
 </html>
