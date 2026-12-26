@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verifikasi GPX 500KM — Mangewu Mangatus</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    h1 { margin: 0 0 4px; font-size: 1.35rem; }
+    .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: 380px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    .card h2 { margin: 0 0 10px; font-size: 1rem; color: var(--accent); }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 8px; margin-bottom: 3px; }
+    input[type="text"], input[type="number"], input[type="file"] {
+      width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid var(--border);
+      background: #0f172a; color: var(--text); font-size: 0.85rem;
+    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .dropzone {
+      border: 2px dashed var(--accent); border-radius: 10px; padding: 20px; text-align: center;
+      cursor: pointer; background: rgba(56, 189, 248, 0.06); transition: 0.2s;
+    }
+    .dropzone.drag { background: rgba(56, 189, 248, 0.18); }
+    .btn {
+      background: var(--accent); color: #0f172a; border: none; padding: 8px 12px;
+      border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem;
+    }
+    .btn.secondary { background: var(--border); color: var(--text); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    #map { height: 430px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    tr.clickable:hover { background: rgba(56, 189, 248, 0.12); cursor: pointer; }
+    tr.active-row { background: rgba(56, 189, 248, 0.22); }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; }
+    .b-ok { background: rgba(34, 197, 94, 0.2); color: var(--ok); }
+    .b-warn { background: rgba(245, 158, 11, 0.2); color: var(--warn); }
+    .b-err { background: rgba(239, 68, 68, 0.2); color: var(--err); }
+    .pill { font-size: 0.75rem; color: var(--muted); }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="flex-between" style="margin-bottom: 12px;">
+    <div>
+      <h1>Verifikasi GPX 500KM — Mangewu Mangatus</h1>
+      <div class="sub">3 CP Wajib Berurutan (CP1 → CP2 → CP3) &bull; 3 Parcours Wajib Bebas Urutan (P1, P2, P3)</div>
+    </div>
+    <button class="btn secondary" id="btnExportCsv" disabled>Export Hasil CSV</button>
+  </div>
+
+  <div class="grid">
+    <!-- PANEL KIRI: SETUP & UPLOAD -->
+    <div>
+      <div class="card">
+        <h2>1. Koordinat 3 CP (Wajib Berurutan)</h2>
+        <div class="pill">Format: <code>lat, lng</code> (bisa copy-paste langsung dari Google Maps)</div>
+        <label>CP 1 (Lat, Lng)</label>
+        <input type="text" id="cp1" placeholder="-7.5468, 112.2331" />
+        <label>CP 2 (Lat, Lng)</label>
+        <input type="text" id="cp2" placeholder="-7.8351, 112.6812" />
+        <label>CP 3 (Lat, Lng)</label>
+        <input type="text" id="cp3" placeholder="-7.6453, 112.9075" />
+
+        <div class="row2">
+          <div>
+            <label>Radius CP (meter)</label>
+            <input type="number" id="cpRadius" value="200" min="50" />
+          </div>
+          <div>
+            <label>Koridor Parcours (meter)</label>
+            <input type="number" id="parcoursTol" value="100" min="30" />
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label>Batas Lulus Parcours (%)</label>
+            <input type="number" id="parcoursPass" value="90" min="50" max="100" />
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button class="btn" style="width:100%;" id="btnSaveCp">Simpan & Tampilkan CP</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Upload 3 GPX Parcours Resmi</h2>
+        <label>Parcours 1 (.gpx)</label>
+        <input type="file" id="p1File" accept=".gpx" />
+        <label>Parcours 2 (.gpx)</label>
+        <input type="file" id="p2File" accept=".gpx" />
+        <label>Parcours 3 (.gpx)</label>
+        <input type="file" id="p3File" accept=".gpx" />
+        <div id="parcoursStatus" class="pill" style="margin-top:8px;">Belum ada parcours dimuat.</div>
+      </div>
+
+      <div class="card">
+        <h2>3. Cek GPX Strava Peserta</h2>
+        <div class="dropzone" id="dropzone">
+          <strong>Drag & Drop file .gpx peserta di sini</strong><br />
+          <span class="pill">atau klik untuk memilih (bisa banyak file sekaligus)</span>
+          <input type="file" id="riderFiles" accept=".gpx" multiple style="display:none;" />
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL KANAN: PETA & TABEL HASIL -->
+    <div>
+      <div id="map"></div>
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:8px;">
+          <h2 style="margin:0;">Hasil Verifikasi Peserta</h2>
+          <span class="pill">Klik baris peserta untuk melihat overlay rute merah di peta</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>File / Peserta</th>
+                <th>CP 1</th>
+                <th>CP 2</th>
+                <th>CP 3</th>
+                <th>P1</th>
+                <th>P2</th>
+                <th>P3</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="resultBody">
+              <tr><td colspan="8" style="text-align:center; color:var(--muted); padding:20px;">Belum ada file GPX peserta yang diperiksa.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- INISIALISASI PETA LEAFLET ---
+    const map = L.map('map').setView([-7.65, 112.65], 9);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      maxZoom: 19
+    }).addTo(map);
+
+    const cpLayer = L.layerGroup().addTo(map);
+    const parcoursLayer = L.layerGroup().addTo(map);
+    const riderLayer = L.layerGroup().addTo(map);
+
+    const state = {
+      cps: [null, null, null],
+      parcours: [null, null, null], // { name, points, samples }
+      results: []
+    };
+
+    // --- UTILITAS GEOGRAFI (HAVERSINE) ---
+    function haversine(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function parseCoord(str) {
+      if (!str) return null;
+      const parts = str.split(',').map(s => parseFloat(s.trim()));
+      if (parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) return null;
+      return { lat: parts[0], lng: parts[1] };
+    }
+
+    function parseGpx(xmlText) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlText, 'text/xml');
+      const trkpts = Array.from(doc.getElementsByTagName('trkpt'));
+      return trkpts.map(pt => {
+        const lat = parseFloat(pt.getAttribute('lat'));
+        const lon = parseFloat(pt.getAttribute('lon'));
+        const timeEl = pt.getElementsByTagName('time')[0];
+        const time = timeEl ? new Date(timeEl.textContent) : null;
+        return { lat, lng: lon, time };
+      }).filter(p => !isNaN(p.lat) && !isNaN(p.lng));
+    }
+
+    // Ambil titik sampel setiap ~200m agar pengecekan cepat
+    function sampleTrack(points, stepMeters = 200) {
+      if (!points.length) return [];
+      const samples = [points[0]];
+      let last = points[0];
+      for (let i = 1; i < points.length; i++) {
+        if (haversine(last.lat, last.lng, points[i].lat, points[i].lng) >= stepMeters) {
+          samples.push(points[i]);
+          last = points[i];
+        }
+      }
+      if (samples[samples.length - 1] !== points[points.length - 1]) {
+        samples.push(points[points.length - 1]);
+      }
+      return samples;
+    }
+
+    function formatTime(date) {
+      if (!date || isNaN(date.getTime())) return '✓ (no time)';
+      return date.toLocaleString('id-ID', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    }
+
+    // --- SIMPAN & GAMBAR CP ---
+    function loadSavedCp() {
+      ['cp1', 'cp2', 'cp3', 'cpRadius', 'parcoursTol', 'parcoursPass'].forEach(id => {
+        const v = localStorage.getItem('mm_' + id);
+        if (v !== null) document.getElementById(id).value = v;
+      });
+      renderCps();
+    }
+
+    function renderCps() {
+      cpLayer.clearLayers();
+      const radius = parseFloat(document.getElementById('cpRadius').value) || 200;
+      const bounds = [];
+      ['cp1', 'cp2', 'cp3'].forEach((id, idx) => {
+        const val = document.getElementById(id).value;
+        localStorage.setItem('mm_' + id, val);
+        const c = parseCoord(val);
+        state.cps[idx] = c;
+        if (c) {
+          bounds.push([c.lat, c.lng]);
+          L.circle([c.lat, c.lng], { radius, color: '#38bdf8', fillOpacity: 0.2 }).addTo(cpLayer);
+          L.marker([c.lat, c.lng]).bindPopup(`<b>CP ${idx + 1}</b>`).addTo(cpLayer);
+        }
+      });
+      localStorage.setItem('mm_cpRadius', radius);
+      localStorage.setItem('mm_parcoursTol', document.getElementById('parcoursTol').value);
+      localStorage.setItem('mm_parcoursPass', document.getElementById('parcoursPass').value);
+      if (bounds.length) map.fitBounds(bounds, { padding: [40, 40] });
+    }
+
+    document.getElementById('btnSaveCp').addEventListener('click', renderCps);
+
+    // --- MUAT 3 GPX PARCOURS ---
+    const pColors = ['#22c55e', '#10b981', '#14b8a6'];
+    function renderParcours() {
+      parcoursLayer.clearLayers();
+      const loaded = [];
+      state.parcours.forEach((p, idx) => {
+        if (!p) return;
+        loaded.push(`P${idx + 1} (${p.samples.length} titik cek)`);
+        const latlngs = p.points.map(pt => [pt.lat, pt.lng]);
+        L.polyline(latlngs, { color: pColors[idx], weight: 6, opacity: 0.85 })
+          .bindPopup(`<b>Parcours ${idx + 1}</b>: ${p.name}`).addTo(parcoursLayer);
+      });
+      document.getElementById('parcoursStatus').textContent =
+        loaded.length ? 'Dimuat: ' + loaded.join(' | ') : 'Belum ada parcours dimuat.';
+    }
+
+    ['p1File', 'p2File', 'p3File'].forEach((id, idx) => {
+      document.getElementById(id).addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const text = await file.text();
+        const points = parseGpx(text);
+        state.parcours[idx] = { name: file.name, points, samples: sampleTrack(points, 200) };
+        renderParcours();
+      });
+    });
+
+    // --- VERIFIKASI GPX PESERTA ---
+    function verifyRider(fileName, riderPoints) {
+      const cpRadius = parseFloat(document.getElementById('cpRadius').value) || 200;
+      const pTol = parseFloat(document.getElementById('parcoursTol').value) || 100;
+      const pPass = parseFloat(document.getElementById('parcoursPass').value) || 90;
+
+      // 1. Cek 3 CP Berurutan (CP1 -> CP2 -> CP3)
+      const cpHits = [null, null, null];
+      let searchStartIdx = 0;
+      for (let cIdx = 0; cIdx < 3; cIdx++) {
+        const cp = state.cps[cIdx];
+        if (!cp) { cpHits[cIdx] = { skipped: true }; continue; }
+        let foundIdx = -1;
+        for (let i = searchStartIdx; i < riderPoints.length; i++) {
+          if (haversine(cp.lat, cp.lng, riderPoints[i].lat, riderPoints[i].lng) <= cpRadius) {
+            foundIdx = i;
+            break;
+          }
+        }
+        if (foundIdx !== -1) {
+          cpHits[cIdx] = { ok: true, time: riderPoints[foundIdx].time };
+          searchStartIdx = foundIdx; // CP berikutnya harus setelah titik ini
+        } else {
+          cpHits[cIdx] = { ok: false };
+          break; // Berhenti jika CP sebelumnya gagal (karena wajib berurutan)
+        }
+      }
+
+      // 2. Cek 3 Parcours Bebas Urutan
+      // Downsample rider track ringan (~50m) agar pengecekan 500km tetap < 1 detik
+      const riderSamples = sampleTrack(riderPoints, 50);
+      const pScores = state.parcours.map(p => {
+        if (!p || !p.samples.length) return null;
+        let matched = 0;
+        for (const sp of p.samples) {
+          // Bounding box cepat (~0.002 derajat ~220m) sebelum hitung Haversine
+          const hit = riderSamples.some(rp =>
+            Math.abs(rp.lat - sp.lat) < 0.0025 &&
+            Math.abs(rp.lng - sp.lng) < 0.0025 &&
+            haversine(rp.lat, rp.lng, sp.lat, sp.lng) <= pTol
+          );
+          if (hit) matched++;
+        }
+        const pct = Math.round((matched / p.samples.length) * 100);
+        return { pct, ok: pct >= pPass };
+      });
+
+      const allCpOk = cpHits.every(c => c && (c.ok || c.skipped));
+      const allPOk = pScores.every(p => p === null || p.ok);
+      const passed = allCpOk && allPOk;
+
+      return { fileName, riderPoints, cpHits, pScores, passed };
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('resultBody');
+      tbody.innerHTML = '';
+      document.getElementById('btnExportCsv').disabled = state.results.length === 0;
+
+      state.results.forEach((res, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'clickable';
+        const fmtCp = c => {
+          if (!c) return '<span class="badge b-err">TERLEWAT</span>';
+          if (c.skipped) return '<span class="pill">-</span>';
+          return c.ok ? `<span class="badge b-ok">${formatTime(c.time)}</span>` : '<span class="badge b-err">GAGAL</span>';
+        };
+        const fmtP = p => {
+          if (!p) return '<span class="pill">-</span>';
+          const cls = p.ok ? 'b-ok' : (p.pct >= 70 ? 'b-warn' : 'b-err');
+          return `<span class="badge ${cls}">${p.pct}%</span>`;
+        };
+
+        tr.innerHTML = `
+          <td><strong>${res.fileName}</strong></td>
+          <td>${fmtCp(res.cpHits[0])}</td>
+          <td>${fmtCp(res.cpHits[1])}</td>
+          <td>${fmtCp(res.cpHits[2])}</td>
+          <td>${fmtP(res.pScores[0])}</td>
+          <td>${fmtP(res.pScores[1])}</td>
+          <td>${fmtP(res.pScores[2])}</td>
+          <td>${res.passed ? '<span class="badge b-ok">LULUS</span>' : '<span class="badge b-err">CEK MANUAL</span>'}</td>
+        `;
+        tr.addEventListener('click', () => {
+          document.querySelectorAll('#resultBody tr').forEach(r => r.classList.remove('active-row'));
+          tr.classList.add('active-row');
+          riderLayer.clearLayers();
+          const latlngs = res.riderPoints.map(pt => [pt.lat, pt.lng]);
+          const line = L.polyline(latlngs, { color: '#ef4444', weight: 3, opacity: 0.9 }).addTo(riderLayer);
+          map.fitBounds(line.getBounds(), { padding: [30, 30] });
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function handleRiderFiles(files) {
+      for (const file of files) {
+        if (!file.name.toLowerCase().endsWith('.gpx')) continue;
+        const text = await file.text();
+        const pts = parseGpx(text);
+        if (!pts.length) continue;
+        const res = verifyRider(file.name, pts);
+        state.results.unshift(res);
+      }
+      renderTable();
+    }
+
+    // --- DRAG & DROP ---
+    const dz = document.getElementById('dropzone');
+    const rf = document.getElementById('riderFiles');
+    dz.addEventListener('click', () => rf.click());
+    rf.addEventListener('change', e => handleRiderFiles(e.target.files));
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('drag');
+      handleRiderFiles(e.dataTransfer.files);
+    });
+
+    // --- EXPORT CSV ---
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const header = ['File', 'CP1', 'CP2', 'CP3', 'P1 (%)', 'P2 (%)', 'P3 (%)', 'Status'];
+      const rows = state.results.map(r => [
+        `"${r.fileName}"`,
+        r.cpHits[0]?.ok ? formatTime(r.cpHits[0].time) : 'GAGAL',
+        r.cpHits[1]?.ok ? formatTime(r.cpHits[1].time) : 'GAGAL',
+        r.cpHits[2]?.ok ? formatTime(r.cpHits[2].time) : 'GAGAL',
+        r.pScores[0] ? r.pScores[0].pct : '-',
+        r.pScores[1] ? r.pScores[1].pct : '-',
+        r.pScores[2] ? r.pScores[2].pct : '-',
+        r.passed ? 'LULUS' : 'CEK MANUAL'
+      ]);
+      const csv = [header.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hasil-verifikasi-500km.csv';
+      a.click();
+    });
+
+    loadSavedCp();
+  </script>
+</body>
+</html>
