@@ -2768,21 +2768,61 @@
     }
 
     function downloadCanvas(canvasId, filename) {
-      try {
-        const canvas = document.getElementById(canvasId);
-        const link = document.createElement("a");
-        link.download = filename;
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-        showToast("Berhasil mengunduh PNG ✓");
-      } catch (err) {
-        showAlert(
-          "dashAlert",
-          "Gagal mengekspor gambar karena pembatasan keamanan logo lintas domain. Simpan semua file logo di folder ./assets/ repo GitHub Pages yang sama.",
-          "error"
-        );
+  try {
+    const canvas = document.getElementById(canvasId);
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    canvas.toBlob(async (blob) => {
+      if (!blob) {
+        showAlert("dashAlert", "Gagal membuat file gambar.", "error");
+        return;
       }
-    }
+
+      const file = new File([blob], filename, { type: "image/png" });
+
+      // 1. Khusus iOS (Safari / Chrome iOS / WA Browser): pakai Share Sheet bawaan iPhone
+      if (isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: filename,
+          });
+          showToast("Pilih 'Simpan Gambar' di menu iPhone ✓");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return; // Pengguna batal menutup share sheet
+        }
+      }
+
+      // 2. Standar Android, Desktop, & fallback iOS (pakai Blob URL, bukan Base64)
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      // 3. Fallback tambahan jika iOS tetap tidak memicu download
+      if (isIOS) {
+        window.open(url, "_blank");
+        showToast("Tekan & tahan gambar lalu pilih 'Simpan ke Foto'");
+      } else {
+        showToast("Berhasil mengunduh PNG ✓");
+      }
+
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+    }, "image/png");
+  } catch (err) {
+    showAlert(
+      "dashAlert",
+      "Gagal mengekspor gambar karena pembatasan keamanan logo lintas domain. Simpan semua file logo di folder ./assets/ repo GitHub Pages yang sama.",
+      "error"
+    );
+  }
+}
 
     function downloadCertificate() {
       if (!currentData || !currentData.participant.certUnlocked) return;
