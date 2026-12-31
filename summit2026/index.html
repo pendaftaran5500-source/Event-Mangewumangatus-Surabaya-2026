@@ -1727,8 +1727,8 @@
       socPill.textContent = p.socialStatus;
       socPill.className = `badge ${badgeClassForStatus(p.socialStatus)}`;
       document.getElementById("inSocialUrl").value = p.socialLink || "";
-      document.getElementById("btnSubmitSoc").disabled = closed || p.socialStatus === "Approved";
-      document.getElementById("inSocialUrl").disabled = closed || p.socialStatus === "Approved";
+      document.getElementById("btnSubmitSoc").disabled = p.socialStatus === "Approved";
+      document.getElementById("inSocialUrl").disabled = p.socialStatus === "Approved";
       document.getElementById("socCurrentLink").innerHTML = p.socialLink
         ? `Link saat ini: <a href="${escapeHtml(safeUrl(p.socialLink))}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">Buka Link Postingan ↗</a>`
         : "";
